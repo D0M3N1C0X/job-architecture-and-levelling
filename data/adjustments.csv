@@ -1,0 +1,33 @@
+family,from_level,to_level,subfactor,delta,reason
+Customer Service,1,4,1.2,2,"explains, de-escalates and persuades customers all day"
+Customer Service,1,3,1.5,1,"fast, accurate keyboard work across several systems during live contacts"
+Customer Service,1,4,2.3,1,handles customers' personal data
+Customer Service,1,3,3.1,1,"back-to-back monitored contacts need constant attention"
+Customer Service,1,4,3.2,2,"sustained emotional load: complaints, distressed and angry customers"
+Customer Service,1,3,4.1,1,exposure to verbal abuse; calls monitored and scored
+Customer Service,1,4,4.2,2,shift rota with evenings and weekends
+Operations,1,3,1.5,2,operates equipment and handles goods with precision
+Operations,1,4,2.2,2,safe use of equipment and stock
+Operations,5,6,2.2,2,accountable for the site's equipment and stock
+Operations,1,3,3.3,3,"lifting, standing and walking for most of the shift"
+Operations,4,4,3.3,1,still on the floor part of the shift
+Operations,1,3,4.1,2,"noise, temperature and injury risk on site"
+Operations,4,4,4.1,1,part of the shift on site
+Operations,1,4,4.2,2,rotating shifts including nights
+Tech,1,4,1.1,1,specialist technical knowledge
+Tech,1,4,1.3,1,diagnoses non-routine technical problems
+Tech,1,4,2.3,1,integrity of systems and data
+Tech,1,4,3.1,1,long periods of focused analytical work
+Tech,2,4,4.2,1,on-call rota
+Sales,1,4,1.2,2,persuades and negotiates with clients
+Sales,2,3,2.4,1,owns a personal revenue target
+Sales,1,4,3.2,1,"target pressure and rejection"
+Sales,1,4,4.2,1,travel to clients
+Finance,2,4,2.4,2,"financial controls, payments and reporting"
+Finance,5,6,2.4,1,signs off the country's accounts
+Finance,1,4,2.3,1,confidential financial data
+Finance,1,4,3.1,1,accuracy under period-end deadlines
+HR,1,4,2.3,2,confidential employee data and legal compliance
+HR,1,4,2.1,1,"onboarding, wellbeing and support for employees"
+HR,2,4,1.2,1,advises employees and managers on sensitive matters
+HR,2,4,3.2,1,"difficult conversations: grievances, dismissals, illness"

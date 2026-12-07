@@ -1,0 +1,88 @@
+subfactor,level,descriptor
+1.1,0,Not required
+1.1,1,Basic general education (EQF 1)
+1.1,2,Basic job knowledge after short instruction (EQF 2)
+1.1,3,Completed vocational training or equivalent experience (EQF 3)
+1.1,4,Upper secondary education plus job experience (EQF 4)
+1.1,5,Short-cycle tertiary or several years of specialised experience (EQF 5)
+1.1,6,Bachelor's degree or equivalent professional expertise (EQF 6)
+1.1,7,Master's degree or deep expertise across a whole field (EQF 7)
+1.1,8,Doctorate or recognised authority in the field (EQF 8)
+1.2,0,Not required
+1.2,1,Exchanges routine information with colleagues
+1.2,2,Explains and answers questions for colleagues or customers
+1.2,3,Regularly advises or instructs others; handles some difficult conversations
+1.2,4,"Persuades, negotiates or calms people as a core part of the job"
+1.2,5,Represents the organisation in high-stakes negotiation or communication
+1.3,0,Not required
+1.3,1,Follows set procedures; problems are referred on
+1.3,2,Chooses between known solutions
+1.3,3,Solves non-routine problems inside an established field
+1.3,4,Diagnoses complex problems and designs solutions
+1.3,5,"Resolves new, strategic problems with no precedent"
+1.4,0,Not required
+1.4,1,"Organises own tasks, set by others"
+1.4,2,Plans own work over days or weeks
+1.4,3,Plans work for a team or a process
+1.4,4,Plans resources across several teams or projects
+1.4,5,Sets plans and priorities for a whole function
+1.5,0,Not required
+1.5,1,Ordinary keyboard or tool use
+1.5,2,"Fast, accurate keyboard work or simple equipment"
+1.5,3,Precise manual work or operating machinery or vehicles
+1.5,4,Highly precise work where errors carry risk
+1.5,5,Exceptional dexterity or coordination
+2.1,0,No responsibility for others
+2.1,1,Shows new colleagues the work or supports others informally
+2.1,2,"Coaches, trains or cares for others as part of the role"
+2.1,3,Supervises a team day to day
+2.1,4,Manages managers or a whole unit
+2.1,5,Leads a function across the country
+2.2,0,Not responsible
+2.2,1,Careful use of own equipment
+2.2,2,Safe use and upkeep of shared equipment or stock
+2.2,3,"Responsible for valuable equipment, machinery or stock"
+2.2,4,Responsible for a site's equipment and stock
+2.2,5,Accountable for major assets
+2.3,0,Not responsible
+2.3,1,Records and retrieves routine information
+2.3,2,Keeps accurate records others rely on
+2.3,3,Handles confidential or personal data
+2.3,4,Interprets and protects sensitive data for the organisation
+2.3,5,Accountable for the integrity of critical information
+2.4,0,Not responsible
+2.4,1,Handles small sums or follows spending rules
+2.4,2,Processes payments or contributes to targets
+2.4,3,Owns a budget or a revenue target
+2.4,4,Accountable for a unit's budget or revenue
+2.4,5,Accountable for a country's financial results
+3.1,0,Not required
+3.1,1,Occasional concentration
+3.1,2,Regular concentration for parts of the day
+3.1,3,Sustained concentration for most of the day
+3.1,4,"Intense concentration, often under time pressure"
+3.1,5,"Intense, sustained concentration where lapses are costly"
+3.2,0,Not required
+3.2,1,Occasional pressure from others' demands
+3.2,2,Regular pressure or difficult contacts
+3.2,3,Frequent demanding contacts or conflict
+3.2,4,"Sustained emotional load: distressed, angry or vulnerable people"
+3.2,5,"Constant, intense emotional demands"
+3.3,0,Not required
+3.3,1,Mostly seated work
+3.3,2,"Some standing, walking or light lifting"
+3.3,3,"Regular lifting, carrying or standing"
+3.3,4,Heavy or sustained physical work for most of the shift
+3.3,5,Very heavy physical work throughout
+4.1,0,No notable risks
+4.1,1,Normal office environment
+4.1,2,Some unpleasant conditions or monitored work
+4.1,3,"Regular exposure to noise, cold, abuse or injury risk"
+4.1,4,Frequent exposure to hazards
+4.1,5,Constant exposure to serious hazards
+4.2,0,No notable demands
+4.2,1,Regular hours
+4.2,2,"Some evening work, travel or reachability"
+4.2,3,"Shifts, on-call or frequent travel"
+4.2,4,Rotating shifts including nights and weekends
+4.2,5,Continuous shifts or permanent availability

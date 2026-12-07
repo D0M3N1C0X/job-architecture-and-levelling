@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Role Leveller</title>
+<style>
+:root{
+  --paper:#ffffff; --surface:#ffffff; --ink:#1d1d1f; --ink-soft:#424245; --muted:#6e6e73;
+  --line:#e8e8ed; --line-strong:#d2d2d7; --accent:#0071e3; --accent-wash:#eef5fd;
+  --bar:#0071e3; --warn:#b25000; --warn-wash:#fff4e5; --on-accent:#ffffff; --changed:#fff4e5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#000000; --surface:#15171c; --ink:#f5f5f7; --ink-soft:#c7c9d1; --muted:#8b8f9a;
+    --line:#23262e; --line-strong:#343844; --accent:#4f8cff; --accent-wash:#101b33;
+    --bar:#4f8cff; --warn:#ffb340; --warn-wash:#2e220c; --on-accent:#000000; --changed:#2e220c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased}
+.page{max-width:68rem; margin:0 auto; padding:clamp(1.25rem,4vw,3rem) 16px 4rem}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; margin:0; text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.6rem); font-weight:600; letter-spacing:-.01em; line-height:1.15}
+h2{font-size:1.1rem; font-weight:600; margin:1.6rem 0 .4rem}
+p{margin:.6rem 0 0; color:var(--ink-soft)}
+a{color:var(--accent); text-underline-offset:2px}
+.eyebrow{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.75rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 .6rem}
+.layout{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:2rem; margin-top:1.5rem; align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+label{display:block; font-size:.8rem; font-weight:500; color:var(--muted); margin-bottom:.25rem}
+select{width:100%; font:inherit; font-size:.9rem; color:var(--ink); background:var(--surface); border:1px solid var(--line-strong);
+  border-radius:8px; padding:.45rem .6rem}
+select:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.start{display:grid; grid-template-columns:1fr auto; gap:.6rem; align-items:end}
+.factor{margin-top:1.1rem; font-weight:600; font-size:.95rem; display:flex; justify-content:space-between}
+.factor span{color:var(--muted); font-weight:400; font-size:.85rem}
+.sf{display:grid; grid-template-columns:12.5rem minmax(0,1fr) 3.2rem; gap:.6rem; align-items:center; padding:.3rem .4rem; border-radius:8px}
+@media (max-width:560px){.sf{grid-template-columns:1fr 3rem}.sf .name{grid-column:1/-1}}
+.sf.changed{background:var(--changed)}
+.sf .name{font-size:.88rem}
+.sf .code{color:var(--muted); font-variant-numeric:tabular-nums; margin-right:.3rem}
+.sf .pts{text-align:right; font-variant-numeric:tabular-nums; font-size:.88rem; color:var(--ink-soft)}
+.panel{position:sticky; top:1rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.25rem}
+.total{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:2.6rem; font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.grade{font-size:1.15rem; font-weight:600; margin-top:.2rem}
+.meta{color:var(--muted); font-size:.85rem}
+.warn{margin-top:.8rem; background:var(--warn-wash); color:var(--ink); border-radius:8px; padding:.6rem .75rem; font-size:.9rem}
+.bars{display:grid; gap:.35rem; margin-top:1rem}
+.b{display:grid; grid-template-columns:8.5rem minmax(3rem,1fr) 4.2rem; gap:.5rem; align-items:center; font-size:.83rem}
+.track{position:relative; height:10px; background:var(--line); border-radius:5px}
+.fill{position:absolute; top:0; left:0; height:10px; border-radius:5px; background:var(--bar)}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+.scale{position:relative; height:34px; margin-top:1rem}
+.scale .band{position:absolute; top:8px; height:14px; border-right:1px solid var(--surface)}
+.scale .mark{position:absolute; top:2px; width:3px; height:26px; background:var(--ink); border-radius:2px}
+.peers{margin:.4rem 0 0; padding-left:1.1rem; font-size:.88rem; color:var(--ink-soft)}
+button{font:inherit; font-weight:500; background:var(--accent); color:var(--on-accent); border:0; border-radius:8px;
+  padding:.45rem .9rem; cursor:pointer}
+button.ghost{background:transparent; color:var(--accent); border:1px solid var(--line-strong)}
+.copied{color:var(--muted); font-size:.85rem; margin-left:.5rem}
+textarea{width:100%; font:inherit; font-size:.82rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; color:var(--ink);
+  background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:.6rem; margin-top:.5rem; height:7.5rem}
+.foot{margin-top:2.5rem; font-size:.82rem; color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Job architecture and levelling</p>
+  <h1>Level a role, see its grade</h1>
+  <p>Pick the level that best describes the job on each of the 14 subfactors of the EU guidelines on gender-neutral job
+    evaluation. Points, grade and the roles of equal value update as you go. Start from one of the 36 roles to see how
+    it was levelled, or from scratch. Rate the job, not the person in it.</p>
+
+  <div class="layout">
+    <section>
+      <div class="start">
+        <div>
+          <label for="from">Start from</label>
+          <select id="from"></select>
+        </div>
+        <button class="ghost" id="reset" type="button">Reset to this role</button>
+      </div>
+      <p class="meta" id="profile"></p>
+      <div id="form"></div>
+    </section>
+
+    <aside class="panel" aria-live="polite">
+      <div class="meta">Total, out of <span id="max"></span></div>
+      <div class="total" id="total">0</div>
+      <div class="grade" id="grade"></div>
+      <div class="meta" id="edge"></div>
+      <div class="scale" id="scale" aria-hidden="true"></div>
+      <div id="warn"></div>
+      <div class="bars" id="bars"></div>
+      <h2>Roles of equal value (same grade)</h2>
+      <ul class="peers" id="peers"></ul>
+      <h2>For the committee</h2>
+      <p class="meta">Levels and points, with the subfactors changed from the starting role.</p>
+      <textarea id="out" readonly aria-label="Summary to copy"></textarea>
+      <button id="copy" type="button">Copy</button><span class="copied" id="copied"></span>
+    </aside>
+  </div>
+
+  <p class="foot">Weights: the guidelines' illustrative 40 / 35 / 15 / 10; grades are equal-width bands of
+    <span id="width"></span> points. Synthetic organisation, levels by one analyst as a dry run. Not legal advice.
+    <a href="./">Read the report</a> · <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling">Source</a></p>
+</main>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 10) / 10).toLocaleString("en-GB");
+let current = {};
+
+function grade(p) { return Math.min(D.bands.n, Math.max(1, Math.floor((p - D.bands.start) / D.bands.width) + 1)); }
+function toBreak(p) { return Math.min(...D.bands.breaks.map(b => Math.abs(p - b))); }
+function base() { const r = D.roles.find(r => r.role === $("from").value); return r ? r.levels : D.subfactors.map(() => 0); }
+
+function buildForm() {
+  const from = $("from");
+  from.innerHTML = '<option value="">A new role (all levels 0)</option>' +
+    D.families.map(f => `<optgroup label="${f}">` + D.roles.filter(r => r.family === f)
+      .map(r => `<option value="${r.role}">${r.title} (${r.level})</option>`).join("") + "</optgroup>").join("");
+  from.value = "Customer Service L1";
+  let html = "", last = "";
+  D.subfactors.forEach((s, i) => {
+    if (s.factor !== last) {
+      html += `<div class="factor">${s.factor}<span id="f-${s.factor.replace(/ /g, "")}"></span></div>`;
+      last = s.factor;
+    }
+    html += `<div class="sf" id="row${i}"><div class="name"><span class="code">${s.code}</span>${s.name}</div>` +
+      `<select id="s${i}" aria-label="${s.code} ${s.name}">` +
+      s.levels.map((d, l) => `<option value="${l}">${l} · ${d}</option>`).join("") +
+      `</select><div class="pts" id="p${i}"></div></div>`;
+  });
+  $("form").innerHTML = html;
+  D.subfactors.forEach((s, i) => $("s" + i).addEventListener("change", update));
+  from.addEventListener("change", load);
+  $("reset").addEventListener("click", load);
+  $("copy").addEventListener("click", () => {
+    navigator.clipboard.writeText($("out").value).then(() => { $("copied").textContent = "Copied"; setTimeout(() => $("copied").textContent = "", 1500); });
+  });
+  $("max").textContent = D.total.toLocaleString("en-GB");
+  $("width").textContent = D.bands.width;
+}
+
+function load() {
+  base().forEach((l, i) => $("s" + i).value = l);
+  const r = D.roles.find(r => r.role === $("from").value);
+  $("profile").textContent = r ? `${r.title}: ${r.purpose}` : "";
+  update();
+}
+
+function update() {
+  const lv = D.subfactors.map((s, i) => +$("s" + i).value);
+  const b = base();
+  const pts = lv.map((l, i) => l * D.subfactors[i].per_level);
+  const total = pts.reduce((a, c) => a + c, 0);
+  const byF = {};
+  D.subfactors.forEach((s, i) => { byF[s.factor] = (byF[s.factor] || 0) + pts[i]; });
+  D.subfactors.forEach((s, i) => {
+    $("p" + i).textContent = fmt(pts[i]);
+    $("row" + i).classList.toggle("changed", lv[i] !== b[i]);
+  });
+  const g = grade(total), edge = toBreak(total);
+  $("total").textContent = fmt(total);
+  $("grade").textContent = `Grade ${g}`;
+  $("edge").textContent = `${fmt(edge)} points from the nearest break`;
+  $("warn").innerHTML = edge < D.bands.boundary ?
+    `<div class="warn">Within ${D.bands.boundary} points of a break: one level on a 10-point subfactor would move it. Send it back to the committee.</div>` : "";
+  $("bars").innerHTML = D.factors.map(f => {
+    const w = f.weight * D.total / 100, v = byF[f.name] || 0;
+    $("f-" + f.name.replace(/ /g, "")).textContent = `${fmt(v)} of ${fmt(w)}`;
+    return `<div class="b"><span>${f.name}</span><div class="track"><div class="fill" style="width:${v / w * 100}%"></div></div><span class="num">${fmt(v)}</span></div>`;
+  }).join("");
+  const lo = D.bands.start, hi = D.bands.start + D.bands.n * D.bands.width;
+  const x = p => Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100));
+  let sc = "";
+  for (let k = 0; k < D.bands.n; k++) {
+    const a = lo + k * D.bands.width;
+    sc += `<div class="band" style="left:${x(a)}%;width:${x(a + D.bands.width) - x(a)}%;background:var(--bar);opacity:${k + 1 === g ? 0.9 : 0.18}"></div>`;
+  }
+  sc += `<div class="mark" style="left:calc(${x(total)}% - 1px)"></div>`;
+  $("scale").innerHTML = sc;
+  const peers = D.roles.filter(r => r.grade === g && r.role !== $("from").value);
+  $("peers").innerHTML = peers.length ? peers.map(r => `<li>${r.title} <span class="meta">(${r.family} ${r.level}, ${fmt(r.points)})</span></li>`).join("")
+    : "<li>No role of the 36 in this grade</li>";
+  const changed = D.subfactors.map((s, i) => lv[i] !== b[i] ? `${s.code} ${s.name}: ${b[i]} -> ${lv[i]}` : null).filter(Boolean);
+  $("out").value = [`Role: ${$("from").value || "new role"}`, `Points: ${fmt(total)}, grade ${g}, ${fmt(edge)} from a break`,
+    "Levels: " + D.subfactors.map((s, i) => `${s.code}=${lv[i]}`).join(" "),
+    changed.length ? "Changed: " + changed.join("; ") : "No change from the starting role"].join("\n");
+  current = { lv, total, g };
+}
+
+buildForm();
+load();
+</script>
+</body>
+</html>
