@@ -3,11 +3,13 @@
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/level.html"><b>Level a role</b></a> ·
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/">Read the report</a> ·
+  <a href="deliverables/brief.pdf">One-page brief</a> ·
   <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/raw/main/deliverables/job_architecture.xlsx">Excel model</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/codeql.yml/badge.svg"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-0071e3">
   <img alt="Method: EU guidelines on gender-neutral job evaluation" src="https://img.shields.io/badge/method-EU%20guidelines%202026-5e5ce6">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6e6e73">
@@ -53,6 +55,7 @@ was levelled, and copy a summary for the committee.
 
 | Deliverable | For | What is in it |
 |---|---|---|
+| [`brief.pdf`](deliverables/brief.pdf) | the head of reward | One page: the grades, the three roles on an edge, the bias tests, the weights, four decisions to take. |
 | [`job_architecture.xlsx`](deliverables/job_architecture.xlsx) | the committee and the reward team | Twelve sheets: summary, the job architecture, every role's 14 levels, points, grade and distance to a break, the bias tests, the weight sensitivity, the levelling guide, the family adjustments with their reasons and room for new ones, the point plan, the kit's evaluation, settings and a reconciliation sheet. **Every figure is a live formula**: change a base level, an adjustment, a weight or where the grades start and everything recalculates. |
 | [Report](reports/report.md) | the HR director and workers' representatives | Answer first: from description to levels, from points to grades, against the four-factor evaluation, the bias tests, the weights, what a committee does next, method and limits. |
 | [Role leveller](site/level.html) | anyone writing or reviewing a role | One HTML page, no server: level a role and see its grade and its peers. |
