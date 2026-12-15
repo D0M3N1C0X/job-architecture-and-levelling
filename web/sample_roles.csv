@@ -1,0 +1,37 @@
+Role,Family,1.1 Knowledge,1.2 Interpersonal and communication,1.3 Problem-solving,1.4 Planning and organisation,1.5 Physical skills,2.1 People,2.2 Goods and equipment,2.3 Information,2.4 Financial resources,3.1 Mental effort,3.2 Psychosocial and emotional effort,3.3 Physical effort,4.1 Environment,4.2 Organisational environment
+Customer Service Advisor (L1),Customer Service,4,4,1,1,2,0,1,2,0,3,3,1,2,3
+Senior Customer Service Advisor (L2),Customer Service,5,4,2,2,2,0,1,3,0,3,3,1,2,3
+Customer Service Specialist (L3),Customer Service,6,5,3,2,2,1,1,3,1,4,4,1,2,3
+Customer Service Team Leader (L4),Customer Service,6,5,4,3,1,3,1,4,1,3,4,1,1,3
+Customer Service Manager (L5),Customer Service,7,4,4,4,1,4,1,3,3,3,3,1,1,2
+Head of Customer Service (L6),Customer Service,7,5,5,5,1,5,1,4,4,4,3,1,1,2
+Operations Associate (L1),Operations,4,2,1,1,3,0,3,1,0,2,1,4,3,3
+Senior Operations Associate (L2),Operations,5,2,2,2,3,0,3,2,0,2,1,4,3,3
+Operations Specialist (L3),Operations,6,3,3,2,3,1,3,2,1,3,2,4,3,3
+Shift Team Leader (L4),Operations,6,3,4,3,1,3,3,3,1,3,2,2,2,3
+Operations Manager (L5),Operations,7,4,4,4,1,4,3,3,3,3,3,1,1,2
+Head of Operations (L6),Operations,7,5,5,5,1,5,3,4,4,4,3,1,1,2
+Junior Engineer (L1),Tech,5,2,2,1,1,0,1,2,0,3,1,1,1,1
+Engineer (L2),Tech,6,2,3,2,1,0,1,3,0,3,1,1,1,2
+Senior Engineer (L3),Tech,7,3,4,2,1,1,1,3,1,4,2,1,1,2
+Engineering Team Lead (L4),Tech,7,3,5,3,1,3,1,4,1,4,2,1,1,2
+Engineering Manager (L5),Tech,7,4,4,4,1,4,1,3,3,3,3,1,1,2
+Head of Technology (L6),Tech,7,5,5,5,1,5,1,4,4,4,3,1,1,2
+Sales Representative (L1),Sales,4,4,1,1,1,0,1,1,0,2,2,1,1,2
+Account Manager (L2),Sales,5,4,2,2,1,0,1,2,1,2,2,1,1,2
+Senior Account Manager (L3),Sales,6,5,3,2,1,1,1,2,2,3,3,1,1,2
+Sales Team Leader (L4),Sales,6,5,4,3,1,3,1,3,1,3,3,1,1,2
+Sales Manager (L5),Sales,7,4,4,4,1,4,1,3,3,3,3,1,1,2
+Head of Sales (L6),Sales,7,5,5,5,1,5,1,4,4,4,3,1,1,2
+Finance Assistant (L1),Finance,4,2,1,1,1,0,1,2,0,3,1,1,1,1
+Accountant (L2),Finance,5,2,2,2,1,0,1,3,2,3,1,1,1,1
+Senior Accountant (L3),Finance,6,3,3,2,1,1,1,3,3,4,2,1,1,1
+Finance Team Lead (L4),Finance,6,3,4,3,1,3,1,4,3,4,2,1,1,1
+Finance Manager (L5),Finance,7,4,4,4,1,4,1,3,4,3,3,1,1,2
+Head of Finance (L6),Finance,7,5,5,5,1,5,1,4,5,4,3,1,1,2
+HR Assistant (L1),HR,4,2,1,1,1,1,1,3,0,2,1,1,1,1
+HR Advisor (L2),HR,5,3,2,2,1,1,1,4,0,2,2,1,1,1
+Senior HR Advisor (L3),HR,6,4,3,2,1,2,1,4,1,3,3,1,1,1
+HR Team Lead (L4),HR,6,4,4,3,1,4,1,5,1,3,3,1,1,1
+HR Manager (L5),HR,7,4,4,4,1,4,1,3,3,3,3,1,1,2
+Head of HR (L6),HR,7,5,5,5,1,5,1,4,4,4,3,1,1,2

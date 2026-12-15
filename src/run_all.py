@@ -14,6 +14,7 @@ import build_site
 import build_workbook
 import model
 import report_html
+import tool_reference
 
 
 def main() -> None:
@@ -27,7 +28,9 @@ def main() -> None:
     build_brief.build(out)
     print("brief -> deliverables/brief.html")
     build_site.write_site(out)
-    print("site -> site/level.html")
+    print("leveller -> web/data.json, web/sample_roles.csv")
+    tool_reference.write(out)
+    print("browser check -> tests/fixtures/js_vectors.json")
     print(f"done in {time.perf_counter() - start:.1f}s")
 
 

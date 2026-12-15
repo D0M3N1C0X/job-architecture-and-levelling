@@ -160,7 +160,7 @@ def write(o: dict) -> dict:
     add(table(["Subfactor", "Guide", "Level", "Points", "Why"], rows, "lrrrl"))
     add("")
     add(f"Total: **{r.loc[ex, 'points']:.0f} points, grade {r.loc[ex, 'grade']}.** Any role can be levelled the "
-        f"same way in the [role leveller](../site/level.html).")
+        f"same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/).")
     add("")
 
     add("## 2. From points to grades")

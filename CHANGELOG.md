@@ -2,6 +2,20 @@
 
 What changed and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## December 2026: the leveller grades a whole file
+
+- **The role leveller moved to `web/`, published at `/tool/`**, in the portfolio's shared design (light and dark,
+  44px targets, the same look as the other tools) and in English and Italian: every subfactor, level descriptor and
+  role has its Italian text in `data/it.json`, and a test fails if one is missing.
+- **Grade a file of roles**: load an Excel or CSV file with a level on each subfactor and get the job architecture
+  matrix, every role's points, grade and distance to a break, the grade under the kit's and equal weights, and an
+  Excel download. Columns are matched by code, English or Italian name; unreadable rows are reported, never dropped.
+- **Under another weighting** for a single role too, and a bar on phones that keeps points and grade in sight.
+- **The browser's arithmetic is proved against the model**: `src/tool_reference.py` writes the 36 roles and 302
+  other level profiles (seed 2026) with every weighting; `tests/js/check_engine.mjs` recomputes them with
+  `web/engine.js` in CI (9,635 values).
+- `site/level.html` now redirects to `/tool/`, so links already shared keep working.
+
 ## December 2026: ready to publish
 
 - **One-page brief** (`deliverables/brief.pdf`) for the head of reward, built from the report's own figures: the

@@ -152,7 +152,7 @@ EU guidelines' default sits in a spreadsheet tool not yet checked. Replace it be
 </ul></div>
 
 <footer>Synthetic organisation, real method (EC and EIGE guidelines on gender-neutral job evaluation, March 2026); not
-legal or pay advice. <a href="{SITE_URL}">Report</a> · <a href="{SITE_URL}level.html">level a role</a> ·
+legal or pay advice. <a href="{SITE_URL}">Report</a> · <a href="{SITE_URL}tool/">level a role</a> ·
 <a href="{REPO_URL}/raw/main/deliverables/job_architecture.xlsx">Excel model</a> ·
 <a href="{REPO_URL}">github.com/D0M3N1C0X/job-architecture-and-levelling</a></footer>
 </main>
