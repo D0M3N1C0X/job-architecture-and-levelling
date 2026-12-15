@@ -152,7 +152,7 @@ pytest                       # includes the whole workbook calculated in pure Py
 
 | | |
 |---|---|
-| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file, coming) · [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (four-factor scores, coming) |
+| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (four-factor scores) |
 | **Gives to** | the reader: it is where the chain ends |
 
 [See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
