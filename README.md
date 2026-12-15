@@ -1,4 +1,7 @@
-<p align="center"><img alt="One grade structure for six families: 36 roles in 7 grades of equal value, three of them too close to a break to call." src="reports/figures/01_architecture.svg" width="100%"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
+  <img alt="Which roles are work of equal value? 36 roles into 7 grades; 3 too close to a break to call; 25 of 36 change grade with equal weights." src="site-assets/cover-light.png">
+</picture>
 
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/level.html"><b>Level a role</b></a> ·
@@ -31,10 +34,12 @@ guidelines ask for.
 > **Synthetic organisation, real method.** The 36 roles and the people who hold them are the organisation
 > analysed in [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics); the comparison is the
 > four-factor evaluation of [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit),
-> and the grades feed [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges). The levels
+> and [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) shows the next step, pricing grades like these. The levels
 > are a dry run by one analyst: the input a committee starts from, not its result. Not legal or pay advice.
 
 ## The answer, for the head of reward
+
+<p align="center"><img alt="One grade structure for six families: 36 roles in 7 grades of equal value, three of them too close to a break to call." src="reports/figures/01_architecture.svg" width="100%"></p>
 
 | | |
 |---|---|
@@ -144,7 +149,7 @@ pytest                       # includes the whole workbook calculated in pure Py
 
 <a href="https://d0m3n1c0x.github.io/map/#map-job-architecture-and-levelling"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://d0m3n1c0x.github.io/map/img/job-architecture-and-levelling-dark.svg">
-  <img alt="Map of the portfolio with job-architecture-and-levelling highlighted: takes from hr-people-analytics, pay-transparency-readiness-kit; gives to nothing, it is where the chain ends." src="https://d0m3n1c0x.github.io/map/img/job-architecture-and-levelling-light.svg" width="100%">
+  <img alt="Map of the portfolio with job-architecture-and-levelling highlighted: takes from hr-people-analytics, pay-transparency-readiness-kit, excel-twin; gives to nothing, it is where the chain ends." src="https://d0m3n1c0x.github.io/map/img/job-architecture-and-levelling-light.svg" width="100%">
 </picture></a>
 
 **On its own:** A job architecture on the EU guidelines' gender-neutral job evaluation: every role levelled on 14 subfactors, grades of equal value, bias tests on the plan itself and a live Excel model for the committee.
@@ -152,7 +157,7 @@ pytest                       # includes the whole workbook calculated in pure Py
 
 | | |
 |---|---|
-| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (four-factor scores) |
+| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (four-factor scores) · [excel-twin](https://github.com/D0M3N1C0X/excel-twin) (the check that every Excel figure matches Python) |
 | **Gives to** | the reader: it is where the chain ends |
 
 [See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
