@@ -3,11 +3,13 @@
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/level.html"><b>Level a role</b></a> ·
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/">Read the report</a> ·
+  <a href="deliverables/brief.pdf">One-page brief</a> ·
   <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/raw/main/deliverables/job_architecture.xlsx">Excel model</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/D0M3N1C0X/job-architecture-and-levelling/actions/workflows/codeql.yml/badge.svg"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-0071e3">
   <img alt="Method: EU guidelines on gender-neutral job evaluation" src="https://img.shields.io/badge/method-EU%20guidelines%202026-5e5ce6">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6e6e73">
@@ -53,6 +55,7 @@ was levelled, and copy a summary for the committee.
 
 | Deliverable | For | What is in it |
 |---|---|---|
+| [`brief.pdf`](deliverables/brief.pdf) | the head of reward | One page: the grades, the three roles on an edge, the bias tests, the weights, four decisions to take. |
 | [`job_architecture.xlsx`](deliverables/job_architecture.xlsx) | the committee and the reward team | Twelve sheets: summary, the job architecture, every role's 14 levels, points, grade and distance to a break, the bias tests, the weight sensitivity, the levelling guide, the family adjustments with their reasons and room for new ones, the point plan, the kit's evaluation, settings and a reconciliation sheet. **Every figure is a live formula**: change a base level, an adjustment, a weight or where the grades start and everything recalculates. |
 | [Report](reports/report.md) | the HR director and workers' representatives | Answer first: from description to levels, from points to grades, against the four-factor evaluation, the bias tests, the weights, what a committee does next, method and limits. |
 | [Role leveller](site/level.html) | anyone writing or reviewing a role | One HTML page, no server: level a role and see its grade and its peers. |
@@ -136,16 +139,28 @@ pytest                       # includes the whole workbook calculated in pure Py
 
 </details>
 
+<!-- portfolio-map:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+## Part of one system
+
+<a href="https://d0m3n1c0x.github.io/map/#map-job-architecture-and-levelling"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://d0m3n1c0x.github.io/map/img/job-architecture-and-levelling-dark.svg">
+  <img alt="Map of the portfolio with job-architecture-and-levelling highlighted: takes from hr-people-analytics, pay-transparency-readiness-kit; gives to nothing, it is where the chain ends." src="https://d0m3n1c0x.github.io/map/img/job-architecture-and-levelling-light.svg" width="100%">
+</picture></a>
+
+**On its own:** A job architecture on the EU guidelines' gender-neutral job evaluation: every role levelled on 14 subfactors, grades of equal value, bias tests on the plan itself and a live Excel model for the committee.
+**In the system:** It details the kit's four-factor evaluation into the grades of equal value that the Pay Transparency Directive asks pay ranges to rest on.
+
+| | |
+|---|---|
+| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file, coming) · [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) (four-factor scores, coming) |
+| **Gives to** | the reader: it is where the chain ends |
+
+[See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
+<!-- portfolio-map:end -->
+
 ## About
 
 Built by **Domenico Perroni**: HR advisory for the Italian market, people analytics and reward, based in Kraków.
 [GitHub](https://github.com/D0M3N1C0X) · [LinkedIn](https://www.linkedin.com/in/domenico-perroni) · [Portfolio](https://d0m3n1c0x.github.io/)
-
-**More from the same portfolio**
-
-- [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) — the next step: one pay range per grade and country, priced on Eurostat market data, with the range to publish for every vacancy
-- [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) — the Directive's reporting exercise on the same organisation, built on the four-factor evaluation this repository details
-- [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) — attrition, pay equity and HR service on the synthetic 4,000-employee organisation used here
-- [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) — the people budget of the same organisation
 
 MIT licensed. Reuse anything here.

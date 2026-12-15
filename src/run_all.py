@@ -8,6 +8,7 @@ figures -> role leveller. Deterministic: the same inputs give the same outputs.
 """
 import time
 
+import build_brief
 import build_report
 import build_site
 import build_workbook
@@ -23,6 +24,8 @@ def main() -> None:
     build_report.write(out)
     report_html.build()
     print("report -> reports/report.md, reports/index.html, reports/figures/")
+    build_brief.build(out)
+    print("brief -> deliverables/brief.html")
     build_site.write_site(out)
     print("site -> site/level.html")
     print(f"done in {time.perf_counter() - start:.1f}s")
