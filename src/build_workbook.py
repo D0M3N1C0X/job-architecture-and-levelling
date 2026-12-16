@@ -101,8 +101,8 @@ class Model:
 
     def build(self, path: Path):
         wb = self.wb
-        names = ["Cover", "Summary", "Architecture", "Roles", "Bias", "Sensitivity", "Guide", "Adjustments",
-                 "Subfactors", "Kit", "Settings", "Reconciliation"]
+        names = ["Cover", "Summary", "Architecture", "Roles", "Bias", "Robustness", "Sensitivity", "Guide",
+                 "Adjustments", "Subfactors", "Levels", "Kit", "Settings", "Reconciliation"]
         wb.active.title = names[0]
         for n in names[1:]:
             wb.create_sheet(n)
@@ -112,7 +112,9 @@ class Model:
         self.adjustments(wb["Adjustments"])
         self.kit(wb["Kit"])
         self.role_sheet(wb["Roles"])
+        self.levels_sheet(wb["Levels"])
         self.sensitivity(wb["Sensitivity"])
+        self.robustness(wb["Robustness"])
         self.bias(wb["Bias"])
         self.architecture(wb["Architecture"])
         self.summary(wb["Summary"])
@@ -149,8 +151,10 @@ class Model:
         R["f_names"], R["f_weights"] = "Settings!$B$8:$B$11", "Settings!$C$8:$C$11"
         put(ws, "B12", "Sum")
         put(ws, "C12", "=SUM(C8:C11)")
-        note(ws, "F8", "Illustrative weights of the EU-wide guidelines on gender-neutral job evaluation (EC and EIGE, "
-                       "March 2026). The guidelines ask for them to be adapted only for an objective, gender-neutral reason.")
+        note(ws, "F5", "The default of the guidelines' Tool 5 (sheet 4, factor and subfactor plan).")
+        note(ws, "F8", "Default weights of the EU-wide guidelines on gender-neutral job evaluation (EC and EIGE, "
+                       "March 2026), Tool 5. The guidelines ask for them to be adapted only for an objective, "
+                       "gender-neutral reason.")
 
         put(ws, "B14", "From points to grades", bold=True, size=11)
         rows = [("Grade width, points", C.GRADE_WIDTH, "g_width", None,
@@ -160,9 +164,14 @@ class Model:
                  "roles near a break. Change it to see roles move."),
                 ("Number of grades", None, "g_n", None, "Enough grades to reach the highest-scoring role."),
                 ("Boundary zone, points", C.BOUNDARY, "g_boundary", None,
-                 "A role this close to a break goes back to the committee: one level on a 10-point subfactor moves it."),
+                 "A role this close to a break goes back to the committee: one level of mental effort moves it. "
+                 "The Robustness sheet tries every one-level change."),
                 ("Dominated role: share of one gender", C.DOMINATED, "dominated", None,
-                 "A convention in occupational-segregation studies, not a legal threshold.")]
+                 "The rule of Tool 5, sheet 3: 60% or more women, or 60% or more men. A convention, not a legal "
+                 "threshold."),
+                ("Tool 5 default group, points", C.EIGE_GROUP, "eige", None,
+                 "Tool 5's own grouping (sheet 8): ten groups of 10% of the scale from 0 points. Shown next to the "
+                 "grades, not used for them.")]
         for i, (label, value, key, fill, text) in enumerate(rows, start=15):
             put(ws, f"B{i}", label)
             R[key] = f"Settings!$C${i}"
@@ -224,8 +233,8 @@ class Model:
         R["s_factor"] = f"Subfactors!$B${first}:$B${last}"
         R["s_base"] = f"Subfactors!$E${first}:$E${last}"
         note(ws, f"H{last + 2}", "Knowledge runs from 0 to 8 to follow the European Qualifications Framework; the "
-                                  "others from 0 (does not apply) to 5. The split inside each factor is this "
-                                  "repository's own: see docs/verification.md.")
+                                  "others from 0 (does not apply) to 5. Base points are the default of the guidelines' "
+                                  "Tool 5: each subfactor's share of 1,200 points. Levels sheet: what each level means.")
 
     # ---- Guide ---------------------------------------------------------------------------------------
     def guide(self, ws):
@@ -297,13 +306,15 @@ class Model:
         L0, P0 = 7, 7 + K                       # first level column (G), first points column (U)
         F0 = P0 + K                             # factor totals
         c = {"total": F0 + 4, "grade": F0 + 5, "dist": F0 + 6, "flag": F0 + 7, "key": F0 + 8, "hc": F0 + 9,
-             "women": F0 + 10, "share": F0 + 11, "dom": F0 + 12, "kpts": F0 + 13, "kgrade": F0 + 14}
+             "women": F0 + 10, "share": F0 + 11, "dom": F0 + 12, "kpts": F0 + 13, "kgrade": F0 + 14,
+             "eige": F0 + 15, "edist": F0 + 16}
         assert col(c["total"]) == "AM"
         widths(ws, {"A": 22, "B": 17, "C": 6, "D": 6, "E": 20, "F": 30, **{col(k): 6 for k in range(L0, F0)},
-                    **{col(k): 11 for k in range(F0, c["kgrade"] + 1)}})
+                    **{col(k): 11 for k in range(F0, c["edist"] + 1)}})
         labels = ["Role", "Family", "Level", "Level no.", "Track", "Title", *self.codes, *self.codes, *C.FACTORS,
                   "Points", "Grade", "Points to the nearest break", "Back to committee", "Family | grade",
-                  "Headcount", "Women", "Women's share", "Dominance", "Kit points", "Kit grade"]
+                  "Headcount", "Women", "Women's share", "Dominance", "Kit points", "Kit grade",
+                  "Tool 5 default group", "Points to a Tool 5 break"]
         put(ws, "G4", "Levels", bold=True)
         put(ws, f"{col(P0)}4", "Points", bold=True)
         header(ws, 5, labels, height=45)
@@ -349,9 +360,12 @@ class Model:
                                             f'IF(1-{sh}>={R["dominated"]},"men-dominated","mixed"))'))
             put(ws, f"{col(c['kpts'])}{i}", f"=INDEX({R['k_pts']},MATCH(A{i},{R['k_role']},0))", color=GREEN)
             put(ws, f"{col(c['kgrade'])}{i}", f"=INDEX({R['k_grade']},MATCH(A{i},{R['k_role']},0))", color=GREEN)
+            put(ws, f"{col(c['eige'])}{i}", f"=MIN(INT({R['total']}/{R['eige']}),MAX(1,ROUNDUP({T}/{R['eige']},0)))")
+            put(ws, f"{col(c['edist'])}{i}", f"=MIN(MOD({T},{R['eige']}),{R['eige']}-MOD({T},{R['eige']}))", fmt=PTS)
             for key, value in (("total", float(t.points)), ("grade", int(t.grade)), ("dist", float(t.to_boundary)),
                                ("flag", "Yes" if t.boundary else None), ("share", float(t.women_share)),
-                               ("dom", t.dominance), ("kpts", int(t.kit_points)), ("kgrade", t.kit_grade)):
+                               ("dom", t.dominance), ("kpts", int(t.kit_points)), ("kgrade", t.kit_grade),
+                               ("eige", int(t.eige_group)), ("edist", float(t.eige_to_break))):
                 self.check("Roles", f"{role} {labels[c[key] - 1].lower()}", value, f"Roles!{col(c[key])}{i}")
         ws.conditional_formatting.add(f"{col(c['flag'])}{first}:{col(c['flag'])}{last}",
                                       CellIsRule(operator="equal", formula=['"Yes"'], fill=FLAG))
@@ -409,6 +423,99 @@ class Model:
             self.check("Sensitivity", f"Roles whose grade changes, {n}", int((s[n] != s[names[0]]).sum()),
                        f"Sensitivity!{gc}{r}")
         R["sens_changes"] = {n: f"Sensitivity!{col(3 + 2 * j)}{r}" for j, n in enumerate(names)}
+
+    # ---- Levels --------------------------------------------------------------------------------------
+    def levels_sheet(self, ws):
+        desc = self.o["d"]["descriptors"]
+        name = self.sub.set_index("code")["subfactor"]
+        title(ws, "Levels: what each level means",
+              "The level descriptions of the EU guidelines' factor and subfactor plan (EC and EIGE, 2026, CC BY 4.0), "
+              "unchanged.")
+        widths(ws, {"A": 7, "B": 30, "C": 7, "D": 60, "E": 110})
+        header(ws, 4, ["Code", "Subfactor", "Level", "Headline", "Description"], height=18)
+        for i, t in enumerate(desc.itertuples(index=False), start=5):
+            put(ws, f"A{i}", t.subfactor, color=BLUE)
+            put(ws, f"B{i}", name[t.subfactor], color=BLUE)
+            put(ws, f"C{i}", int(t.level), color=BLUE)
+            put(ws, f"D{i}", t.descriptor, color=BLUE)
+            put(ws, f"E{i}", t.description if isinstance(t.description, str) else None, color=BLUE)
+        ws.freeze_panes = "A5"
+
+    # ---- Robustness ----------------------------------------------------------------------------------
+    def robustness(self, ws):
+        R, o = self.R, self.o
+        rc, rf, L0 = R["rc"], R["r_first"], R["L0"]
+        K = len(self.codes)
+        rb = o["robustness"]
+        ch = o["changes"].set_index(["role", "subfactor", "move"])["grade"]
+        title(ws, "Robustness: one level either way",
+              "The grade of each role if one level, on one subfactor, were one higher or one lower: what a second "
+              "evaluator's disagreement would do. The bands stay as in Settings; a blank is a move the scale does not allow.")
+        widths(ws, {"A": 24, "B": 8, "C": 9, **{col(k): 6 for k in range(4, 4 + 2 * K)},
+                    col(4 + 2 * K): 11, col(5 + 2 * K): 11})
+        top = 29
+        U0, D0 = 4, 4 + K
+        cz, mz = col(4 + 2 * K), col(5 + 2 * K)
+        put(ws, f"{col(U0)}{top - 1}", "Grade with one level more on", bold=True)
+        put(ws, f"{col(D0)}{top - 1}", "Grade with one level less on", bold=True)
+        header(ws, top, ["Role", "Grade", "Points", *self.codes, *self.codes, "Changes tried", "Changes that move it"],
+               height=30)
+        first, last = top + 1, top + self.n
+        for i, role in enumerate(self.roles.index, start=first):
+            rr = rf + i - first
+            T = f"$C{i}"
+            put(ws, f"A{i}", f"=Roles!A{rr}", color=GREEN)
+            put(ws, f"B{i}", f"=Roles!{col(rc['grade'])}{rr}", color=GREEN)
+            put(ws, f"C{i}", f"=Roles!{col(rc['total'])}{rr}", color=GREEN, fmt=PTS)
+            for k, code in enumerate(self.codes):
+                srow = R["s_first"] + k
+                lvl, top_, step = f"Roles!{col(L0 + k)}{rr}", f"Subfactors!$D${srow}", f"Subfactors!$G${srow}"
+                g = "MIN({n},MAX(1,INT(({T}{sign}{step}-{s})/{w})+1))".format(
+                    n=R["g_n"], T=T, step=step, s=R["g_start"], w=R["g_width"], sign="{sign}")
+                put(ws, f"{col(U0 + k)}{i}", f'=IF({lvl}>={top_},"",{g.format(sign="+")})')
+                put(ws, f"{col(D0 + k)}{i}", f'=IF({lvl}<=0,"",{g.format(sign="-")})')
+                for move, c0 in ((1, U0), (-1, D0)):
+                    key = (role, code, move)
+                    self.check("Robustness", f"{role} grade, {code} {'+1' if move > 0 else '-1'}",
+                               int(ch[key]) if key in ch.index else None, f"Robustness!{col(c0 + k)}{i}")
+            rng = f"{col(U0)}{i}:{col(D0 + K - 1)}{i}"
+            put(ws, f"{cz}{i}", f"=COUNT({rng})")
+            put(ws, f"{mz}{i}", f'=COUNTIF({rng},"<"&B{i})+COUNTIF({rng},">"&B{i})', bold=True)
+            self.check("Robustness", f"{role} changes tried", int(rb.loc[role, "changes"]), f"Robustness!{cz}{i}")
+            self.check("Robustness", f"{role} changes that move it", int(rb.loc[role, "moves"]), f"Robustness!{mz}{i}")
+        ws.conditional_formatting.add(f"{mz}{first}:{mz}{last}",
+                                      CellIsRule(operator="greaterThan", formula=["0"], fill=FLAG))
+        ws.freeze_panes = f"D{first}"
+
+        # summary on top
+        put(ws, "A4", "Summary", bold=True, size=11)
+        rows = [("Roles that one level can move", f'=COUNTIF({mz}{first}:{mz}{last},">0")', "rob_movable",
+                 int((rb["moves"] > 0).sum())),
+                ("Roles that hold whatever single level changes", f"=COUNTIF({mz}{first}:{mz}{last},0)", "rob_stable",
+                 int((rb["moves"] == 0).sum())),
+                ("Single one-level changes tried", f"=SUM({cz}{first}:{cz}{last})", "rob_changes", int(rb["changes"].sum())),
+                ("Changes that move a grade", f"=SUM({mz}{first}:{mz}{last})", "rob_moves", int(rb["moves"].sum()))]
+        for j, (label, f, key, value) in enumerate(rows, start=5):
+            put(ws, f"A{j}", label)
+            put(ws, f"C{j}", f, bold=True)
+            R[key] = f"Robustness!$C${j}"
+            self.check("Robustness", label, value, f"Robustness!C{j}")
+        bs = o["robust_by_subfactor"]
+        h = 10
+        put(ws, f"A{h}", "By subfactor", bold=True, size=11)
+        header(ws, h + 1, ["Subfactor", "Points per level", "Changes tried", "Changes that move a grade"], start=1,
+               height=30)
+        for k, code in enumerate(self.codes):
+            j = h + 2 + k
+            uc, dc = col(U0 + k), col(D0 + k)
+            up, dn = f"{uc}{first}:{uc}{last}", f"{dc}{first}:{dc}{last}"
+            grade = f"$B${first}:$B${last}"
+            put(ws, f"A{j}", f'="{code} "&Subfactors!C{R["s_first"] + k}', color=GREEN)
+            put(ws, f"B{j}", f"=Subfactors!G{R['s_first'] + k}", color=GREEN, fmt=PTS)
+            put(ws, f"C{j}", f"=COUNT({up})+COUNT({dn})")
+            put(ws, f"D{j}", f"=SUMPRODUCT(ISNUMBER({up})*({up}<>{grade}))+SUMPRODUCT(ISNUMBER({dn})*({dn}<>{grade}))")
+            self.check("Robustness", f"{code} changes tried", int(bs.loc[code, "size"]), f"Robustness!C{j}")
+            self.check("Robustness", f"{code} changes that move a grade", int(bs.loc[code, "sum"]), f"Robustness!D{j}")
 
     # ---- Bias ----------------------------------------------------------------------------------------
     def bias(self, ws):
@@ -549,6 +656,36 @@ class Model:
                 self.check("Summary", f"Grade {g} women's share", float(bg.loc[g, "women_share"]), f"Summary!D{r}")
             self.check("Summary", f"Grade {g} roles near a break", int(bg.loc[g, "boundary"]), f"Summary!E{r}")
         r += 2
+        put(ws, f"A{r}", "One level either way (Robustness sheet)", bold=True, size=11)
+        for label, ref, value in (("Roles that one level can move", R["rob_movable"], int((o["robustness"]["moves"] > 0).sum())),
+                                  ("Roles that hold whatever single level changes", R["rob_stable"],
+                                   int((o["robustness"]["moves"] == 0).sum())),
+                                  ("Single one-level changes tried", R["rob_changes"], int(o["robustness"]["changes"].sum())),
+                                  ("Changes that move a grade", R["rob_moves"], int(o["robustness"]["moves"].sum()))):
+            r += 1
+            put(ws, f"A{r}", label)
+            put(ws, f"B{r}", f"={ref}", color=GREEN)
+        r += 2
+        put(ws, f"A{r}", "Tool 5's default groups (10% of the scale), for comparison", bold=True, size=11)
+        r += 1
+        header(ws, r, ["Group", "Roles", "Lowest points"], height=18)
+        eg = r_["eige_group"].value_counts()
+        g0 = r + 1
+        for g in range(C.TOTAL_POINTS // C.EIGE_GROUP, 0, -1):
+            r += 1
+            put(ws, f"A{r}", g)
+            put(ws, f"B{r}", f"=COUNTIF({R['r_eige']},A{r})")
+            put(ws, f"C{r}", f"=(A{r}-1)*{R['eige']}", fmt=COUNT)
+            self.check("Summary", f"Tool 5 group {g} roles", int(eg.get(g, 0)), f"Summary!B{r}")
+        r += 1
+        put(ws, f"A{r}", "Groups used")
+        put(ws, f"B{r}", f'=COUNTIF(B{g0}:B{r - 1},">0")', bold=True)
+        self.check("Summary", "Tool 5 groups used", int(r_["eige_group"].nunique()), f"Summary!B{r}")
+        r += 1
+        put(ws, f"A{r}", "Roles near a Tool 5 break")
+        put(ws, f"B{r}", f'=COUNTIF({R["r_edist"]},"<"&{R["g_boundary"]})', bold=True)
+        self.check("Summary", "Roles near a Tool 5 break", int((r_["eige_to_break"] < C.BOUNDARY).sum()), f"Summary!B{r}")
+        r += 2
         put(ws, f"A{r}", "Roles whose grade changes under another weighting", bold=True, size=11)
         for n, ref in R["sens_changes"].items():
             r += 1
@@ -589,9 +726,11 @@ class Model:
         lines = [
             "Levels 36 roles on the 14 subfactors of the EU guidelines on gender-neutral job evaluation: a base level "
             "per job level, then family adjustments, each with its reason.",
-            "Turns levels into points on a 1,000-point plan weighted 40/35/15/10, and points into equal-width grades.",
+            f"Turns levels into points on the {C.TOTAL_POINTS:,}-point default plan of the guidelines' Tool 5, "
+            "weighted 40/35/15/10, and points into equal-width grades.",
             "Builds the job architecture: grades down, families across, and the roles too close to a break to call.",
             "Tests the result: who holds each role, other weightings, and each overlooked subfactor left out in turn.",
+            "Tries every one-level change a second evaluator could make, to show which disagreements move a grade.",
         ]
         for i, text in enumerate(lines, start=6):
             put(ws, f"C{i}", text)
@@ -608,10 +747,12 @@ class Model:
             "Architecture": "The job architecture: grades down, families across.",
             "Roles": "Levels on 14 subfactors, points, grade, distance to a break, holders, kit grade.",
             "Bias": "Points by who holds the role; each overlooked subfactor left out in turn.",
+            "Robustness": "The grade of every role with any one level moved up or down by one.",
             "Sensitivity": "The same levels under the kit's weights and equal weights.",
             "Guide": "The levelling guide: the base level of each subfactor at each job level.",
             "Adjustments": "Family adjustments to the guide, each with its reason.",
             "Subfactors": "The point plan: subfactors, top levels and points.",
+            "Levels": "What each level of each subfactor means, in the guidelines' own words.",
             "Kit": "The four-factor evaluation of pay-transparency-readiness-kit, for comparison.",
             "Settings": "Factor weights, grade bands, thresholds.",
             "Reconciliation": "Each figure checked against the Python pipeline.",

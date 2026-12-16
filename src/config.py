@@ -33,11 +33,11 @@ LEVELS = ["L1", "L2", "L3", "L4", "L5", "L6"]
 FACTORS = ["Skills", "Responsibility", "Effort", "Working conditions"]
 
 # ---- The point plan --------------------------------------------------------------------------------
-# Factor weights: the illustrative weights of the EU-wide guidelines on gender-neutral job evaluation
-# (EC and EIGE, March 2026), as recorded in pay-transparency-readiness-kit. The split across subfactors
-# is this repository's own (data/subfactors.csv): the guidelines' Excel tool carries a default split that
-# could not be read here, see docs/verification.md.
-TOTAL_POINTS = 1000
+# The default configuration of the guidelines' Tool 5 (EC and EIGE, March 2026, sheet "4. Factor and subfactor
+# plan"): 1,200 points, factor weights 40/35/15/10, and each subfactor's share of the 1,200 points in
+# data/subfactors.csv (knowledge and people 12%, physical effort 4%, organisational environment 3%...).
+# Points per level = subfactor points / top level x level, as in Tool 5. See docs/verification.md.
+TOTAL_POINTS = 1200
 FACTOR_WEIGHTS = {"Skills": 40, "Responsibility": 35, "Effort": 15, "Working conditions": 10}
 
 # Alternative weightings for the sensitivity test: subfactor points are rescaled inside each factor.
@@ -51,15 +51,19 @@ WEIGHTINGS = {
 # Equal-width point bands, GRADE_WIDTH points each (7.5% of the scale). Where the bands start is not a
 # matter of taste: model.place_bands picks the start, a multiple of 5 between GRADE_FROM and
 # GRADE_FROM + GRADE_WIDTH, that leaves the fewest roles near a break (ties: the lowest).
-# A role closer than BOUNDARY points to a break goes back to the committee: one level on a
-# 10-point subfactor (mental effort, say) is enough to move it.
-GRADE_WIDTH = 75
-GRADE_FROM = 200
-BOUNDARY = 10
+# A role closer than BOUNDARY points (1% of the scale) to a break goes back to the committee: one level on
+# mental effort (12 points) is enough to move it.
+GRADE_WIDTH = 90
+GRADE_FROM = 240
+BOUNDARY = 12
+# Tool 5's own default grouping ("8. Job grouping"): ten groups of 10% of the scale from 0 points.
+# Reported next to the bands above, not used for the grades.
+EIGE_GROUP = 120
 
 # ---- Bias tests ------------------------------------------------------------------------------------
 # A role is women-dominated when at least this share of its holders are women, men-dominated when at
-# least this share are men. A convention in occupational-segregation studies, not a legal threshold.
+# least this share are men: the rule of Tool 5, sheet "3. Gender representation" (60% or more women,
+# 40% or less). A convention, not a legal threshold.
 DOMINATED = 0.60
 # Subfactors the guidelines single out as often overlooked in jobs held mostly by women: each is dropped
 # in turn to show who would lose points.

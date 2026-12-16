@@ -1,88 +1,88 @@
-subfactor,level,descriptor
-1.1,0,Not required
-1.1,1,Basic general education (EQF 1)
-1.1,2,Basic job knowledge after short instruction (EQF 2)
-1.1,3,Completed vocational training or equivalent experience (EQF 3)
-1.1,4,Upper secondary education plus job experience (EQF 4)
-1.1,5,Short-cycle tertiary or several years of specialised experience (EQF 5)
-1.1,6,Bachelor's degree or equivalent professional expertise (EQF 6)
-1.1,7,Master's degree or deep expertise across a whole field (EQF 7)
-1.1,8,Doctorate or recognised authority in the field (EQF 8)
-1.2,0,Not required
-1.2,1,Exchanges routine information with colleagues
-1.2,2,Explains and answers questions for colleagues or customers
-1.2,3,Regularly advises or instructs others; handles some difficult conversations
-1.2,4,"Persuades, negotiates or calms people as a core part of the job"
-1.2,5,Represents the organisation in high-stakes negotiation or communication
-1.3,0,Not required
-1.3,1,Follows set procedures; problems are referred on
-1.3,2,Chooses between known solutions
-1.3,3,Solves non-routine problems inside an established field
-1.3,4,Diagnoses complex problems and designs solutions
-1.3,5,"Resolves new, strategic problems with no precedent"
-1.4,0,Not required
-1.4,1,"Organises own tasks, set by others"
-1.4,2,Plans own work over days or weeks
-1.4,3,Plans work for a team or a process
-1.4,4,Plans resources across several teams or projects
-1.4,5,Sets plans and priorities for a whole function
-1.5,0,Not required
-1.5,1,Ordinary keyboard or tool use
-1.5,2,"Fast, accurate keyboard work or simple equipment"
-1.5,3,Precise manual work or operating machinery or vehicles
-1.5,4,Highly precise work where errors carry risk
-1.5,5,Exceptional dexterity or coordination
-2.1,0,No responsibility for others
-2.1,1,Shows new colleagues the work or supports others informally
-2.1,2,"Coaches, trains or cares for others as part of the role"
-2.1,3,Supervises a team day to day
-2.1,4,Manages managers or a whole unit
-2.1,5,Leads a function across the country
-2.2,0,Not responsible
-2.2,1,Careful use of own equipment
-2.2,2,Safe use and upkeep of shared equipment or stock
-2.2,3,"Responsible for valuable equipment, machinery or stock"
-2.2,4,Responsible for a site's equipment and stock
-2.2,5,Accountable for major assets
-2.3,0,Not responsible
-2.3,1,Records and retrieves routine information
-2.3,2,Keeps accurate records others rely on
-2.3,3,Handles confidential or personal data
-2.3,4,Interprets and protects sensitive data for the organisation
-2.3,5,Accountable for the integrity of critical information
-2.4,0,Not responsible
-2.4,1,Handles small sums or follows spending rules
-2.4,2,Processes payments or contributes to targets
-2.4,3,Owns a budget or a revenue target
-2.4,4,Accountable for a unit's budget or revenue
-2.4,5,Accountable for a country's financial results
-3.1,0,Not required
-3.1,1,Occasional concentration
-3.1,2,Regular concentration for parts of the day
-3.1,3,Sustained concentration for most of the day
-3.1,4,"Intense concentration, often under time pressure"
-3.1,5,"Intense, sustained concentration where lapses are costly"
-3.2,0,Not required
-3.2,1,Occasional pressure from others' demands
-3.2,2,Regular pressure or difficult contacts
-3.2,3,Frequent demanding contacts or conflict
-3.2,4,"Sustained emotional load: distressed, angry or vulnerable people"
-3.2,5,"Constant, intense emotional demands"
-3.3,0,Not required
-3.3,1,Mostly seated work
-3.3,2,"Some standing, walking or light lifting"
-3.3,3,"Regular lifting, carrying or standing"
-3.3,4,Heavy or sustained physical work for most of the shift
-3.3,5,Very heavy physical work throughout
-4.1,0,No notable risks
-4.1,1,Normal office environment
-4.1,2,Some unpleasant conditions or monitored work
-4.1,3,"Regular exposure to noise, cold, abuse or injury risk"
-4.1,4,Frequent exposure to hazards
-4.1,5,Constant exposure to serious hazards
-4.2,0,No notable demands
-4.2,1,Regular hours
-4.2,2,"Some evening work, travel or reachability"
-4.2,3,"Shifts, on-call or frequent travel"
-4.2,4,Rotating shifts including nights and weekends
-4.2,5,Continuous shifts or permanent availability
+subfactor,level,descriptor,description
+1.1,0,Does not apply,
+1.1,1,Basic general knowledge (EQF 1),The job requires basic knowledge to carry out simple tasks.
+1.1,2,Basic factual knowledge of a field of work (EQF 2),"The job requires simple thinking and practical knowledge to use information, complete tasks and solve routine problems using basic rules and tools."
+1.1,3,"Knowledge of facts, principles and general ideas in a job area (EQF 3)","The job requires a range of thinking and practical knowledge to do tasks and solve problems by choosing and using basic methods, tools, materials and information."
+1.1,4,Factual and theoretical knowledge in broad contexts within a field of work (EQF 4),The job requires a range of thinking and practical knowledge to find solutions to specific problems in the job or study area.
+1.1,5,Specialised and theoretical knowledge within a field of work and an awareness of the limits of that knowledge (EQF 5),The job requires a comprehensive range of cognitive and practical knowledge to develop creative solutions to abstract problems.
+1.1,6,Advanced knowledge of a field of work with a deep understanding of theories and principles (EQF 6),"The job requires high-level knowledge, showing expertise and practical knowledge, to solve complex and unexpected problems within a specialised area."
+1.1,7,"Very specialised knowledge, including the newest ideas in the field (EQF 7)",The job requires deep awareness of knowledge issues within and between fields. Specialised skills are needed for research and innovation to create new knowledge and combine knowledge from different areas.
+1.1,8,"Knowledge at the highest, most advanced level in a field and where fields overlap (EQF 8)","The job requires the most advanced and specialised knowledge, including combining and judging ideas, to solve critical research and innovation problems and expand or change existing knowledge or professional practice."
+1.2,0,Not applicable,
+1.2,1,Basic communication and interpersonal skills required,The job requires the ability to share simple information clearly and to show courtesy and respect in simple interactions.
+1.2,2,Standard communication and interaction with others,"The job holder is required to communicate with colleagues or customers in structured settings. Tact, empathy and basic relationship building are required."
+1.2,3,Effective communication and interpersonal relationships,"The job holder is required to adapt communication to different audiences and foster trust, cooperation and positive working relationships."
+1.2,4,Advanced communication and interpersonal skills,"The job holder is required to manage complex interactions, mediate interpersonal conflicts and support group collaboration."
+1.2,5,Strong communication and interpersonal skills,"The job holder is required to lead communication strategies, influence decisions, manage complex communications and cultivate inclusive, high-trust environments that influence and inspire others."
+1.3,0,Not applicable,"The job does not require any problem-solving. Tasks are routine, with no need for independent judgement or solutions."
+1.3,1,Routine problems,"The job requires solving minor, routine problems that occur regularly. Solutions are already known and are easy to follow."
+1.3,2,Standard problems,"The job involves solving problems with defined alternatives. Some judgement is needed, but help is usually available."
+1.3,3,Variable problems,"The job involves dealing with different kinds of problems that require careful thinking, research into different options or adjusting existing ways of doing things. Guidance and resources may be limited."
+1.3,4,Non-standard problems,"The job involves solving complex, non-standard problems involving multiple factors to consider. Solutions often require careful analysis and the adaptation of current methods."
+1.3,5,Complex problems,"The job holder is required to solve highly complex, unique problems with no clear or predefined solutions. Innovative solutions are needed, requiring critical thinking."
+1.4,0,Not applicable,The job does not require any planning or organisational skills.
+1.4,1,Limited planning required,"Tasks are set by others or are predefined, with minimal need for adjustment."
+1.4,2,Basic organisational skills required,The job involves planning and organising one’s own work within set deadlines. Some input into scheduling and prioritisation of tasks.
+1.4,3,Moderate organisational skills required,"The job requires the organising and prioritising of multiple tasks, with some level of adjustment to plans on the basis of changing circumstances or deadlines."
+1.4,4,Advanced organisational skills required,"The job requires planning and managing complex, often overlapping tasks or schedules. The job requires a degree of autonomy and joint planning, and managing interdependencies across teams or departments."
+1.4,5,High-level planning and organisational skills required,"The job requires the formulation of long-term strategic plans and the handling of uncertainty. It involves a high level of autonomy, requiring the defining of organisational direction through structured and forward-thinking planning."
+1.5,0,Not applicable,The job does not require any particular physical skills (although there is likely to be some physical activity).
+1.5,1,Minimal physical skills required,"The job requires basic physical skills, such as handling light objects or using simple tools."
+1.5,2,Basic physical skills required,"The job requires some physical skills that involve light to moderate physical effort. There is some requirement for dexterity beyond the everyday needs of life. Manipulation may be required, but precision is not necessary."
+1.5,3,Moderate physical skills required,"The job requires physical effort beyond basic tasks, such as the careful handling of fine tools, materials or people. Dexterity and hand–eye coordination are typically required. There is a need for precision and/or speed."
+1.5,4,High level of physical skills required,The job requires frequent physical exertion and the use of advanced physical skills or techniques in demanding conditions. The work generally involves detailed levels of hand–eye and sensory coordination and/or speed.
+1.5,5,Expert physical skills required,"The job requires expert-level physical skills, often in specialised conditions, including high-level coordination, precision, endurance or speed. This includes high levels of hand–eye and sensory coordination, in addition to precise hand or finger dexterity, which are fundamental parts of the job."
+2.1,0,Does not apply,The job does not require any responsibility for people.
+2.1,1,Very limited,"Not required to supervise or perform a caregiving role. The job may involve providing basic guidance to or orientation for others, such as helping new colleagues settle in."
+2.1,2,Basic responsibility for people,"Provides support, guidance or advice to individuals or small teams. This could include assisting with personal development, providing informal mentoring or guiding others through tasks with minimal decision-making power. It may involve contributing to others’ sense of safety and comfort, but with limited decision-making authority or accountability for outcomes."
+2.1,3,Moderate responsibility for people,"The job includes overseeing or coordinating the work and well-being of others. This may involve supervising, providing regular support, managing conflicts, responding to an individual’s needs and ensuring the personal and professional development of individuals."
+2.1,4,High level of responsibility for people,"The job involves significant responsibility for the well-being and development of others. This includes making decisions that affect others’ jobs, tasks or welfare, such as managing teams, providing care, teaching or ensuring psychological safety. It can also include hiring, evaluating, motivating, coaching and leading workers."
+2.1,5,Full responsibility for people,"The job involves complete responsibility and accountability for the well-being and development of others (including patients or children) and/or leading, directing and managing others, including setting objectives, making strategic decisions and overseeing the welfare and development of those under supervision. It includes hiring, firing, evaluating, motivating, training, developing staff, conducting pay reviews, determining pay and staffing levels, or managing complex care or support systems. The job involves overall accountability for managing an organisation’s entire workforce or a significant part of a large organisation."
+2.2,0,Not applicable,The job does not involve any responsibility for goods or equipment.
+2.2,1,Limited responsibility for goods or equipment,"The job involves the care and proper use of low-value tools or materials, with minimal responsibility for their maintenance or security."
+2.2,2,Some responsibility for goods or equipment,"The job involves the use and maintenance of equipment or stock, and the job holder is responsible for ensuring resources are used appropriately and safely."
+2.2,3,Moderate responsibility for goods or equipment,The job involves the regular use and maintenance of more valuable equipment or materials. It may include managing resources or ensuring equipment stays in good condition.
+2.2,4,Considerable responsibility for goods or equipment,"The job involves overseeing valuable resources, making sure they are secure, maintained and functioning to meet goals. This includes protecting important physical or natural assets and deciding on the ordering of various equipment and supplies."
+2.2,5,Full responsibility for goods or equipment,"The job involves managing the entire life cycle of goods or equipment, including buying, maintenance, security and disposal. It may involve handling high-value or sensitive assets and planning for long-term resource needs. This includes ordering a wide range of valuable equipment and possibly adapting or designing equipment, buildings, land or other physical resources."
+2.3,0,Not applicable,The job does not require any responsibility for information.
+2.3,1,Very limited responsibility for information,"The job involves using basic information to perform tasks, with little or no responsibility for sourcing, processing or safeguarding the information."
+2.3,2,Limited responsibility for information,"The job requires the individual to gather, process or share information in a controlled way, following guidelines or predefined procedures."
+2.3,3,Moderate responsibility for information,"The job involves managing information to ensure it is accurate, of high quality and secure. The job holder may make decisions about the handling of sensitive data."
+2.3,4,Considerable responsibility for information,"The job manages large amounts of valuable or sensitive information, deciding what is needed and how it is used and ensuring it is protected."
+2.3,5,Full responsibility for information,"The job has major responsibility for sourcing, analysing and deciding on information use, ensuring legal and strategic compliance, and overseeing how information is managed organisation-wide."
+2.4,0,Not applicable,The job does not require any responsibility for financial resources.
+2.4,1,Very limited responsibility for financial resources,"The job involves handling small amounts of cash or processing simple transactions, such as recording expenses or maintaining basic financial records."
+2.4,2,Limited responsibility for financial resources,"The job involves handling limited financial resources, such as managing small budgets, processing invoices or participating in financial planning discussions."
+2.4,3,Moderate responsibility for financial resources,"The job requires handling significant financial resources, including managing budgets, overseeing expenditures, being accountable for spending and participating in financial decision-making."
+2.4,4,Considerable responsibility for financial resources,"The job involves managing large budgets or financial portfolios, making decisions on allocations, or overseeing the financial integrity for a department or organisation. The job may include liaising with auditors or financial officers."
+2.4,5,Full responsibility for financial resources,"The job involves taking complete responsibility for financial planning and oversight across the organisation, including setting budgets, developing financial policies, making strategic financial decisions affecting the entire organisation and liaising with external financial bodies or auditors."
+3.1,0,Not applicable,The job does not require any significant mental effort or concentration.
+3.1,1,Limited mental effort,"The job involves tasks that require only low levels of mental effort, such as basic attention and following simple instructions with few competing demands for attention."
+3.1,2,Moderate mental effort,"The job involves tasks that require focus, such as analysing straightforward information or performing repetitive tasks that require attention to detail."
+3.1,3,High level of mental effort,"The job involves frequent concentration on complex tasks that require considerable mental effort, such as interpreting complex data."
+3.1,4,Very high level of mental effort,"The job requires continuous high-level mental concentration, with few or no breaks, involving intellectually demanding tasks that require continuous focus."
+3.1,5,Intense mental effort,"The job involves sustained, intense mental effort for long periods, often requiring creative thinking and managing complex or novel problems."
+3.2,0,Not applicable,The job does not require any psychosocial or emotional effort.
+3.2,1,Minimal psychosocial and emotional effort,There is little to no need to manage emotional responses. The job involves minimal exposure to emotionally demanding situations.
+3.2,2,Occasional psychosocial and emotional effort,"The job requires occasional involvement in emotionally demanding situations, such as handling minor conflicts or dealing with upset individuals."
+3.2,3,Moderate psychosocial and emotional effort,"The job requires the regular management of emotional responses, such as dealing with sensitive or challenging individuals or situations."
+3.2,4,High psychosocial and emotional effort,"The job involves frequent exposure to emotionally charged situations, requiring significant resilience and managing personal emotions while interacting with others."
+3.2,5,Extreme psychosocial and emotional effort,"The job involves constant exposure to highly emotional or stressful circumstances, requiring continuous emotional control and the ability to manage highly sensitive, vulnerable or distressed individuals."
+3.3,0,Not applicable,The job does not require any physical effort.
+3.3,1,Minimal physical effort,"The job involves light physical tasks, such as occasional lifting or moving light objects."
+3.3,2,Low physical effort,"The job involves moderate physical effort, such as standing for long periods, occasional lifting, or repetitive or monotonous movements."
+3.3,3,Moderate physical effort,"The job requires consistent physical effort, such as regular lifting of moderate weight, manual handling of materials, prolonged standing or walking or monotonous or repetitive hand/arm movements."
+3.3,4,High physical effort,"The job requires frequent heavy lifting, physically demanding and repetitive tasks, or prolonged exposure to physically tough conditions."
+3.3,5,Extreme physical effort,"The job requires continuous heavy and/or physical effort, often in challenging conditions, including lifting heavy loads, extensive manual labour, physically demanding environments, or tasks that involve sustained, monotonous motion with little opportunity for rest or variation."
+4.1,0,Not applicable,"No exposure to unpleasant, dangerous or challenging physical, psychological or emotional working conditions, and no risk of injury or health issues."
+4.1,1,Minimal exposure to hazards or stress,"The job involves little or no exposure to physical hazards (e.g. chemicals, moving equipment, noise) and minimal emotional or psychological risks (e.g. occasional routine tasks with no emotional burden). There is minor exposure to dust, dirt, fumes, noise, waste, poor lighting, etc."
+4.1,2,Occasional exposure to hazards or stress,"The job involves occasional exposure to mild physical risks (e.g. working with light machinery, occasional noise) or psychosocial risks (e.g. occasional interpersonal conflict or minor repetitive tasks). Exposure occurs two to three times a year."
+4.1,3,Regular exposure to hazards or stress,"The job requires regular exposure to physical hazards (e.g. exposure to chemicals, temperature extremes or minor risk of injury) or moderate psychological risks (e.g. isolation, repetitive tasks or occasional threats of violence). It may occur monthly or as a build-up of milder hazards."
+4.1,4,Frequent exposure to significant hazards or stress,"The job involves frequent exposure to physical risks (e.g. working in high-risk environments, regularly handling chemicals or from safety risks such as cuts or abrasions) and significant psychosocial risks (e.g. handling threats of violence, harassment or prolonged exposure to high-pressure situations)."
+4.1,5,Constant exposure to extreme hazards or stress,"The job requires continuous exposure to severe physical hazards (e.g. handling dangerous chemicals, working with heavy machinery or significant risk of injury) and high-level psychosocial risks (e.g. high emotional strain, constant exposure to harassment or working in crisis situations)."
+4.2,0,Not applicable,"The job does not involve irregular working hours, travel or other organisational demands."
+4.2,1,Minimal organisational demands,The job requires standard working hours with no night shifts or irregular schedules. There is little or no need for travel or digital connectivity beyond typical working hours.
+4.2,2,Occasional organisational demands,"The job may involve occasional irregular hours (e.g. the requirement to work weekends or holidays), minimal travel or limited digital connectivity outside normal working hours."
+4.2,3,Regular organisational demands,"The job requires regular shift work, night shifts or irregular hours and involves moderate travel or frequent digital connectivity after hours."
+4.2,4,Frequent organisational demands,"The job requires frequent night shifts, irregular working hours and extended periods of digital connectivity. Regular travel between locations or to external workplaces is also required."
+4.2,5,Constant organisational demands,"The job involves constant exposure to irregular working hours, frequent night shifts, extensive travel (both local and international) and ongoing digital connectivity, often requiring work outside normal hours, including weekends and public holidays."

@@ -34,6 +34,9 @@ def test_every_text_has_its_italian(out):
     for s in d["subfactors"]:
         assert it["subfactors"][s["code"]]["name"] and it["subfactors"][s["code"]]["definition"]
         assert len(it["levels"][s["code"]]) == len(s["levels"])
+        assert all(it["levels"][s["code"]])
+        # every official description has its translation, and only those
+        assert [bool(x) for x in it["level_text"][s["code"]]] == [bool(x) for x in s["level_text"]]
 
 
 def test_old_links_still_land_on_the_tool():

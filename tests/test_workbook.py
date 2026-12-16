@@ -39,7 +39,7 @@ def test_a_wrong_python_value_is_caught(built, tmp_path):
 def test_every_calculating_sheet_is_reconciled(built):
     m, _, _ = built
     areas = {area for area, *_ in m.checks}
-    assert set(m.wb.sheetnames) - areas == {"Cover", "Guide", "Adjustments", "Kit", "Reconciliation"}
+    assert set(m.wb.sheetnames) - areas == {"Cover", "Guide", "Adjustments", "Levels", "Kit", "Reconciliation"}
 
 
 def test_the_workbook_is_reproducible(out, tmp_path):

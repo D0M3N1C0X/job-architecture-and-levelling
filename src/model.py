@@ -1,12 +1,13 @@
 """
-From role description to grade, in five steps that a job evaluation committee would recognise:
+From role description to grade, in six steps that a job evaluation committee would recognise:
 
 1. Level each role on the 14 subfactors: the levelling guide gives a base level for each job level, and
    each family adjustment adds or removes levels for a stated reason (data/guide.csv, data/adjustments.csv).
 2. Turn levels into points: level / top level x the subfactor's points (data/subfactors.csv).
 3. Turn points into grades with equal-width bands, and flag the roles close to a break.
-4. Compare with the four-factor evaluation of pay-transparency-readiness-kit.
+4. Compare with the four-factor evaluation of pay-transparency-readiness-kit and with Tool 5's default groups.
 5. Test the result for gender bias: who holds each role, other weightings, subfactors dropped in turn.
+6. Test it for the committee: which single one-level disagreement would move a role to another grade.
 
 Every step is a function of the CSV files and config.py, so the Excel model can redo it with formulas.
 """
@@ -123,6 +124,41 @@ def holders(employees: pd.DataFrame) -> pd.DataFrame:
     return h
 
 
+def eige_group(p: float) -> int:
+    """Tool 5's default grouping: group 1 holds 0-120 points, group 10 1,081-1,200 (10% of the scale each)."""
+    return int(min(C.TOTAL_POINTS // C.EIGE_GROUP, max(1, math.ceil(p / C.EIGE_GROUP))))
+
+
+def one_level(lv: pd.DataFrame, sub: pd.DataFrame, bands: Bands, grade: pd.Series) -> pd.DataFrame:
+    """Every single one-level change a second evaluator could make: each role, each subfactor, one level up and one
+    down (where the scale allows), with the grade it would give. The bands stay where they are."""
+    top = sub.set_index("code")["max_level"]
+    step = subfactor_points(sub, C.FACTOR_WEIGHTS) / top
+    base = (lv * step).sum(axis=1)
+    rows = []
+    for role in lv.index:
+        for code in lv.columns:
+            for move in (1, -1):
+                new = lv.loc[role, code] + move
+                if 0 <= new <= top[code]:
+                    g = bands.grade(base[role] + move * step[code])
+                    rows.append({"role": role, "subfactor": code, "move": move, "grade": g,
+                                 "moved": g != grade[role]})
+    return pd.DataFrame(rows)
+
+
+def robustness(changes: pd.DataFrame, roles: pd.DataFrame) -> pd.DataFrame:
+    """Per role: how many single one-level changes move its grade, and on which subfactors (+ up, - down)."""
+    out = []
+    for role in roles.index:
+        c = changes[changes["role"] == role]
+        hit = c[c["moved"]]
+        out.append({"role": role, "changes": len(c), "moves": int(c["moved"].sum()),
+                    "up": " ".join(hit.loc[hit["move"] > 0, "subfactor"]),
+                    "down": " ".join(hit.loc[hit["move"] < 0, "subfactor"])})
+    return pd.DataFrame(out).set_index("role")
+
+
 KIT_WEIGHTS = {"skills": 35, "effort": 15, "responsibility": 35, "working_conditions": 15}
 KIT_GRADES = [(100, "A"), (160, "B"), (200, "C"), (250, "D"), (300, "E"), (340, "F"), (400, "G")]
 
@@ -147,6 +183,8 @@ def run(d: dict | None = None) -> dict:
     roles["grade"] = roles["points"].map(bands.grade)
     roles["to_boundary"] = roles["points"].map(bands.to_boundary)
     roles["boundary"] = roles["to_boundary"] < C.BOUNDARY
+    roles["eige_group"] = roles["points"].map(eige_group)
+    roles["eige_to_break"] = (roles["points"] % C.EIGE_GROUP).map(lambda x: min(x, C.EIGE_GROUP - x))
     roles = roles.join(holders(d["employees"])).join(kit(d))
     # rank on each scheme, 1 = highest, to compare two scales with different ranges
     roles["rank"] = roles["points"].rank(ascending=False, method="min").astype(int)
@@ -166,6 +204,9 @@ def run(d: dict | None = None) -> dict:
                           "share_lost": float((lost[m] / roles.loc[m, "points"]).mean()) if m.any() else float("nan"),
                           "grade_down": int(((g < roles["grade"]) & m).sum())})
     within = within_level(roles)
+    changes = one_level(lv, sub, bands, roles["grade"])
+    robust = robustness(changes, roles)
+    by_sub = changes.groupby("subfactor")["moved"].agg(["sum", "size"]).reindex(sub["code"])
     by_grade = roles.groupby("grade").agg(roles=("points", "size"), headcount=("headcount", "sum"),
                                           women=("women", "sum"), boundary=("boundary", "sum"))
     by_grade = by_grade.reindex(range(1, bands.n + 1), fill_value=0)
@@ -173,7 +214,8 @@ def run(d: dict | None = None) -> dict:
     by_dom = roles.groupby("dominance").agg(roles=("points", "size"), headcount=("headcount", "sum"),
                                             points=("points", "mean"))
     return {"d": d, "levels": lv, "points": pts, "roles": roles, "sensitivity": sens,
-            "drops": pd.DataFrame(drops), "within": within, "by_grade": by_grade, "by_dominance": by_dom, "bands": bands, "matrix": matrix(roles, bands)}
+            "drops": pd.DataFrame(drops), "within": within, "by_grade": by_grade, "by_dominance": by_dom, "bands": bands,
+            "matrix": matrix(roles, bands), "changes": changes, "robustness": robust, "robust_by_subfactor": by_sub}
 
 
 def within_level(roles: pd.DataFrame) -> pd.DataFrame:

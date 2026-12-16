@@ -2,7 +2,7 @@
 The one-page brief for the head of reward: deliverables/brief.html.
 
 One decision on the table: adopt the grade structure as the committee's starting point, and settle three things
-before anyone looks at pay: the three roles on an edge, the overlooked subfactors, and the weights. Every figure comes
+before anyone looks at pay: the roles a single level can move, the overlooked subfactors, and the weights. Every figure comes
 from build_report.facts, so the brief cannot disagree with the report. Built for A4 and one page:
 tools/render_brief.py renders the PDF and refuses to write it if it runs longer.
 """
@@ -90,7 +90,7 @@ a {{ color: var(--accent); text-decoration: none; }}
 
 <div class="kpis">
   <div class="kpi"><b>{f['n']} → {f['grades']}</b><span>roles into grades of equal value, {C.GRADE_WIDTH} points wide</span></div>
-  <div class="kpi"><b>{len(edge)}</b><span>roles within {C.BOUNDARY} points of a break: the committee's first agenda item</span></div>
+  <div class="kpi"><b>{f['movable']} of {f['n']}</b><span>roles one level on one subfactor can move; {len(edge)} sit within {C.BOUNDARY} points of a break</span></div>
   <div class="kpi"><b>{f['spearman']:.2f}</b><span>rank agreement with the four-factor evaluation already in use</span></div>
   <div class="kpi"><b>{f['changes'][names[2]]} of {f['n']}</b><span>roles change grade if the four factors are weighted equally</span></div>
   <div class="kpi"><b>{pct(f['women_bottom'])} → {pct(f['women_top'])}</b><span>women in grade 1 against grade {f['grades']}</span></div>
@@ -101,8 +101,9 @@ a {{ color: var(--accent); text-decoration: none; }}
   <h2><span class="no">1</span>From description to grade</h2>
   <p>Every role has a written profile. A levelling guide gives each of the 14 subfactors of the EU guidelines a base
   level per job level; {len(o['d']['adjustments'])} family adjustments, each with its reason, add what the guide
-  misses. No level is typed into a role. A 1,000-point plan weighted 40/35/15/10 turns levels into points, and
-  equal-width bands, placed where the fewest roles sit near a break, turn points into grades.</p>
+  misses; every level is described in the guidelines' own words. No level is typed into a role. The guidelines'
+  default {C.TOTAL_POINTS:,}-point plan, weighted 40/35/15/10, turns levels into points, and equal-width bands, placed
+  where the fewest roles sit near a break, turn points into grades.</p>
   <p>Grades cut across job levels: at L1 and L2, {up_titles} sit a grade above Tech, Sales and Finance, because
   their effort and working conditions score higher.</p>
   <table>
@@ -114,7 +115,8 @@ a {{ color: var(--accent); text-decoration: none; }}
 </section>
 <section>
   <h2><span class="no">2</span>Too close to call</h2>
-  <p>One level on a 10-point subfactor would move each of these roles across a break:</p>
+  <p>Of {f['n_changes']} single one-level changes a second scorer could make, {f['n_moving']} move a grade. Responsibility
+  for people, at {f['step']['2.1']:.1f} points a level, moves the most. These roles move on almost any subfactor:</p>
   <table>
   <thead><tr><th>Role</th><th>Family, level</th><th>Points</th><th>Grade</th><th>To the break</th><th>People</th></tr></thead>
   <tbody>
@@ -136,13 +138,14 @@ a {{ color: var(--accent); text-decoration: none; }}
 <div class="do"><b>Decide:</b>
 <ol>
 <li>Adopt this structure as the committee's starting point, not its result: one analyst levelled it.</li>
-<li>Score the {len(edge)} roles on an edge first, with a second scorer, and record the reason for every level that moves.</li>
-<li>Agree the factor weights, and the split inside each factor, before the grades are linked to pay ranges.</li>
+<li>Score the {f['movable']} roles a single level can move first, the {len(edge)} on an edge before the rest, with a second scorer, and record the reason for every level that moves.</li>
+<li>Agree the factor weights and the points of each subfactor, the guidelines' defaults or others with a written reason, before the grades are linked to pay ranges.</li>
 <li>Publish the criteria and the grade of every role to employees (Directive Article 6).</li>
 </ol></div>
 
-<div class="flag"><b>The number to check first.</b> The split of points inside each factor is this analysis's own: the
-EU guidelines' default sits in a spreadsheet tool not yet checked. Replace it before the committee meets.</div>
+<div class="flag"><b>The number to check first.</b> The level of responsibility for people. It is the heaviest step in the
+plan, and the one where a single disagreement moves the most roles; the guidelines' own descriptions of its six levels
+are in the workbook and the role leveller.</div>
 
 <div class="cant"><b>What the data cannot say</b>
 <ul>

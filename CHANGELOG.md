@@ -2,6 +2,30 @@
 
 What changed and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## December 2026: the guidelines' own plan
+
+The four assumptions the first version marked as its own are now checked at the source or tested.
+
+- **The point plan is Tool 5's default**, read from the guidelines' supporting Excel: 1,200 points (was 1,000),
+  the same 40/35/15/10 factor weights, and each subfactor's default share (knowledge and people 144 points each,
+  organisational environment 36). The split inside each factor was this repository's own before.
+- **Every level is described in the guidelines' words** (`data/levels.csv`, CC BY 4.0): a headline and a
+  description for each of the 87 levels, in the report, the workbook (new Levels sheet) and the role leveller,
+  which shows the description under each choice. The Italian is this repository's translation.
+- **Three adjustments corrected** against those descriptions: Customer Service environment to level 3 (verbal
+  abuse at least monthly), a level of physical effort for Customer Service (repetitive keyboard and headset work),
+  Finance responsibility for financial resources from L1 (processing invoices). 33 adjustments, was 32.
+- **The 60% rule for a gender-dominated role is Tool 5's own** (sheet 3), no longer only a convention.
+- **One level either way**: every single one-level change a second evaluator could make (958) is rerun with the
+  bands fixed. 158 move a grade; 22 of the 36 roles can be moved by one, 14 cannot; responsibility for people moves
+  the most. New report section 6 and Robustness sheet; the committee's agenda now starts from these roles.
+- **Tool 5's default grouping** (ten groups of 120 points) is reported next to the grades: 6 groups used, 10 roles
+  within 12 points of a break against 6 with the rule-placed bands.
+- Bands are 90 points wide (7.5% of the new scale) and start at 255; the edge is 12 points (one level of mental
+  effort). 36 roles still fall into 7 grades; 6 are on an edge (was 3 within 10 points). With the kit's weights 9
+  roles change grade (was 6), with equal weights 24 (was 25). Spearman with the kit stays 0.98.
+- The workbook reconciles 2,486 figures with pandas (was 1,290). Brief, covers and tool screenshot redone.
+
 ## December 2026: the leveller grades a whole file
 
 - **The role leveller moved to `web/`, published at `/tool/`**, in the portfolio's shared design (light and dark,

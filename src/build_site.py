@@ -45,7 +45,9 @@ def site_data(o: dict) -> dict:
         "weightings": [{"name": n, "weights": w} for n, w in C.WEIGHTINGS.items()],
         "subfactors": [{"code": t.code, "factor": t.factor, "name": t.subfactor, "definition": t.definition,
                         "points": int(t.points), "max_level": int(t.max_level),
-                        "levels": list(desc.loc[desc["subfactor"] == t.code].sort_values("level")["descriptor"])}
+                        "levels": list(desc.loc[desc["subfactor"] == t.code].sort_values("level")["descriptor"]),
+                        "level_text": list(desc.loc[desc["subfactor"] == t.code].sort_values("level")["description"]
+                                           .fillna(""))}
                        for t in sub.itertuples(index=False)],
         "bands": {"start": b.start, "width": b.width, "n": b.n, "breaks": b.breaks, "boundary": C.BOUNDARY},
         "families": C.FAMILIES,

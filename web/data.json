@@ -1,17 +1,17 @@
 {
  "bands": {
-  "boundary": 10,
+  "boundary": 12,
   "breaks": [
-   310,
-   385,
-   460,
-   535,
-   610,
-   685
+   345,
+   435,
+   525,
+   615,
+   705,
+   795
   ],
   "n": 7,
-  "start": 235,
-  "width": 75
+  "start": 255,
+  "width": 90
  },
  "factors": [
   {
@@ -40,7 +40,7 @@
   "HR"
  ],
  "it": {
-  "_note": "Italian text for the role leveller (web/). One entry for every factor, family, subfactor, level descriptor and role in the English files; tests/test_web.py fails when one is missing. The English files stay the source of truth.",
+  "_note": "Italian text for the role leveller (web/). One entry for every factor, family, subfactor, level headline, level description and role in the English files; tests/test_site.py fails when one is missing. The English files stay the source of truth. The level headlines and descriptions are this repository's translation of the EU guidelines on gender-neutral job evaluation (EC and EIGE, 2026, CC BY 4.0); there is no official Italian version.",
   "factors": {
    "Effort": "Impegno",
    "Responsibility": "Responsabilità",
@@ -55,121 +55,238 @@
    "Sales": "Vendite",
    "Tech": "Tecnologia"
   },
-  "levels": {
+  "level_text": {
    "1.1": [
-    "Non richiesto",
-    "Istruzione generale di base (EQF 1)",
-    "Conoscenze di base del lavoro dopo un breve addestramento (EQF 2)",
-    "Formazione professionale completa o esperienza equivalente (EQF 3)",
-    "Diploma di scuola superiore più esperienza nel lavoro (EQF 4)",
-    "Istruzione terziaria breve o diversi anni di esperienza specialistica (EQF 5)",
-    "Laurea triennale o competenza professionale equivalente (EQF 6)",
-    "Laurea magistrale o competenza approfondita su un intero campo (EQF 7)",
-    "Dottorato o autorità riconosciuta nel campo (EQF 8)"
+    "",
+    "Il lavoro richiede conoscenze di base per svolgere compiti semplici.",
+    "Il lavoro richiede ragionamento semplice e conoscenze pratiche per usare informazioni, portare a termine compiti e risolvere problemi di routine con regole e strumenti di base.",
+    "Il lavoro richiede una gamma di capacità di ragionamento e di conoscenze pratiche per svolgere compiti e risolvere problemi scegliendo e applicando metodi, strumenti, materiali e informazioni di base.",
+    "Il lavoro richiede una gamma di capacità di ragionamento e di conoscenze pratiche per trovare soluzioni a problemi specifici nel proprio ambito di lavoro o di studio.",
+    "Il lavoro richiede un'ampia gamma di conoscenze cognitive e pratiche per sviluppare soluzioni creative a problemi astratti.",
+    "Il lavoro richiede conoscenze di alto livello, competenza ed esperienza pratica per risolvere problemi complessi e imprevisti in un ambito specialistico.",
+    "Il lavoro richiede una consapevolezza approfondita delle questioni di conoscenza all'interno di un ambito e tra ambiti diversi. Servono competenze specialistiche per la ricerca e l'innovazione, per creare nuove conoscenze e combinare conoscenze di aree diverse.",
+    "Il lavoro richiede le conoscenze più avanzate e specialistiche, compresa la capacità di combinare e valutare idee, per risolvere problemi critici di ricerca e innovazione e ampliare o cambiare le conoscenze o la pratica professionale esistenti."
    ],
    "1.2": [
-    "Non richiesto",
-    "Scambia informazioni di routine con i colleghi",
-    "Spiega e risponde alle domande di colleghi o clienti",
-    "Consiglia o istruisce altri con regolarità; gestisce alcune conversazioni difficili",
-    "Convince, negozia o calma le persone come parte centrale del lavoro",
-    "Rappresenta l'organizzazione in negoziazioni o comunicazioni ad alta posta in gioco"
+    "",
+    "Il lavoro richiede di condividere informazioni semplici in modo chiaro e di mostrare cortesia e rispetto nelle interazioni semplici.",
+    "Chi svolge il lavoro deve comunicare con colleghi o clienti in contesti strutturati. Servono tatto, empatia e capacità di base di costruire relazioni.",
+    "Chi svolge il lavoro deve adattare la comunicazione a interlocutori diversi e favorire fiducia, cooperazione e rapporti di lavoro positivi.",
+    "Chi svolge il lavoro deve gestire interazioni complesse, mediare conflitti tra persone e sostenere la collaborazione nei gruppi.",
+    "Chi svolge il lavoro deve guidare strategie di comunicazione, influenzare le decisioni, gestire comunicazioni complesse e coltivare ambienti inclusivi e di grande fiducia che influenzano e ispirano gli altri."
    ],
    "1.3": [
-    "Non richiesto",
-    "Segue procedure stabilite; i problemi passano ad altri",
-    "Sceglie tra soluzioni note",
-    "Risolve problemi non di routine dentro un campo consolidato",
-    "Diagnostica problemi complessi e progetta soluzioni",
-    "Risolve problemi nuovi e strategici senza precedenti"
+    "Il lavoro non richiede di risolvere problemi. I compiti sono di routine, senza bisogno di giudizio autonomo o di soluzioni.",
+    "Il lavoro richiede di risolvere problemi minori e di routine che si presentano regolarmente. Le soluzioni sono già note e facili da seguire.",
+    "Il lavoro comporta la soluzione di problemi con alternative definite. Serve un certo giudizio, ma di solito è disponibile un aiuto.",
+    "Il lavoro comporta problemi di diverso tipo che richiedono una riflessione attenta, la ricerca tra opzioni diverse o l'adattamento dei modi di lavorare esistenti. Indicazioni e risorse possono essere limitate.",
+    "Il lavoro comporta la soluzione di problemi complessi e non standard, con molti fattori da considerare. Le soluzioni richiedono spesso un'analisi attenta e l'adattamento dei metodi in uso.",
+    "Chi svolge il lavoro deve risolvere problemi molto complessi e unici, senza soluzioni chiare o predefinite. Servono soluzioni innovative, che richiedono pensiero critico."
    ],
    "1.4": [
-    "Non richiesto",
-    "Organizza le proprie attività, assegnate da altri",
-    "Pianifica il proprio lavoro su giorni o settimane",
-    "Pianifica il lavoro di un team o di un processo",
-    "Pianifica le risorse tra più team o progetti",
-    "Fissa piani e priorità di un'intera funzione"
+    "Il lavoro non richiede capacità di pianificazione o di organizzazione.",
+    "I compiti sono stabiliti da altri o predefiniti, con un bisogno minimo di adattamento.",
+    "Il lavoro comporta pianificare e organizzare il proprio lavoro entro scadenze stabilite. Qualche contributo alla programmazione e alle priorità dei compiti.",
+    "Il lavoro richiede di organizzare più compiti e stabilirne le priorità, adattando in parte i piani al cambiare delle circostanze o delle scadenze.",
+    "Il lavoro richiede di pianificare e gestire compiti o calendari complessi, spesso sovrapposti. Richiede un certo grado di autonomia e di pianificazione condivisa, e la gestione delle interdipendenze tra gruppi o reparti.",
+    "Il lavoro richiede di formulare piani strategici di lungo periodo e di gestire l'incertezza. Comporta un alto grado di autonomia e la definizione della direzione dell'organizzazione con una pianificazione strutturata e lungimirante."
    ],
    "1.5": [
-    "Non richiesto",
-    "Uso ordinario di tastiera o strumenti",
-    "Lavoro alla tastiera veloce e preciso o attrezzature semplici",
-    "Lavoro manuale di precisione o conduzione di macchinari o veicoli",
-    "Lavoro di alta precisione dove gli errori comportano rischi",
-    "Destrezza o coordinazione eccezionali"
+    "Il lavoro non richiede particolari abilità fisiche (anche se è probabile un po' di attività fisica).",
+    "Il lavoro richiede abilità fisiche di base, come maneggiare oggetti leggeri o usare strumenti semplici.",
+    "Il lavoro richiede alcune abilità fisiche, con uno sforzo da leggero a moderato. Serve una certa destrezza, oltre quella della vita quotidiana. Può servire manipolazione, ma non precisione.",
+    "Il lavoro richiede uno sforzo fisico oltre i compiti di base, come maneggiare con cura strumenti fini, materiali o persone. Servono di solito destrezza e coordinazione occhio-mano, con precisione e/o velocità.",
+    "Il lavoro richiede sforzi fisici frequenti e l'uso di abilità o tecniche fisiche avanzate in condizioni impegnative. Comporta in genere una coordinazione occhio-mano e sensoriale fine e/o velocità.",
+    "Il lavoro richiede abilità fisiche di livello esperto, spesso in condizioni specialistiche, con coordinazione, precisione, resistenza o velocità elevate. Comprende alti livelli di coordinazione occhio-mano e sensoriale e una destrezza precisa di mani o dita, parti fondamentali del lavoro."
    ],
    "2.1": [
-    "Nessuna responsabilità verso altri",
-    "Mostra il lavoro ai nuovi colleghi o aiuta gli altri in modo informale",
-    "Affianca, forma o assiste altri come parte del ruolo",
-    "Supervisiona un team giorno per giorno",
-    "Gestisce altri responsabili o un'intera unità",
-    "Guida una funzione a livello nazionale"
+    "Il lavoro non comporta alcuna responsabilità verso altre persone.",
+    "Non è richiesto di supervisionare né di svolgere un ruolo di cura. Il lavoro può comportare indicazioni di base o l'orientamento di altre persone, per esempio aiutare i nuovi colleghi ad ambientarsi.",
+    "Dà supporto, indicazioni o consigli a singole persone o a piccoli gruppi. Può includere sostenere lo sviluppo personale, fare da mentore in modo informale o guidare altri nei compiti, con un potere decisionale minimo. Può contribuire al senso di sicurezza e di benessere degli altri, ma con autorità decisionale e responsabilità sui risultati limitate.",
+    "Il lavoro comprende supervisionare o coordinare il lavoro e il benessere di altre persone. Può comportare supervisione, supporto regolare, gestione dei conflitti, risposta ai bisogni individuali e cura dello sviluppo personale e professionale delle persone.",
+    "Il lavoro comporta una responsabilità significativa per il benessere e lo sviluppo di altre persone, comprese decisioni che incidono sul loro lavoro, sui loro compiti o sul loro benessere, come gestire gruppi, prestare cura, insegnare o garantire la sicurezza psicologica. Può includere anche assumere, valutare, motivare, fare coaching e guidare lavoratori.",
+    "Il lavoro comporta la piena responsabilità per il benessere e lo sviluppo di altre persone (compresi pazienti o bambini) e/o guidare, dirigere e gestire altri, fissando obiettivi, prendendo decisioni strategiche e curando il benessere e lo sviluppo delle persone supervisionate. Comprende assumere, licenziare, valutare, motivare, formare e sviluppare il personale, condurre le revisioni retributive, stabilire retribuzioni e organici, o gestire sistemi complessi di cura o di supporto. Il lavoro comporta la responsabilità complessiva della gestione di tutto il personale di un'organizzazione o di una parte significativa di una grande organizzazione."
    ],
    "2.2": [
-    "Nessuna responsabilità",
-    "Uso attento della propria attrezzatura",
-    "Uso sicuro e manutenzione di attrezzature o scorte comuni",
-    "Responsabile di attrezzature, macchinari o scorte di valore",
-    "Responsabile di attrezzature e scorte di un sito",
-    "Risponde di beni rilevanti"
+    "Il lavoro non comporta alcuna responsabilità per beni o attrezzature.",
+    "Il lavoro comporta la cura e l'uso corretto di strumenti o materiali di basso valore, con una responsabilità minima per la loro manutenzione o sicurezza.",
+    "Il lavoro comporta l'uso e la manutenzione di attrezzature o scorte, e chi lo svolge deve assicurare che le risorse siano usate in modo appropriato e sicuro.",
+    "Il lavoro comporta l'uso e la manutenzione regolari di attrezzature o materiali di maggior valore. Può includere la gestione delle risorse o il mantenimento delle attrezzature in buono stato.",
+    "Il lavoro comporta la supervisione di risorse di valore, assicurando che siano protette, mantenute e funzionanti per raggiungere gli obiettivi. Comprende la tutela di beni fisici o naturali importanti e le decisioni sugli ordini di attrezzature e forniture.",
+    "Il lavoro comporta la gestione dell'intero ciclo di vita di beni o attrezzature, compresi acquisto, manutenzione, sicurezza e dismissione. Può comportare beni di alto valore o sensibili e la pianificazione del fabbisogno di risorse nel lungo periodo. Comprende l'ordine di un'ampia gamma di attrezzature di valore ed eventualmente l'adattamento o la progettazione di attrezzature, edifici, terreni o altre risorse fisiche."
    ],
    "2.3": [
-    "Nessuna responsabilità",
-    "Registra e recupera informazioni di routine",
-    "Tiene registrazioni accurate su cui altri fanno affidamento",
-    "Tratta dati riservati o personali",
-    "Interpreta e protegge dati sensibili per l'organizzazione",
-    "Risponde dell'integrità di informazioni critiche"
+    "Il lavoro non comporta alcuna responsabilità per le informazioni.",
+    "Il lavoro comporta l'uso di informazioni di base per svolgere i compiti, con poca o nessuna responsabilità per reperirle, elaborarle o proteggerle.",
+    "Il lavoro richiede di raccogliere, elaborare o condividere informazioni in modo controllato, seguendo linee guida o procedure predefinite.",
+    "Il lavoro comporta la gestione delle informazioni per assicurarne accuratezza, qualità e sicurezza. Chi lo svolge può prendere decisioni sul trattamento di dati sensibili.",
+    "Il lavoro gestisce grandi quantità di informazioni di valore o sensibili, decidendo quali servono e come usarle e assicurandone la protezione.",
+    "Il lavoro ha una responsabilità primaria nel reperire e analizzare le informazioni e nel decidere come usarle, assicurando la conformità legale e strategica e supervisionando la gestione delle informazioni in tutta l'organizzazione."
    ],
    "2.4": [
-    "Nessuna responsabilità",
-    "Gestisce piccole somme o segue regole di spesa",
-    "Elabora pagamenti o contribuisce a obiettivi",
-    "Ha un budget o un obiettivo di ricavi",
-    "Risponde del budget o dei ricavi di un'unità",
-    "Risponde dei risultati finanziari di un paese"
+    "Il lavoro non comporta alcuna responsabilità per risorse finanziarie.",
+    "Il lavoro comporta la gestione di piccole somme in contanti o l'elaborazione di transazioni semplici, come registrare spese o tenere registri contabili di base.",
+    "Il lavoro comporta la gestione di risorse finanziarie limitate, come gestire piccoli budget, elaborare fatture o partecipare alle discussioni di pianificazione finanziaria.",
+    "Il lavoro richiede la gestione di risorse finanziarie significative, compresi la gestione di budget, il controllo delle spese, la responsabilità della spesa e la partecipazione alle decisioni finanziarie.",
+    "Il lavoro comporta la gestione di budget o portafogli finanziari ampi, decisioni sulle allocazioni o la supervisione dell'integrità finanziaria di un reparto o di un'organizzazione. Può includere i rapporti con revisori o responsabili finanziari.",
+    "Il lavoro comporta la piena responsabilità della pianificazione e del controllo finanziario in tutta l'organizzazione, compresi la definizione dei budget, lo sviluppo delle politiche finanziarie, le decisioni finanziarie strategiche che riguardano l'intera organizzazione e i rapporti con enti finanziari esterni o revisori."
    ],
    "3.1": [
-    "Non richiesto",
-    "Concentrazione occasionale",
-    "Concentrazione regolare per parte della giornata",
-    "Concentrazione prolungata per gran parte della giornata",
-    "Concentrazione intensa, spesso con tempi stretti",
-    "Concentrazione intensa e prolungata, dove un errore costa caro"
+    "Il lavoro non richiede un impegno mentale o una concentrazione significativi.",
+    "Il lavoro comporta compiti che richiedono solo un basso impegno mentale, come un'attenzione di base e seguire istruzioni semplici, con poche richieste di attenzione in concorrenza tra loro.",
+    "Il lavoro comporta compiti che richiedono concentrazione, come analizzare informazioni semplici o svolgere compiti ripetitivi che richiedono attenzione ai dettagli.",
+    "Il lavoro comporta una concentrazione frequente su compiti complessi che richiedono un impegno mentale considerevole, come interpretare dati complessi.",
+    "Il lavoro richiede una concentrazione mentale continua e di alto livello, con poche pause o nessuna, su compiti intellettualmente impegnativi che richiedono attenzione costante.",
+    "Il lavoro comporta un impegno mentale intenso e prolungato per lunghi periodi, che richiede spesso pensiero creativo e la gestione di problemi complessi o nuovi."
    ],
    "3.2": [
-    "Non richiesto",
-    "Pressione occasionale dalle richieste altrui",
-    "Pressione regolare o contatti difficili",
-    "Contatti impegnativi o conflitti frequenti",
-    "Carico emotivo prolungato: persone in difficoltà, arrabbiate o vulnerabili",
-    "Richieste emotive costanti e intense"
+    "Il lavoro non richiede alcun impegno psicosociale o emotivo.",
+    "C'è poco o nessun bisogno di gestire le proprie reazioni emotive. Il lavoro comporta un'esposizione minima a situazioni emotivamente impegnative.",
+    "Il lavoro richiede un coinvolgimento occasionale in situazioni emotivamente impegnative, come gestire piccoli conflitti o persone turbate.",
+    "Il lavoro richiede di gestire regolarmente le proprie reazioni emotive, per esempio con persone o situazioni delicate o difficili.",
+    "Il lavoro comporta un'esposizione frequente a situazioni cariche di emozioni, che richiede una notevole capacità di tenuta e la gestione delle proprie emozioni nell'interazione con gli altri.",
+    "Il lavoro comporta un'esposizione costante a circostanze molto emotive o stressanti, che richiede un controllo emotivo continuo e la capacità di gestire persone molto sensibili, vulnerabili o in difficoltà."
    ],
    "3.3": [
-    "Non richiesto",
-    "Lavoro per lo più seduto",
-    "Un po' in piedi, camminando o sollevando pesi leggeri",
-    "Sollevare, trasportare o stare in piedi con regolarità",
-    "Lavoro fisico pesante o prolungato per gran parte del turno",
-    "Lavoro fisico molto pesante per tutto il turno"
+    "Il lavoro non richiede alcuno sforzo fisico.",
+    "Il lavoro comporta compiti fisici leggeri, come sollevare o spostare di tanto in tanto oggetti leggeri.",
+    "Il lavoro comporta uno sforzo fisico moderato, come stare in piedi a lungo, sollevamenti occasionali o movimenti ripetitivi o monotoni.",
+    "Il lavoro richiede uno sforzo fisico costante, come sollevare regolarmente pesi moderati, movimentare materiali a mano, stare a lungo in piedi o camminare, o compiere movimenti monotoni o ripetitivi di mani e braccia.",
+    "Il lavoro richiede sollevamenti pesanti frequenti, compiti fisicamente impegnativi e ripetitivi o un'esposizione prolungata a condizioni fisicamente dure.",
+    "Il lavoro richiede uno sforzo fisico pesante e continuo, spesso in condizioni difficili, compresi il sollevamento di carichi pesanti, un lavoro manuale intenso, ambienti fisicamente impegnativi o compiti con movimenti monotoni e prolungati, con poche possibilità di riposo o di variazione."
    ],
    "4.1": [
-    "Nessun rischio rilevante",
-    "Normale ambiente d'ufficio",
-    "Alcune condizioni sgradevoli o lavoro monitorato",
-    "Esposizione regolare a rumore, freddo, aggressioni o rischio di infortunio",
-    "Esposizione frequente a pericoli",
-    "Esposizione costante a pericoli seri"
+    "Nessuna esposizione a condizioni di lavoro sgradevoli, pericolose o difficili sul piano fisico, psicologico o emotivo, e nessun rischio di infortunio o di problemi di salute.",
+    "Il lavoro comporta un'esposizione scarsa o nulla a rischi fisici (per esempio sostanze chimiche, macchinari in movimento, rumore) e rischi emotivi o psicologici minimi (per esempio compiti di routine occasionali senza carico emotivo). C'è una lieve esposizione a polvere, sporco, fumi, rumore, rifiuti, scarsa illuminazione e simili.",
+    "Il lavoro comporta un'esposizione occasionale a rischi fisici lievi (per esempio lavorare con macchinari leggeri, rumore occasionale) o a rischi psicosociali (per esempio conflitti interpersonali occasionali o piccoli compiti ripetitivi). L'esposizione avviene due o tre volte l'anno.",
+    "Il lavoro richiede un'esposizione regolare a rischi fisici (per esempio sostanze chimiche, temperature estreme o un rischio minore di infortunio) o a rischi psicologici moderati (per esempio isolamento, compiti ripetitivi o minacce occasionali di violenza). Può avvenire ogni mese o come accumulo di rischi più lievi.",
+    "Il lavoro comporta un'esposizione frequente a rischi fisici (per esempio lavorare in ambienti ad alto rischio, maneggiare regolarmente sostanze chimiche o rischi per la sicurezza come tagli o abrasioni) e a rischi psicosociali significativi (per esempio gestire minacce di violenza, molestie o un'esposizione prolungata a situazioni di forte pressione).",
+    "Il lavoro richiede un'esposizione continua a gravi rischi fisici (per esempio maneggiare sostanze chimiche pericolose, lavorare con macchinari pesanti o un rischio significativo di infortunio) e a rischi psicosociali elevati (per esempio forte carico emotivo, esposizione costante a molestie o lavoro in situazioni di crisi)."
    ],
    "4.2": [
-    "Nessuna richiesta rilevante",
-    "Orario regolare",
-    "Qualche lavoro serale, trasferta o reperibilità",
-    "Turni, reperibilità o trasferte frequenti",
-    "Turni a rotazione con notti e fine settimana",
-    "Turni continui o disponibilità permanente"
+    "Il lavoro non comporta orari irregolari, trasferte o altre esigenze organizzative.",
+    "Il lavoro richiede un orario standard, senza turni di notte né orari irregolari. C'è poco o nessun bisogno di trasferte o di reperibilità digitale oltre il normale orario di lavoro.",
+    "Il lavoro può comportare orari irregolari occasionali (per esempio lavorare nei fine settimana o nei festivi), trasferte minime o una reperibilità digitale limitata fuori dal normale orario di lavoro.",
+    "Il lavoro richiede regolarmente turni, turni di notte od orari irregolari, e comporta trasferte moderate o una frequente reperibilità digitale dopo l'orario di lavoro.",
+    "Il lavoro richiede frequenti turni di notte, orari irregolari e lunghi periodi di reperibilità digitale. Sono richiesti anche spostamenti regolari tra sedi o verso luoghi di lavoro esterni.",
+    "Il lavoro comporta un'esposizione costante a orari irregolari, frequenti turni di notte, trasferte estese (locali e internazionali) e una reperibilità digitale continua, che spesso richiede di lavorare fuori orario, compresi fine settimana e festivi."
+   ]
+  },
+  "levels": {
+   "1.1": [
+    "Non si applica",
+    "Conoscenze generali di base (EQF 1)",
+    "Conoscenze fattuali di base in un ambito di lavoro (EQF 2)",
+    "Conoscenza di fatti, principi e concetti generali in un ambito di lavoro (EQF 3)",
+    "Conoscenze fattuali e teoriche in contesti ampi di un ambito di lavoro (EQF 4)",
+    "Conoscenze specialistiche e teoriche in un ambito di lavoro, con la consapevolezza dei loro limiti (EQF 5)",
+    "Conoscenze avanzate di un ambito di lavoro, con una comprensione approfondita di teorie e principi (EQF 6)",
+    "Conoscenze altamente specialistiche, comprese le idee più recenti del settore (EQF 7)",
+    "Conoscenze al livello più alto e avanzato in un ambito e nei punti di contatto tra ambiti (EQF 8)"
+   ],
+   "1.2": [
+    "Non applicabile",
+    "Servono capacità comunicative e relazionali di base",
+    "Comunicazione e interazione standard con gli altri",
+    "Comunicazione efficace e buone relazioni interpersonali",
+    "Capacità comunicative e relazionali avanzate",
+    "Capacità comunicative e relazionali elevate"
+   ],
+   "1.3": [
+    "Non applicabile",
+    "Problemi di routine",
+    "Problemi standard",
+    "Problemi variabili",
+    "Problemi non standard",
+    "Problemi complessi"
+   ],
+   "1.4": [
+    "Non applicabile",
+    "Pianificazione limitata",
+    "Servono capacità organizzative di base",
+    "Servono capacità organizzative intermedie",
+    "Servono capacità organizzative avanzate",
+    "Servono capacità di pianificazione e organizzazione di alto livello"
+   ],
+   "1.5": [
+    "Non applicabile",
+    "Servono abilità fisiche minime",
+    "Servono abilità fisiche di base",
+    "Servono abilità fisiche intermedie",
+    "Servono abilità fisiche elevate",
+    "Servono abilità fisiche da esperto"
+   ],
+   "2.1": [
+    "Non si applica",
+    "Molto limitata",
+    "Responsabilità di base verso le persone",
+    "Responsabilità intermedia verso le persone",
+    "Responsabilità elevata verso le persone",
+    "Piena responsabilità verso le persone"
+   ],
+   "2.2": [
+    "Non applicabile",
+    "Responsabilità limitata per beni o attrezzature",
+    "Una certa responsabilità per beni o attrezzature",
+    "Responsabilità intermedia per beni o attrezzature",
+    "Responsabilità considerevole per beni o attrezzature",
+    "Piena responsabilità per beni o attrezzature"
+   ],
+   "2.3": [
+    "Non applicabile",
+    "Responsabilità molto limitata per le informazioni",
+    "Responsabilità limitata per le informazioni",
+    "Responsabilità intermedia per le informazioni",
+    "Responsabilità considerevole per le informazioni",
+    "Piena responsabilità per le informazioni"
+   ],
+   "2.4": [
+    "Non applicabile",
+    "Responsabilità molto limitata per risorse finanziarie",
+    "Responsabilità limitata per risorse finanziarie",
+    "Responsabilità intermedia per risorse finanziarie",
+    "Responsabilità considerevole per risorse finanziarie",
+    "Piena responsabilità per risorse finanziarie"
+   ],
+   "3.1": [
+    "Non applicabile",
+    "Impegno mentale limitato",
+    "Impegno mentale moderato",
+    "Impegno mentale elevato",
+    "Impegno mentale molto elevato",
+    "Impegno mentale intenso"
+   ],
+   "3.2": [
+    "Non applicabile",
+    "Impegno psicosociale ed emotivo minimo",
+    "Impegno psicosociale ed emotivo occasionale",
+    "Impegno psicosociale ed emotivo moderato",
+    "Impegno psicosociale ed emotivo elevato",
+    "Impegno psicosociale ed emotivo estremo"
+   ],
+   "3.3": [
+    "Non applicabile",
+    "Impegno fisico minimo",
+    "Impegno fisico basso",
+    "Impegno fisico moderato",
+    "Impegno fisico elevato",
+    "Impegno fisico estremo"
+   ],
+   "4.1": [
+    "Non applicabile",
+    "Esposizione minima a rischi o stress",
+    "Esposizione occasionale a rischi o stress",
+    "Esposizione regolare a rischi o stress",
+    "Esposizione frequente a rischi o stress significativi",
+    "Esposizione costante a rischi o stress estremi"
+   ],
+   "4.2": [
+    "Non applicabile",
+    "Esigenze organizzative minime",
+    "Esigenze organizzative occasionali",
+    "Esigenze organizzative regolari",
+    "Esigenze organizzative frequenti",
+    "Esigenze organizzative costanti"
    ]
   },
   "roles": {
@@ -380,7 +497,7 @@
  "roles": [
   {
    "family": "Customer Service",
-   "grade": 2,
+   "grade": 3,
    "level": "L1",
    "levels": [
     4,
@@ -394,11 +511,11 @@
     0,
     3,
     3,
-    1,
     2,
+    3,
     3
    ],
-   "points": 352.0,
+   "points": 436.8,
    "purpose": "Answers customers by phone, chat and email and resolves standard requests at first contact.",
    "role": "Customer Service L1",
    "title": "Customer Service Advisor"
@@ -419,18 +536,18 @@
     0,
     3,
     3,
-    1,
     2,
+    3,
     3
    ],
-   "points": 418.0,
+   "points": 507.6,
    "purpose": "Resolves the full range of customer requests, including complaints, without supervision.",
    "role": "Customer Service L2",
    "title": "Senior Customer Service Advisor"
   },
   {
    "family": "Customer Service",
-   "grade": 4,
+   "grade": 5,
    "level": "L3",
    "levels": [
     6,
@@ -444,11 +561,11 @@
     1,
     4,
     4,
-    1,
     2,
+    3,
     3
    ],
-   "points": 530.0,
+   "points": 638.4000000000001,
    "purpose": "Handles escalated and exceptional cases and is the floor's reference on policy.",
    "role": "Customer Service L3",
    "title": "Customer Service Specialist"
@@ -473,7 +590,7 @@
     1,
     3
    ],
-   "points": 590.0,
+   "points": 679.2,
    "purpose": "Leads a team of 10-15 advisers day to day and meets service levels.",
    "role": "Customer Service L4",
    "title": "Customer Service Team Leader"
@@ -498,7 +615,7 @@
     1,
     2
    ],
-   "points": 624.0,
+   "points": 718.8000000000001,
    "purpose": "Runs customer service in the country through team leaders.",
    "role": "Customer Service L5",
    "title": "Customer Service Manager"
@@ -523,7 +640,7 @@
     1,
     2
    ],
-   "points": 736.0,
+   "points": 850.8,
    "purpose": "Leads customer service for the country and sets its strategy.",
    "role": "Customer Service L6",
    "title": "Head of Customer Service"
@@ -548,7 +665,7 @@
     3,
     3
    ],
-   "points": 336.0,
+   "points": 405.6,
    "purpose": "Picks, packs, moves and checks goods on site to standard procedures.",
    "role": "Operations L1",
    "title": "Operations Associate"
@@ -573,7 +690,7 @@
     3,
     3
    ],
-   "points": 402.0,
+   "points": 476.4,
    "purpose": "Carries out the full range of site tasks and operates powered equipment.",
    "role": "Operations L2",
    "title": "Senior Operations Associate"
@@ -598,7 +715,7 @@
     3,
     3
    ],
-   "points": 514.0,
+   "points": 607.1999999999999,
    "purpose": "Handles exceptions on the floor and keeps a process running.",
    "role": "Operations L3",
    "title": "Operations Specialist"
@@ -623,7 +740,7 @@
     2,
     3
    ],
-   "points": 558.0,
+   "points": 652.8000000000001,
    "purpose": "Leads a shift team of 15-25 associates on the floor.",
    "role": "Operations L4",
    "title": "Shift Team Leader"
@@ -648,7 +765,7 @@
     1,
     2
    ],
-   "points": 644.0,
+   "points": 752.4000000000001,
    "purpose": "Runs the site's operations through shift leaders.",
    "role": "Operations L5",
    "title": "Operations Manager"
@@ -673,7 +790,7 @@
     1,
     2
    ],
-   "points": 756.0,
+   "points": 884.3999999999999,
    "purpose": "Leads operations for the country.",
    "role": "Operations L6",
    "title": "Head of Operations"
@@ -698,7 +815,7 @@
     1,
     1
    ],
-   "points": 300.0,
+   "points": 334.80000000000007,
    "purpose": "Builds and fixes well-defined parts of the company's systems under guidance.",
    "role": "Tech L1",
    "title": "Junior Engineer"
@@ -723,7 +840,7 @@
     1,
     2
    ],
-   "points": 376.0,
+   "points": 412.8,
    "purpose": "Designs and delivers features independently within a product area.",
    "role": "Tech L2",
    "title": "Engineer"
@@ -748,7 +865,7 @@
     1,
     2
    ],
-   "points": 488.0,
+   "points": 543.5999999999999,
    "purpose": "Owns the design of a component and solves the hardest technical problems in it.",
    "role": "Tech L3",
    "title": "Senior Engineer"
@@ -773,7 +890,7 @@
     1,
     2
    ],
-   "points": 574.0,
+   "points": 654.0,
    "purpose": "Leads a team of engineers and owns a system end to end.",
    "role": "Tech L4",
    "title": "Engineering Team Lead"
@@ -798,7 +915,7 @@
     1,
     2
    ],
-   "points": 624.0,
+   "points": 718.8000000000001,
    "purpose": "Runs several engineering teams in the country.",
    "role": "Tech L5",
    "title": "Engineering Manager"
@@ -823,7 +940,7 @@
     1,
     2
    ],
-   "points": 736.0,
+   "points": 850.8,
    "purpose": "Leads technology for the country.",
    "role": "Tech L6",
    "title": "Head of Technology"
@@ -848,7 +965,7 @@
     1,
     2
    ],
-   "points": 286.0,
+   "points": 326.40000000000003,
    "purpose": "Qualifies leads and sells standard products to small clients.",
    "role": "Sales L1",
    "title": "Sales Representative"
@@ -873,7 +990,7 @@
     1,
     2
    ],
-   "points": 372.0,
+   "points": 416.40000000000003,
    "purpose": "Manages a portfolio of clients and their revenue.",
    "role": "Sales L2",
    "title": "Account Manager"
@@ -898,7 +1015,7 @@
     1,
     2
    ],
-   "points": 484.0,
+   "points": 547.1999999999999,
    "purpose": "Manages key clients and complex deals.",
    "role": "Sales L3",
    "title": "Senior Account Manager"
@@ -923,7 +1040,7 @@
     1,
     2
    ],
-   "points": 550.0,
+   "points": 638.4,
    "purpose": "Leads a team of account managers to its revenue target.",
    "role": "Sales L4",
    "title": "Sales Team Leader"
@@ -948,7 +1065,7 @@
     1,
     2
    ],
-   "points": 624.0,
+   "points": 718.8000000000001,
    "purpose": "Runs sales in the country through team leaders.",
    "role": "Sales L5",
    "title": "Sales Manager"
@@ -973,7 +1090,7 @@
     1,
     2
    ],
-   "points": 736.0,
+   "points": 850.8,
    "purpose": "Leads sales for the country.",
    "role": "Sales L6",
    "title": "Head of Sales"
@@ -991,14 +1108,14 @@
     0,
     1,
     2,
-    0,
+    2,
     3,
     1,
     1,
     1,
     1
    ],
-   "points": 264.0,
+   "points": 336.00000000000006,
    "purpose": "Processes invoices, expenses and records to set procedures.",
    "role": "Finance L1",
    "title": "Finance Assistant"
@@ -1023,7 +1140,7 @@
     1,
     1
    ],
-   "points": 370.0,
+   "points": 406.80000000000007,
    "purpose": "Runs a part of the monthly close and its controls.",
    "role": "Finance L2",
    "title": "Accountant"
@@ -1048,7 +1165,7 @@
     1,
     1
    ],
-   "points": 482.0,
+   "points": 537.6,
    "purpose": "Owns complex accounts and reporting and resolves accounting issues.",
    "role": "Finance L3",
    "title": "Senior Accountant"
@@ -1073,7 +1190,7 @@
     1,
     1
    ],
-   "points": 568.0,
+   "points": 648.0,
    "purpose": "Leads a finance team and owns a process such as close or payables.",
    "role": "Finance L4",
    "title": "Finance Team Lead"
@@ -1098,7 +1215,7 @@
     1,
     2
    ],
-   "points": 644.0,
+   "points": 738.0,
    "purpose": "Runs finance for the country.",
    "role": "Finance L5",
    "title": "Finance Manager"
@@ -1123,7 +1240,7 @@
     1,
     2
    ],
-   "points": 756.0,
+   "points": 870.0,
    "purpose": "Leads finance for the country and signs off its accounts.",
    "role": "Finance L6",
    "title": "Head of Finance"
@@ -1148,7 +1265,7 @@
     1,
     1
    ],
-   "points": 294.0,
+   "points": 333.6,
    "purpose": "Keeps employee records and supports onboarding and HR administration.",
    "role": "HR L1",
    "title": "HR Assistant"
@@ -1173,7 +1290,7 @@
     1,
     1
    ],
-   "points": 386.0,
+   "points": 438.00000000000006,
    "purpose": "Advises employees and managers on policies and employment law.",
    "role": "HR L2",
    "title": "HR Advisor"
@@ -1198,7 +1315,7 @@
     1,
     1
    ],
-   "points": 498.0,
+   "points": 568.8000000000001,
    "purpose": "Handles complex employee relations cases and HR projects.",
    "role": "HR L3",
    "title": "Senior HR Advisor"
@@ -1223,7 +1340,7 @@
     1,
     1
    ],
-   "points": 584.0,
+   "points": 679.2000000000002,
    "purpose": "Leads the HR advisory team or an HR specialism.",
    "role": "HR L4",
    "title": "HR Team Lead"
@@ -1248,7 +1365,7 @@
     1,
     2
    ],
-   "points": 624.0,
+   "points": 718.8000000000001,
    "purpose": "Runs HR for the country.",
    "role": "HR L5",
    "title": "HR Manager"
@@ -1273,7 +1390,7 @@
     1,
     2
    ],
-   "points": 736.0,
+   "points": 850.8,
    "purpose": "Leads people strategy for the country.",
    "role": "HR L6",
    "title": "Head of HR"
@@ -1284,231 +1401,346 @@
    "code": "1.1",
    "definition": "Education, training and experience the job needs, learned in school, on the job or off it. Levels follow the European Qualifications Framework.",
    "factor": "Skills",
+   "level_text": [
+    "",
+    "The job requires basic knowledge to carry out simple tasks.",
+    "The job requires simple thinking and practical knowledge to use information, complete tasks and solve routine problems using basic rules and tools.",
+    "The job requires a range of thinking and practical knowledge to do tasks and solve problems by choosing and using basic methods, tools, materials and information.",
+    "The job requires a range of thinking and practical knowledge to find solutions to specific problems in the job or study area.",
+    "The job requires a comprehensive range of cognitive and practical knowledge to develop creative solutions to abstract problems.",
+    "The job requires high-level knowledge, showing expertise and practical knowledge, to solve complex and unexpected problems within a specialised area.",
+    "The job requires deep awareness of knowledge issues within and between fields. Specialised skills are needed for research and innovation to create new knowledge and combine knowledge from different areas.",
+    "The job requires the most advanced and specialised knowledge, including combining and judging ideas, to solve critical research and innovation problems and expand or change existing knowledge or professional practice."
+   ],
    "levels": [
-    "Not required",
-    "Basic general education (EQF 1)",
-    "Basic job knowledge after short instruction (EQF 2)",
-    "Completed vocational training or equivalent experience (EQF 3)",
-    "Upper secondary education plus job experience (EQF 4)",
-    "Short-cycle tertiary or several years of specialised experience (EQF 5)",
-    "Bachelor's degree or equivalent professional expertise (EQF 6)",
-    "Master's degree or deep expertise across a whole field (EQF 7)",
-    "Doctorate or recognised authority in the field (EQF 8)"
+    "Does not apply",
+    "Basic general knowledge (EQF 1)",
+    "Basic factual knowledge of a field of work (EQF 2)",
+    "Knowledge of facts, principles and general ideas in a job area (EQF 3)",
+    "Factual and theoretical knowledge in broad contexts within a field of work (EQF 4)",
+    "Specialised and theoretical knowledge within a field of work and an awareness of the limits of that knowledge (EQF 5)",
+    "Advanced knowledge of a field of work with a deep understanding of theories and principles (EQF 6)",
+    "Very specialised knowledge, including the newest ideas in the field (EQF 7)",
+    "Knowledge at the highest, most advanced level in a field and where fields overlap (EQF 8)"
    ],
    "max_level": 8,
    "name": "Knowledge",
-   "points": 160
+   "points": 144
   },
   {
    "code": "1.2",
    "definition": "Explaining, listening, instructing, persuading, negotiating and calming people, inside or outside the organisation, in person, online, in writing or by phone.",
    "factor": "Skills",
+   "level_text": [
+    "",
+    "The job requires the ability to share simple information clearly and to show courtesy and respect in simple interactions.",
+    "The job holder is required to communicate with colleagues or customers in structured settings. Tact, empathy and basic relationship building are required.",
+    "The job holder is required to adapt communication to different audiences and foster trust, cooperation and positive working relationships.",
+    "The job holder is required to manage complex interactions, mediate interpersonal conflicts and support group collaboration.",
+    "The job holder is required to lead communication strategies, influence decisions, manage complex communications and cultivate inclusive, high-trust environments that influence and inspire others."
+   ],
    "levels": [
-    "Not required",
-    "Exchanges routine information with colleagues",
-    "Explains and answers questions for colleagues or customers",
-    "Regularly advises or instructs others; handles some difficult conversations",
-    "Persuades, negotiates or calms people as a core part of the job",
-    "Represents the organisation in high-stakes negotiation or communication"
+    "Not applicable",
+    "Basic communication and interpersonal skills required",
+    "Standard communication and interaction with others",
+    "Effective communication and interpersonal relationships",
+    "Advanced communication and interpersonal skills",
+    "Strong communication and interpersonal skills"
    ],
    "max_level": 5,
    "name": "Interpersonal and communication",
-   "points": 80
+   "points": 96
   },
   {
    "code": "1.3",
    "definition": "How hard it is to see the options and choose between them, and how new and unpredictable the problems are.",
    "factor": "Skills",
+   "level_text": [
+    "The job does not require any problem-solving. Tasks are routine, with no need for independent judgement or solutions.",
+    "The job requires solving minor, routine problems that occur regularly. Solutions are already known and are easy to follow.",
+    "The job involves solving problems with defined alternatives. Some judgement is needed, but help is usually available.",
+    "The job involves dealing with different kinds of problems that require careful thinking, research into different options or adjusting existing ways of doing things. Guidance and resources may be limited.",
+    "The job involves solving complex, non-standard problems involving multiple factors to consider. Solutions often require careful analysis and the adaptation of current methods.",
+    "The job holder is required to solve highly complex, unique problems with no clear or predefined solutions. Innovative solutions are needed, requiring critical thinking."
+   ],
    "levels": [
-    "Not required",
-    "Follows set procedures; problems are referred on",
-    "Chooses between known solutions",
-    "Solves non-routine problems inside an established field",
-    "Diagnoses complex problems and designs solutions",
-    "Resolves new, strategic problems with no precedent"
+    "Not applicable",
+    "Routine problems",
+    "Standard problems",
+    "Variable problems",
+    "Non-standard problems",
+    "Complex problems"
    ],
    "max_level": 5,
    "name": "Problem-solving",
-   "points": 80
+   "points": 96
   },
   {
    "code": "1.4",
    "definition": "Planning work and time, allocating resources, running several tasks or projects at once and following them up.",
    "factor": "Skills",
+   "level_text": [
+    "The job does not require any planning or organisational skills.",
+    "Tasks are set by others or are predefined, with minimal need for adjustment.",
+    "The job involves planning and organising one’s own work within set deadlines. Some input into scheduling and prioritisation of tasks.",
+    "The job requires the organising and prioritising of multiple tasks, with some level of adjustment to plans on the basis of changing circumstances or deadlines.",
+    "The job requires planning and managing complex, often overlapping tasks or schedules. The job requires a degree of autonomy and joint planning, and managing interdependencies across teams or departments.",
+    "The job requires the formulation of long-term strategic plans and the handling of uncertainty. It involves a high level of autonomy, requiring the defining of organisational direction through structured and forward-thinking planning."
+   ],
    "levels": [
-    "Not required",
-    "Organises own tasks, set by others",
-    "Plans own work over days or weeks",
-    "Plans work for a team or a process",
-    "Plans resources across several teams or projects",
-    "Sets plans and priorities for a whole function"
+    "Not applicable",
+    "Limited planning required",
+    "Basic organisational skills required",
+    "Moderate organisational skills required",
+    "Advanced organisational skills required",
+    "High-level planning and organisational skills required"
    ],
    "max_level": 5,
    "name": "Planning and organisation",
-   "points": 50
+   "points": 72
   },
   {
    "code": "1.5",
    "definition": "Dexterity, coordination, speed and precision: keyboard work, operating equipment, driving.",
    "factor": "Skills",
+   "level_text": [
+    "The job does not require any particular physical skills (although there is likely to be some physical activity).",
+    "The job requires basic physical skills, such as handling light objects or using simple tools.",
+    "The job requires some physical skills that involve light to moderate physical effort. There is some requirement for dexterity beyond the everyday needs of life. Manipulation may be required, but precision is not necessary.",
+    "The job requires physical effort beyond basic tasks, such as the careful handling of fine tools, materials or people. Dexterity and hand–eye coordination are typically required. There is a need for precision and/or speed.",
+    "The job requires frequent physical exertion and the use of advanced physical skills or techniques in demanding conditions. The work generally involves detailed levels of hand–eye and sensory coordination and/or speed.",
+    "The job requires expert-level physical skills, often in specialised conditions, including high-level coordination, precision, endurance or speed. This includes high levels of hand–eye and sensory coordination, in addition to precise hand or finger dexterity, which are fundamental parts of the job."
+   ],
    "levels": [
-    "Not required",
-    "Ordinary keyboard or tool use",
-    "Fast, accurate keyboard work or simple equipment",
-    "Precise manual work or operating machinery or vehicles",
-    "Highly precise work where errors carry risk",
-    "Exceptional dexterity or coordination"
+    "Not applicable",
+    "Minimal physical skills required",
+    "Basic physical skills required",
+    "Moderate physical skills required",
+    "High level of physical skills required",
+    "Expert physical skills required"
    ],
    "max_level": 5,
    "name": "Physical skills",
-   "points": 30
+   "points": 72
   },
   {
    "code": "2.1",
    "definition": "Responsibility for other people: managing, supervising, coaching, training, guiding, caring for or supporting them.",
    "factor": "Responsibility",
+   "level_text": [
+    "The job does not require any responsibility for people.",
+    "Not required to supervise or perform a caregiving role. The job may involve providing basic guidance to or orientation for others, such as helping new colleagues settle in.",
+    "Provides support, guidance or advice to individuals or small teams. This could include assisting with personal development, providing informal mentoring or guiding others through tasks with minimal decision-making power. It may involve contributing to others’ sense of safety and comfort, but with limited decision-making authority or accountability for outcomes.",
+    "The job includes overseeing or coordinating the work and well-being of others. This may involve supervising, providing regular support, managing conflicts, responding to an individual’s needs and ensuring the personal and professional development of individuals.",
+    "The job involves significant responsibility for the well-being and development of others. This includes making decisions that affect others’ jobs, tasks or welfare, such as managing teams, providing care, teaching or ensuring psychological safety. It can also include hiring, evaluating, motivating, coaching and leading workers.",
+    "The job involves complete responsibility and accountability for the well-being and development of others (including patients or children) and/or leading, directing and managing others, including setting objectives, making strategic decisions and overseeing the welfare and development of those under supervision. It includes hiring, firing, evaluating, motivating, training, developing staff, conducting pay reviews, determining pay and staffing levels, or managing complex care or support systems. The job involves overall accountability for managing an organisation’s entire workforce or a significant part of a large organisation."
+   ],
    "levels": [
-    "No responsibility for others",
-    "Shows new colleagues the work or supports others informally",
-    "Coaches, trains or cares for others as part of the role",
-    "Supervises a team day to day",
-    "Manages managers or a whole unit",
-    "Leads a function across the country"
+    "Does not apply",
+    "Very limited",
+    "Basic responsibility for people",
+    "Moderate responsibility for people",
+    "High level of responsibility for people",
+    "Full responsibility for people"
    ],
    "max_level": 5,
    "name": "People",
-   "points": 100
+   "points": 144
   },
   {
    "code": "2.2",
    "definition": "Responsibility for the safe use, storage and upkeep of equipment, stock, products and machinery.",
    "factor": "Responsibility",
+   "level_text": [
+    "The job does not involve any responsibility for goods or equipment.",
+    "The job involves the care and proper use of low-value tools or materials, with minimal responsibility for their maintenance or security.",
+    "The job involves the use and maintenance of equipment or stock, and the job holder is responsible for ensuring resources are used appropriately and safely.",
+    "The job involves the regular use and maintenance of more valuable equipment or materials. It may include managing resources or ensuring equipment stays in good condition.",
+    "The job involves overseeing valuable resources, making sure they are secure, maintained and functioning to meet goals. This includes protecting important physical or natural assets and deciding on the ordering of various equipment and supplies.",
+    "The job involves managing the entire life cycle of goods or equipment, including buying, maintenance, security and disposal. It may involve handling high-value or sensitive assets and planning for long-term resource needs. This includes ordering a wide range of valuable equipment and possibly adapting or designing equipment, buildings, land or other physical resources."
+   ],
    "levels": [
-    "Not responsible",
-    "Careful use of own equipment",
-    "Safe use and upkeep of shared equipment or stock",
-    "Responsible for valuable equipment, machinery or stock",
-    "Responsible for a site's equipment and stock",
-    "Accountable for major assets"
+    "Not applicable",
+    "Limited responsibility for goods or equipment",
+    "Some responsibility for goods or equipment",
+    "Moderate responsibility for goods or equipment",
+    "Considerable responsibility for goods or equipment",
+    "Full responsibility for goods or equipment"
    ],
    "max_level": 5,
    "name": "Goods and equipment",
-   "points": 50
+   "points": 84
   },
   {
    "code": "2.3",
    "definition": "Responsibility for collecting, keeping, interpreting and protecting information and data, including confidential personal data.",
    "factor": "Responsibility",
+   "level_text": [
+    "The job does not require any responsibility for information.",
+    "The job involves using basic information to perform tasks, with little or no responsibility for sourcing, processing or safeguarding the information.",
+    "The job requires the individual to gather, process or share information in a controlled way, following guidelines or predefined procedures.",
+    "The job involves managing information to ensure it is accurate, of high quality and secure. The job holder may make decisions about the handling of sensitive data.",
+    "The job manages large amounts of valuable or sensitive information, deciding what is needed and how it is used and ensuring it is protected.",
+    "The job has major responsibility for sourcing, analysing and deciding on information use, ensuring legal and strategic compliance, and overseeing how information is managed organisation-wide."
+   ],
    "levels": [
-    "Not responsible",
-    "Records and retrieves routine information",
-    "Keeps accurate records others rely on",
-    "Handles confidential or personal data",
-    "Interprets and protects sensitive data for the organisation",
-    "Accountable for the integrity of critical information"
+    "Not applicable",
+    "Very limited responsibility for information",
+    "Limited responsibility for information",
+    "Moderate responsibility for information",
+    "Considerable responsibility for information",
+    "Full responsibility for information"
    ],
    "max_level": 5,
    "name": "Information",
-   "points": 100
+   "points": 96
   },
   {
    "code": "2.4",
    "definition": "Accountability for money: budgets, spending, payments, revenue, financial reporting and financial risk.",
    "factor": "Responsibility",
+   "level_text": [
+    "The job does not require any responsibility for financial resources.",
+    "The job involves handling small amounts of cash or processing simple transactions, such as recording expenses or maintaining basic financial records.",
+    "The job involves handling limited financial resources, such as managing small budgets, processing invoices or participating in financial planning discussions.",
+    "The job requires handling significant financial resources, including managing budgets, overseeing expenditures, being accountable for spending and participating in financial decision-making.",
+    "The job involves managing large budgets or financial portfolios, making decisions on allocations, or overseeing the financial integrity for a department or organisation. The job may include liaising with auditors or financial officers.",
+    "The job involves taking complete responsibility for financial planning and oversight across the organisation, including setting budgets, developing financial policies, making strategic financial decisions affecting the entire organisation and liaising with external financial bodies or auditors."
+   ],
    "levels": [
-    "Not responsible",
-    "Handles small sums or follows spending rules",
-    "Processes payments or contributes to targets",
-    "Owns a budget or a revenue target",
-    "Accountable for a unit's budget or revenue",
-    "Accountable for a country's financial results"
+    "Not applicable",
+    "Very limited responsibility for financial resources",
+    "Limited responsibility for financial resources",
+    "Moderate responsibility for financial resources",
+    "Considerable responsibility for financial resources",
+    "Full responsibility for financial resources"
    ],
    "max_level": 5,
    "name": "Financial resources",
-   "points": 100
+   "points": 96
   },
   {
    "code": "3.1",
    "definition": "Sustained concentration, attention and alertness: thinking, checking, listening, reacting to the unexpected.",
    "factor": "Effort",
+   "level_text": [
+    "The job does not require any significant mental effort or concentration.",
+    "The job involves tasks that require only low levels of mental effort, such as basic attention and following simple instructions with few competing demands for attention.",
+    "The job involves tasks that require focus, such as analysing straightforward information or performing repetitive tasks that require attention to detail.",
+    "The job involves frequent concentration on complex tasks that require considerable mental effort, such as interpreting complex data.",
+    "The job requires continuous high-level mental concentration, with few or no breaks, involving intellectually demanding tasks that require continuous focus.",
+    "The job involves sustained, intense mental effort for long periods, often requiring creative thinking and managing complex or novel problems."
+   ],
    "levels": [
-    "Not required",
-    "Occasional concentration",
-    "Regular concentration for parts of the day",
-    "Sustained concentration for most of the day",
-    "Intense concentration, often under time pressure",
-    "Intense, sustained concentration where lapses are costly"
+    "Not applicable",
+    "Limited mental effort",
+    "Moderate mental effort",
+    "High level of mental effort",
+    "Very high level of mental effort",
+    "Intense mental effort"
    ],
    "max_level": 5,
    "name": "Mental effort",
-   "points": 50
+   "points": 60
   },
   {
    "code": "3.2",
    "definition": "Emotional energy to deal with people's demands, stay composed under pressure, support others and handle conflict.",
    "factor": "Effort",
+   "level_text": [
+    "The job does not require any psychosocial or emotional effort.",
+    "There is little to no need to manage emotional responses. The job involves minimal exposure to emotionally demanding situations.",
+    "The job requires occasional involvement in emotionally demanding situations, such as handling minor conflicts or dealing with upset individuals.",
+    "The job requires the regular management of emotional responses, such as dealing with sensitive or challenging individuals or situations.",
+    "The job involves frequent exposure to emotionally charged situations, requiring significant resilience and managing personal emotions while interacting with others.",
+    "The job involves constant exposure to highly emotional or stressful circumstances, requiring continuous emotional control and the ability to manage highly sensitive, vulnerable or distressed individuals."
+   ],
    "levels": [
-    "Not required",
-    "Occasional pressure from others' demands",
-    "Regular pressure or difficult contacts",
-    "Frequent demanding contacts or conflict",
-    "Sustained emotional load: distressed, angry or vulnerable people",
-    "Constant, intense emotional demands"
+    "Not applicable",
+    "Minimal psychosocial and emotional effort",
+    "Occasional psychosocial and emotional effort",
+    "Moderate psychosocial and emotional effort",
+    "High psychosocial and emotional effort",
+    "Extreme psychosocial and emotional effort"
    ],
    "max_level": 5,
    "name": "Psychosocial and emotional effort",
-   "points": 50
+   "points": 72
   },
   {
    "code": "3.3",
    "definition": "How long and how hard the body works: lifting, carrying, standing, walking, holding a position.",
    "factor": "Effort",
+   "level_text": [
+    "The job does not require any physical effort.",
+    "The job involves light physical tasks, such as occasional lifting or moving light objects.",
+    "The job involves moderate physical effort, such as standing for long periods, occasional lifting, or repetitive or monotonous movements.",
+    "The job requires consistent physical effort, such as regular lifting of moderate weight, manual handling of materials, prolonged standing or walking or monotonous or repetitive hand/arm movements.",
+    "The job requires frequent heavy lifting, physically demanding and repetitive tasks, or prolonged exposure to physically tough conditions.",
+    "The job requires continuous heavy and/or physical effort, often in challenging conditions, including lifting heavy loads, extensive manual labour, physically demanding environments, or tasks that involve sustained, monotonous motion with little opportunity for rest or variation."
+   ],
    "levels": [
-    "Not required",
-    "Mostly seated work",
-    "Some standing, walking or light lifting",
-    "Regular lifting, carrying or standing",
-    "Heavy or sustained physical work for most of the shift",
-    "Very heavy physical work throughout"
+    "Not applicable",
+    "Minimal physical effort",
+    "Low physical effort",
+    "Moderate physical effort",
+    "High physical effort",
+    "Extreme physical effort"
    ],
    "max_level": 5,
    "name": "Physical effort",
-   "points": 50
+   "points": 48
   },
   {
    "code": "4.1",
    "definition": "Physical and psychosocial risks of the place of work: noise, temperature, injury, verbal abuse, harassment, isolation.",
    "factor": "Working conditions",
+   "level_text": [
+    "No exposure to unpleasant, dangerous or challenging physical, psychological or emotional working conditions, and no risk of injury or health issues.",
+    "The job involves little or no exposure to physical hazards (e.g. chemicals, moving equipment, noise) and minimal emotional or psychological risks (e.g. occasional routine tasks with no emotional burden). There is minor exposure to dust, dirt, fumes, noise, waste, poor lighting, etc.",
+    "The job involves occasional exposure to mild physical risks (e.g. working with light machinery, occasional noise) or psychosocial risks (e.g. occasional interpersonal conflict or minor repetitive tasks). Exposure occurs two to three times a year.",
+    "The job requires regular exposure to physical hazards (e.g. exposure to chemicals, temperature extremes or minor risk of injury) or moderate psychological risks (e.g. isolation, repetitive tasks or occasional threats of violence). It may occur monthly or as a build-up of milder hazards.",
+    "The job involves frequent exposure to physical risks (e.g. working in high-risk environments, regularly handling chemicals or from safety risks such as cuts or abrasions) and significant psychosocial risks (e.g. handling threats of violence, harassment or prolonged exposure to high-pressure situations).",
+    "The job requires continuous exposure to severe physical hazards (e.g. handling dangerous chemicals, working with heavy machinery or significant risk of injury) and high-level psychosocial risks (e.g. high emotional strain, constant exposure to harassment or working in crisis situations)."
+   ],
    "levels": [
-    "No notable risks",
-    "Normal office environment",
-    "Some unpleasant conditions or monitored work",
-    "Regular exposure to noise, cold, abuse or injury risk",
-    "Frequent exposure to hazards",
-    "Constant exposure to serious hazards"
+    "Not applicable",
+    "Minimal exposure to hazards or stress",
+    "Occasional exposure to hazards or stress",
+    "Regular exposure to hazards or stress",
+    "Frequent exposure to significant hazards or stress",
+    "Constant exposure to extreme hazards or stress"
    ],
    "max_level": 5,
    "name": "Environment",
-   "points": 50
+   "points": 84
   },
   {
    "code": "4.2",
    "definition": "Working time: shifts, nights, weekends, on-call, being always reachable, travel.",
    "factor": "Working conditions",
+   "level_text": [
+    "The job does not involve irregular working hours, travel or other organisational demands.",
+    "The job requires standard working hours with no night shifts or irregular schedules. There is little or no need for travel or digital connectivity beyond typical working hours.",
+    "The job may involve occasional irregular hours (e.g. the requirement to work weekends or holidays), minimal travel or limited digital connectivity outside normal working hours.",
+    "The job requires regular shift work, night shifts or irregular hours and involves moderate travel or frequent digital connectivity after hours.",
+    "The job requires frequent night shifts, irregular working hours and extended periods of digital connectivity. Regular travel between locations or to external workplaces is also required.",
+    "The job involves constant exposure to irregular working hours, frequent night shifts, extensive travel (both local and international) and ongoing digital connectivity, often requiring work outside normal hours, including weekends and public holidays."
+   ],
    "levels": [
-    "No notable demands",
-    "Regular hours",
-    "Some evening work, travel or reachability",
-    "Shifts, on-call or frequent travel",
-    "Rotating shifts including nights and weekends",
-    "Continuous shifts or permanent availability"
+    "Not applicable",
+    "Minimal organisational demands",
+    "Occasional organisational demands",
+    "Regular organisational demands",
+    "Frequent organisational demands",
+    "Constant organisational demands"
    ],
    "max_level": 5,
    "name": "Organisational environment",
-   "points": 50
+   "points": 36
   }
  ],
- "total": 1000,
+ "total": 1200,
  "weightings": [
   {
    "name": "EU guidelines",
