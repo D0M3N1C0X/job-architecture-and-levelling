@@ -3,8 +3,9 @@ Customer Service,1,4,1.2,2,"explains, de-escalates and persuades customers all d
 Customer Service,1,3,1.5,1,"fast, accurate keyboard work across several systems during live contacts"
 Customer Service,1,4,2.3,1,handles customers' personal data
 Customer Service,1,3,3.1,1,"back-to-back monitored contacts need constant attention"
+Customer Service,1,3,3.3,1,"hours of repetitive keyboard and headset work in a fixed position: the plan's level 2 names repetitive or monotonous movements"
 Customer Service,1,4,3.2,2,"sustained emotional load: complaints, distressed and angry customers"
-Customer Service,1,3,4.1,1,exposure to verbal abuse; calls monitored and scored
+Customer Service,1,3,4.1,2,"verbal abuse from customers at least monthly, calls monitored and scored: the plan's level 3 (regular, monthly), not level 2 (two to three times a year)"
 Customer Service,1,4,4.2,2,shift rota with evenings and weekends
 Operations,1,3,1.5,2,operates equipment and handles goods with precision
 Operations,1,4,2.2,2,safe use of equipment and stock
@@ -23,7 +24,7 @@ Sales,1,4,1.2,2,persuades and negotiates with clients
 Sales,2,3,2.4,1,owns a personal revenue target
 Sales,1,4,3.2,1,"target pressure and rejection"
 Sales,1,4,4.2,1,travel to clients
-Finance,2,4,2.4,2,"financial controls, payments and reporting"
+Finance,1,4,2.4,2,"invoices, payments, financial controls and reporting: the plan's level 2 names processing invoices"
 Finance,5,6,2.4,1,signs off the country's accounts
 Finance,1,4,2.3,1,confidential financial data
 Finance,1,4,3.1,1,accuracy under period-end deadlines

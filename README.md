@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
-  <img alt="Which roles are work of equal value? 36 roles into 7 grades; 3 too close to a break to call; 25 of 36 change grade with equal weights." src="site-assets/cover-light.png">
+  <img alt="Which roles are work of equal value? 36 roles into 7 grades; one level either way can move 22 of 36; 24 of 36 change grade with equal weights." src="site-assets/cover-light.png">
 </picture>
 
 <p align="center">
@@ -29,9 +29,9 @@ in job adverts, the joint pay assessment, stands on that comparison. Most employ
 job titles and levels that each family set on its own.
 
 This repository builds one **as a reward team would run it with a job evaluation committee**: a profile for
-every role, a levelling guide and family adjustments that write each judgement down once with its reason, a
-1,000-point plan on the 14 subfactors of the EU guidelines, grades of equal value, and the bias tests the
-guidelines ask for.
+every role, a levelling guide and family adjustments that write each judgement down once with its reason, the
+guidelines' default 1,200-point plan on their 14 subfactors and their own description of every level, grades of
+equal value, the bias tests the guidelines ask for, and a test of which one-level disagreements would move a grade.
 
 > **Synthetic organisation, real method.** The 36 roles and the people who hold them are the organisation
 > analysed in [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics); the comparison is the
@@ -41,18 +41,18 @@ guidelines ask for.
 
 ## The answer, for the head of reward
 
-<p align="center"><img alt="One grade structure for six families: 36 roles in 7 grades of equal value, three of them too close to a break to call." src="reports/figures/01_architecture.svg" width="100%"></p>
+<p align="center"><img alt="One grade structure for six families: 36 roles in 7 grades of equal value, six of them too close to a break to call." src="reports/figures/01_architecture.svg" width="100%"></p>
 
 | | |
 |---|---|
-| **36 roles fall into 7 grades of equal value**, 75 points wide. Grades cut across levels: at L1 and L2, Customer Service and Operations sit a grade above Tech, Sales and Finance, because their effort and working conditions score higher. | **3 roles are too close to a break to call**: HR Advisor (1 point), Customer Service Specialist (5) and Engineer (9). One level on a small subfactor moves them, so the committee scores them first. |
-| **Leave out communication and women-dominated roles lose most; leave out people management and men-dominated roles do.** Interpersonal and communication skills are 13.9% of the points of women-dominated roles against 10.3% of men-dominated ones. | **The weights decide more than the levels.** With the kit's weights 6 roles change grade; with equal weights, 25 of 36. Agree them, and test them, before anyone looks at pay. |
+| **36 roles fall into 7 grades of equal value**, 90 points wide. Grades cut across levels: at L1 and L2, Customer Service and Operations sit a grade above Tech, Sales and Finance, because their effort and working conditions score higher. | **6 roles are too close to a break to call**: Customer Service Advisor (2 points), HR Advisor (3), Operations Specialist (8), Finance Assistant (9), Junior Engineer (10) and HR Assistant (11). Trying every one-level change a second scorer could make, 22 of 36 roles can move a grade, most of them on responsibility for people: the committee's agenda. |
+| **Leave out communication and women-dominated roles lose most; leave out people management and men-dominated roles do.** Interpersonal and communication skills are 14.5% of the points of women-dominated roles against 10.7% of men-dominated ones. | **The weights decide more than the levels.** With the kit's weights 9 roles change grade; with equal weights, 24 of 36. Agree them, and test them, before anyone looks at pay. |
 
 <img alt="Grades cut across job levels: points of each role by family, with the bands of each grade" src="reports/figures/02_points.svg" width="100%">
 
 ## Level any role
 
-Pick a level on each of the 14 subfactors, from a one-line descriptor, and read the points, the grade, how far
+Pick a level on each of the 14 subfactors, from the guidelines' own description of each level, and read the points, the grade, how far
 the role sits from a break, the grade under the two other weightings and which roles it is of equal value to.
 Start from one of the 36 roles to see how it was levelled, and copy a summary for the committee. Then load your own
 file of roles (Excel or CSV, one level per subfactor) and get the whole job architecture, the roles near a break and
@@ -65,26 +65,31 @@ the ones another weighting would move, as an Excel download. English and Italian
 
 | Deliverable | For | What is in it |
 |---|---|---|
-| [`brief.pdf`](deliverables/brief.pdf) | the head of reward | One page: the grades, the three roles on an edge, the bias tests, the weights, four decisions to take. |
-| [`job_architecture.xlsx`](deliverables/job_architecture.xlsx) | the committee and the reward team | Twelve sheets: summary, the job architecture, every role's 14 levels, points, grade and distance to a break, the bias tests, the weight sensitivity, the levelling guide, the family adjustments with their reasons and room for new ones, the point plan, the kit's evaluation, settings and a reconciliation sheet. **Every figure is a live formula**: change a base level, an adjustment, a weight or where the grades start and everything recalculates. |
-| [Report](reports/report.md) | the HR director and workers' representatives | Answer first: from description to levels, from points to grades, against the four-factor evaluation, the bias tests, the weights, what a committee does next, method and limits. |
+| [`brief.pdf`](deliverables/brief.pdf) | the head of reward | One page: the grades, the roles a single level can move, the bias tests, the weights, four decisions to take. |
+| [`job_architecture.xlsx`](deliverables/job_architecture.xlsx) | the committee and the reward team | Fourteen sheets: summary, the job architecture, every role's 14 levels, points, grade and distance to a break, the bias tests, the grade of every role with any one level moved up or down, the weight sensitivity, the levelling guide, the family adjustments with their reasons and room for new ones, the point plan, the guidelines' description of every level, the kit's evaluation, settings with Tool 5's default groups for comparison, and a reconciliation sheet. **Every figure is a live formula**: change a base level, an adjustment, a weight or where the grades start and everything recalculates. |
+| [Report](reports/report.md) | the HR director and workers' representatives | Answer first: from description to levels, from points to grades, against the four-factor evaluation, the bias tests, the weights, one level either way, what a committee does next, method and limits. |
 | [Role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/) ([`web/`](web/)) | anyone writing or reviewing a role | In the browser, no server, EN/IT: level a role and see its grade and its peers, or grade a whole file of roles. |
-| [`data/`](data/) | reviewers | The profiles, the point plan, the level descriptors, the guide and the adjustments, as plain CSV. |
+| [`data/`](data/) | reviewers | The profiles, the point plan, the guidelines' level descriptions, the guide and the adjustments, as plain CSV. |
 | [`docs/`](docs/) | reviewers | The method step by step, and the source and status of every external fact. |
 
 ## The judgement calls
 
 - **A level is never typed into a role.** It is the levelling guide's base level for the job level plus the
-  family's adjustments, so 84 base levels and 32 adjustments, each with a reason, carry all 504 levels.
+  family's adjustments, so 84 base levels and 33 adjustments, each with a reason, carry all 504 levels.
 - **The adjustments follow the guidelines' warnings**: emotional effort and communication in customer contact,
   care and support counted as responsibility for people, fast keyboard work counted as a physical skill,
-  confidential personal data counted as responsibility for information.
+  confidential personal data counted as responsibility for information. Read against the guidelines' own level
+  descriptions, three were raised where the text says so: verbal abuse at least monthly is level 3 environment,
+  repetitive keyboard work is level 2 physical effort, processing invoices is level 2 financial responsibility.
 - **Where the grades start is a rule, not a choice by eye**: equal-width bands, placed where the fewest roles sit
-  within 10 points of a break.
+  within 12 points of a break.
+- **One analyst's levels are tested as such**: every single one-level change is tried, and the roles it would move
+  are the committee's agenda.
 - **Bias is tested, not asserted**: each subfactor the guidelines say is often overlooked is left out in turn,
   and the roles that would lose points are counted by who holds them.
-- **The weights are the guidelines' illustrative 40/35/15/10**; the split inside each factor is this
-  repository's own until the guidelines' default can be checked ([verification register](docs/verification.md)).
+- **The plan is the guidelines' default, read from their Tool 5**: 1,200 points, factor weights 40/35/15/10 and
+  each subfactor's share; a role is gender-dominated at 60% as in the same tool
+  ([verification register](docs/verification.md)).
 
 Full reasoning in [docs/method.md](docs/method.md).
 
@@ -92,8 +97,8 @@ Full reasoning in [docs/method.md](docs/method.md).
 
 | | |
 |---|---|
-| **Two engines, one answer** | pandas and the Excel model's live formulas, reconciled on 1,290 checks, recalculated in CI by LibreOffice and in the tests by a pure-Python engine |
-| **Every judgement written down** | one reason per adjustment; one descriptor per level; the sources and open items in a [verification register](docs/verification.md) |
+| **Two engines, one answer** | pandas and the Excel model's live formulas, reconciled on 2,486 checks, recalculated in CI by LibreOffice and in the tests by a pure-Python engine |
+| **Every judgement written down** | one reason per adjustment; the guidelines' own description of every level; the sources and their status in a [verification register](docs/verification.md) |
 | **A client-ready workbook** | inputs in blue, formulas in black, assumptions in one Settings sheet, no dynamic arrays |
 | **Reproducible** | one command rebuilds every output; CI fails if a rebuilt file differs from the committed one |
 
@@ -105,7 +110,7 @@ flowchart LR
     P[job profiles] --> L
     G[levelling guide] --> L[levels<br/>guide + adjustments]
     A[family adjustments<br/>with reasons] --> L
-    L --> PT[points<br/>14 subfactors, 1,000]
+    L --> PT[points<br/>14 subfactors, 1,200]
     PT --> GR[grades<br/>equal-width bands]
     H[hr-people-analytics<br/>who holds each role] --> B[bias tests]
     K[pay-transparency-readiness-kit<br/>four-factor scores] --> B
@@ -128,13 +133,13 @@ pytest                       # includes the whole workbook calculated in pure Py
 ├── data/
 │   ├── job_profiles.csv   one profile per role
 │   ├── subfactors.csv     the point plan
-│   ├── levels.csv         a descriptor for every level
+│   ├── levels.csv         the guidelines' description of every level
 │   ├── guide.csv          base level by subfactor and job level
 │   ├── adjustments.csv    family adjustments, each with its reason
 │   └── source/            holders (hr-people-analytics) and the kit's scores, checksums pinned
 ├── src/
 │   ├── config.py          every assumption in one place
-│   ├── model.py           levels, points, grades, bias tests
+│   ├── model.py           levels, points, grades, bias and one-level tests
 │   ├── build_workbook.py  the Excel model and its reconciliation sheet
 │   ├── check_workbook.py  proves the formulas reproduce pandas
 │   ├── build_report.py    the report and its figures

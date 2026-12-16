@@ -35,7 +35,7 @@ def pct(x, d=0):
     return f"{x * 100:.{d}f}%"
 
 
-def architecture(cells, families, title, subtitle):
+def architecture(cells, families, title, subtitle, edge_label):
     """cells: {(grade, family): [(title, boundary)]}; grades from the top down, one column per family."""
     grades = sorted({g for g, _ in cells} | set(range(1, max(g for g, _ in cells) + 1)), reverse=True)
     W, top, row = 1060, 104, 46
@@ -69,7 +69,7 @@ def architecture(cells, families, title, subtitle):
     body.append(f'<rect x="{x0}" y="{ly - 10}" width="22" height="12" rx="3" fill="var(--s1)" opacity="0.16"/>'
                 f'<text class="muted" x="{x0 + 28}" y="{ly}">role in its grade</text>')
     body.append(f'<rect x="{x0 + 160}" y="{ly - 10}" width="22" height="12" rx="3" fill="var(--s2)" opacity="0.9"/>'
-                f'<text class="muted" x="{x0 + 188}" y="{ly}">within 10 points of a break: back to the committee</text>')
+                f'<text class="muted" x="{x0 + 188}" y="{ly}">{escape(edge_label)}</text>')
     return _svg(W, H, body, title)
 
 

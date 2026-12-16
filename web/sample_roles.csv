@@ -1,7 +1,7 @@
 Role,Family,1.1 Knowledge,1.2 Interpersonal and communication,1.3 Problem-solving,1.4 Planning and organisation,1.5 Physical skills,2.1 People,2.2 Goods and equipment,2.3 Information,2.4 Financial resources,3.1 Mental effort,3.2 Psychosocial and emotional effort,3.3 Physical effort,4.1 Environment,4.2 Organisational environment
-Customer Service Advisor (L1),Customer Service,4,4,1,1,2,0,1,2,0,3,3,1,2,3
-Senior Customer Service Advisor (L2),Customer Service,5,4,2,2,2,0,1,3,0,3,3,1,2,3
-Customer Service Specialist (L3),Customer Service,6,5,3,2,2,1,1,3,1,4,4,1,2,3
+Customer Service Advisor (L1),Customer Service,4,4,1,1,2,0,1,2,0,3,3,2,3,3
+Senior Customer Service Advisor (L2),Customer Service,5,4,2,2,2,0,1,3,0,3,3,2,3,3
+Customer Service Specialist (L3),Customer Service,6,5,3,2,2,1,1,3,1,4,4,2,3,3
 Customer Service Team Leader (L4),Customer Service,6,5,4,3,1,3,1,4,1,3,4,1,1,3
 Customer Service Manager (L5),Customer Service,7,4,4,4,1,4,1,3,3,3,3,1,1,2
 Head of Customer Service (L6),Customer Service,7,5,5,5,1,5,1,4,4,4,3,1,1,2
@@ -23,7 +23,7 @@ Senior Account Manager (L3),Sales,6,5,3,2,1,1,1,2,2,3,3,1,1,2
 Sales Team Leader (L4),Sales,6,5,4,3,1,3,1,3,1,3,3,1,1,2
 Sales Manager (L5),Sales,7,4,4,4,1,4,1,3,3,3,3,1,1,2
 Head of Sales (L6),Sales,7,5,5,5,1,5,1,4,4,4,3,1,1,2
-Finance Assistant (L1),Finance,4,2,1,1,1,0,1,2,0,3,1,1,1,1
+Finance Assistant (L1),Finance,4,2,1,1,1,0,1,2,2,3,1,1,1,1
 Accountant (L2),Finance,5,2,2,2,1,0,1,3,2,3,1,1,1,1
 Senior Accountant (L3),Finance,6,3,3,2,1,1,1,3,3,4,2,1,1,1
 Finance Team Lead (L4),Finance,6,3,4,3,1,3,1,4,3,4,2,1,1,1

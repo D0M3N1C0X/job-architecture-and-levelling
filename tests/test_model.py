@@ -52,7 +52,7 @@ def test_points_are_levels_times_points_per_level(out):
     sub = out["d"]["subfactors"].set_index("code")
     lv, p = out["levels"], out["points"]
     for code in sub.index:
-        assert (p[code] == lv[code] * sub.loc[code, "points"] / sub.loc[code, "max_level"]).all()
+        assert p[code].tolist() == pytest.approx((lv[code] * sub.loc[code, "points"] / sub.loc[code, "max_level"]).tolist())
 
 
 def test_bands_are_equal_width_and_cover_every_role(out):
@@ -72,9 +72,53 @@ def test_the_band_start_minimises_roles_near_a_break(out):
 
 
 def test_grade_edges():
-    b = model.Bands(235, 7)
-    assert b.grade(100) == 1 and b.grade(309.9) == 1 and b.grade(310) == 2 and b.grade(2000) == 7
-    assert b.to_boundary(311) == 1
+    b = model.Bands(255, 7, 90)
+    assert b.grade(100) == 1 and b.grade(344.9) == 1 and b.grade(345) == 2 and b.grade(2000) == 7
+    assert b.to_boundary(346) == 1
+
+
+# Tool 5 of the EU guidelines (EC and EIGE, 2026), sheet "4. Factor and subfactor plan": each subfactor's share of
+# the 1,200 points in its default configuration.
+TOOL5 = {"1.1": 12, "1.2": 8, "1.3": 8, "1.4": 6, "1.5": 6, "2.1": 12, "2.2": 7, "2.3": 8, "2.4": 8,
+         "3.1": 5, "3.2": 6, "3.3": 4, "4.1": 7, "4.2": 3}
+
+
+def test_the_plan_is_tool_5_default(out):
+    sub = out["d"]["subfactors"].set_index("code")
+    assert C.TOTAL_POINTS == 1200
+    assert {c: int(sub.loc[c, "points"]) for c in sub.index} == {c: 12 * v for c, v in TOOL5.items()}
+
+
+def test_every_level_carries_the_guidelines_words(out):
+    desc = out["d"]["descriptors"]
+    assert desc["descriptor"].str.len().gt(0).all()
+    knowledge = desc[(desc["subfactor"] == "1.1") & (desc["level"] > 0)]
+    assert all(t.descriptor.endswith(f"(EQF {t.level})") for t in knowledge.itertuples())
+    # level 0 may stand alone ("Not applicable"); every other level has its description
+    assert desc.loc[desc["level"] > 0, "description"].notna().all()
+    people = desc.set_index(["subfactor", "level"]).loc[("2.1", 1), "description"]
+    assert "helping new colleagues settle in" in people
+
+
+def test_tool_5_groups_are_tenths_of_the_scale():
+    assert model.eige_group(0) == 1 and model.eige_group(120) == 1 and model.eige_group(120.1) == 2
+    assert model.eige_group(1200) == 10 and model.eige_group(5000) == 10
+
+
+def test_one_level_either_way(out):
+    r, rb, ch = out["roles"], out["robustness"], out["changes"]
+    top = out["d"]["subfactors"].set_index("code")["max_level"]
+    lv = out["levels"]
+    # every change the scale allows, and only those
+    assert rb["changes"].sum() == sum(int(lv.loc[x, c] < top[c]) + int(lv.loc[x, c] > 0) for x in lv.index for c in lv.columns)
+    assert (rb["moves"] == ch.groupby("role")["moved"].sum().reindex(rb.index)).all()
+    # a role further from every break than the heaviest step never moves; a role on an edge always can
+    step = (model.subfactor_points(out["d"]["subfactors"], C.FACTOR_WEIGHTS) / top).max()
+    assert (rb.loc[r["to_boundary"] > step, "moves"] == 0).all()
+    assert (rb.loc[r["boundary"], "moves"] > 0).all()
+    # a change moves a grade by one at most: a step is smaller than a grade
+    moved = ch[ch["moved"]]
+    assert ((moved["grade"] - r.loc[moved["role"], "grade"].to_numpy()).abs() == 1).all()
 
 
 def test_holders_match_the_payroll(out):

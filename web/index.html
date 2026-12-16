@@ -34,6 +34,8 @@
   .sf .pts { text-align: right; font: 600 16px var(--font); font-variant-numeric: tabular-nums; color: var(--ink-2); }
   .sf .def { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0 0 4px; }
   .sf select { grid-column: 1 / -1; }
+  .sf .lt { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; line-height: 1.45; margin: 2px 0 4px; }
+  .sf .lt:empty { display: none; }
   .panel { position: sticky; top: 16px; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 22px; }
   .panel .k { color: var(--muted); font-size: 14px; }
   .total { font: 700 52px/1.05 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; margin-top: 4px; }
@@ -168,7 +170,7 @@
 
     <section class="s-card" aria-labelledby="h-roles">
       <h2 id="h-roles" data-i18n="rolesTitle">Every role</h2>
-      <p class="s-sub" data-i18n="rolesSub">Points out of 1,000 with the guidelines' weights, the grade, the distance to the nearest break, and the grade under the two other weightings. A role near a break, or one another weighting would move, goes back to the committee before it is final.</p>
+      <p class="s-sub" data-i18n="rolesSub">Points out of 1,200 with the guidelines' weights, the grade, the distance to the nearest break, and the grade under the two other weightings. A role near a break, or one another weighting would move, goes back to the committee before it is final.</p>
       <div class="s-table-wrap" tabindex="0" role="region" data-i18n-attr="aria-label:rolesTitle"><table class="s-table" id="tab-roles"></table></div>
     </section>
 
@@ -179,7 +181,7 @@
   </section>
 
   <footer class="s-foot">
-    <p data-i18n-html="foot">The arithmetic is the <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling">model's</a>, checked against its Python on every change. Synthetic organisation, levels by one analyst as a dry run; not legal advice. Built by Domenico Perroni.</p>
+    <p data-i18n-html="foot">The arithmetic is the <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling">model's</a>, checked against its Python on every change. Level descriptions from the EU-wide guidelines on gender-neutral job evaluation (EC and EIGE, 2026, CC BY 4.0). Synthetic organisation, levels by one analyst as a dry run; not legal advice. Built by Domenico Perroni.</p>
   </footer>
 </div>
 <script type="module" src="app.js"></script>

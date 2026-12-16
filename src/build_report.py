@@ -29,6 +29,11 @@ def listing(items):
 
 def facts(o: dict) -> dict:
     r, b = o["roles"], o["bands"]
+    rb = o["robustness"]
+    sub = o["d"]["subfactors"].set_index("code")
+    step = model.subfactor_points(o["d"]["subfactors"], C.FACTOR_WEIGHTS) / sub["max_level"]
+    eg = r["eige_group"]
+    pairs = [(a, c) for i, a in enumerate(r.index) for c in r.index[i + 1:] if r.loc[a, "grade"] == r.loc[c, "grade"]]
     dr = o["drops"].set_index(["subfactor", "dominance"])["share_lost"]
     gd = o["drops"].groupby(["subfactor", "dominance"])["grade_down"].sum()
     s = o["sensitivity"]
@@ -49,6 +54,12 @@ def facts(o: dict) -> dict:
         "by_dom": o["by_dominance"],
         "up_front": up_front,
         "kit_changes": names[1],
+        "robust": rb, "movable": int((rb["moves"] > 0).sum()), "stable": int((rb["moves"] == 0).sum()),
+        "n_changes": int(rb["changes"].sum()), "n_moving": int(rb["moves"].sum()),
+        "by_sub": o["robust_by_subfactor"], "step": step,
+        "eige_groups": int(eg.nunique()), "eige_near": int((r["eige_to_break"] < C.BOUNDARY).sum()),
+        "pairs": len(pairs), "pairs_split": sum(eg[a] != eg[c] for a, c in pairs),
+        "l5_spread": float(r.loc[r["level"] == "L5", "points"].max() - r.loc[r["level"] == "L5", "points"].min()),
     }
 
 
@@ -56,18 +67,26 @@ def write(o: dict) -> dict:
     FIG.mkdir(parents=True, exist_ok=True)
     f = facts(o)
     r, b = o["roles"], o["bands"]
+    # the claims written in words below, checked against the numbers before they are printed
+    g = r.set_index(["family", "level"])["grade"]
+    for lvl in ("L1", "L2"):
+        assert min(g[("Customer Service", lvl)], g[("Operations", lvl)]) > max(g[(x, lvl)] for x in ("Tech", "Sales", "Finance"))
+    guide = o["d"]["guide"]
+    assert (guide.loc["1.1", "L3"], guide.loc["1.3", "L3"], guide.loc["2.1", "L3"]) == (6, 3, 1)
+    desc = o["d"]["descriptors"].set_index(["subfactor", "level"])["descriptor"]
 
     cells = {}
     for role, t in r.sort_values(["family", "level"]).iterrows():
         cells.setdefault((int(t.grade), t.family), []).append((t.title, bool(t.boundary)))
     (FIG / "01_architecture.svg").write_text(charts.architecture(
         cells, C.FAMILIES, "One grade structure for six families",
-        f"36 roles in {b.n} grades of {C.GRADE_WIDTH} points each; a grade is a set of jobs of equal value"),
-        encoding="utf-8")
+        f"36 roles in {b.n} grades of {C.GRADE_WIDTH} points each; a grade is a set of jobs of equal value",
+        f"within {C.BOUNDARY} points of a break: back to the committee"), encoding="utf-8")
     (FIG / "02_points.svg").write_text(charts.points_by_level(
         [(t.family, model.level_number(t.level), t.points, bool(t.boundary)) for t in r.itertuples()],
         b.breaks, C.FAMILIES, "Grades cut across job levels",
-        "Points of each role by family; grades are bands of 75 points, orange dots sit within 10 points of a break"), encoding="utf-8")
+        f"Points of each role by family; grades are bands of {C.GRADE_WIDTH} points, orange dots sit within "
+        f"{C.BOUNDARY} points of a break"), encoding="utf-8")
     labels = {code: f"{code} {n}" for code, n in zip(o["d"]["subfactors"]["code"], o["d"]["subfactors"]["subfactor"])}
     (FIG / "03_leave_one_out.svg").write_text(charts.leave_one_out(
         [(labels[c], f["drop"][(c, "women-dominated")], f["drop"][(c, "men-dominated")]) for c in C.OVERLOOKED],
@@ -91,7 +110,8 @@ def write(o: dict) -> dict:
     add(f"**Scope:** the 36 roles of the synthetic organisation in [hr-people-analytics]({C.SOURCE_REPO}), six families "
         f"by six levels, held by {f['hc']:,} people on 30 June 2026")
     add("**Method:** the standard point-factor pathway of the EU-wide guidelines on gender-neutral job evaluation (EC and "
-        "EIGE, March 2026): 14 subfactors, a 1,000-point plan weighted 40/35/15/10")
+        f"EIGE, March 2026): 14 subfactors, the {C.TOTAL_POINTS:,}-point default plan of the guidelines' Tool 5, "
+        f"weighted 40/35/15/10, and the guidelines' own description of every level")
     add(f"**Data:** role profiles written for this exercise; holders from hr-people-analytics; the comparison is the "
         f"four-factor evaluation of [pay-transparency-readiness-kit]({C.KIT_REPO}). The levels are a dry run by one "
         f"analyst, the input a committee would start from, not its result")
@@ -108,13 +128,18 @@ def write(o: dict) -> dict:
         f"wide; the bands start at {f['start']} points, where they leave the fewest roles on an edge. Grades cut across "
         f"job levels: at L1 and L2, Customer Service and Operations sit a grade above Tech, Sales and Finance, because "
         f"their effort and working conditions score higher.")
-    add(f"- **{len(edge)} roles are too close to a break to call: "
-        + listing(f"{role} ({t.to_boundary:.0f} point{'s' if t.to_boundary != 1 else ''})" for role, t in edge.iterrows())
-        + ".** One level on a 10-point subfactor would move each of them. They are the committee's first agenda item.")
+    add(f"- **{len(edge)} roles are too close to a break to call, and one level either way can move "
+        f"{f['movable']} of {f['n']}.** "
+        + listing(f"{role} ({t.to_boundary:.0f} point{'s' if round(t.to_boundary) != 1 else ''})"
+                  for role, t in edge.iterrows())
+        + f" sit within {C.BOUNDARY} points of a break. Rerunning every single one-level change a second evaluator "
+        f"could make, {f['n_moving']} of {f['n_changes']} move a grade; {f['stable']} roles hold whatever single level "
+        f"changes. Responsibility for people, at {f['step']['2.1']:.1f} points a level, moves the most. These are the "
+        f"committee's first agenda items.")
     add(f"- **The detail confirms the kit and moves its edges.** The rank order agrees with the four-factor evaluation "
         f"(Spearman {f['spearman']:.2f}); what changes is where interpersonal skills and emotional effort become "
-        f"visible. Customer Service Team Leader climbs {f['moved']['Customer Service L4']} places; Operations Associate "
-        f"and Shift Team Leader slip {-f['moved']['Operations L1']}.")
+        f"visible. {r.loc[f['moved'].idxmax(), 'title']} climbs {f['moved'].max()} places; "
+        f"{r.loc[f['moved'].idxmin(), 'title']} slips {-f['moved'].min()}.")
     add(f"- **Leave out communication and women-dominated roles lose most; leave out people management and "
         f"men-dominated roles do.** Interpersonal and communication skills are {pct(d[('1.2', 'women-dominated')], 1)} "
         f"of the points of women-dominated roles against {pct(d[('1.2', 'men-dominated')], 1)} of men-dominated ones. "
@@ -133,8 +158,9 @@ def write(o: dict) -> dict:
         "check line by line:")
     add("")
     add("1. **The levelling guide** gives each of the 14 subfactors a base level at each job level "
-        "([data/guide.csv](../data/guide.csv)). An L3 needs degree-level knowledge (EQF 6), solves non-routine "
-        "problems (level 3) and shows others the work (people, level 1).")
+        f"([data/guide.csv](../data/guide.csv)). An L3 needs {desc[('1.1', 6)][0].lower()}{desc[('1.1', 6)][1:]}, "
+        f"deals with {desc[('1.3', 3)].lower()} (level 3) and gives others basic guidance (people, level 1). Every "
+        f"level is described in the guidelines' own words ([data/levels.csv](../data/levels.csv)).")
     add(f"2. **Family adjustments** add levels where the guide misses what the work demands, each with a reason "
         f"([data/adjustments.csv](../data/adjustments.csv), {len(o['d']['adjustments'])} rows). Customer Service gets "
         f"+2 on interpersonal skills and +2 on emotional effort for contacts with distressed and angry customers; "
@@ -155,9 +181,9 @@ def write(o: dict) -> dict:
         base = int(o["d"]["guide"].loc[code, "L1"])
         why = adj[(adj["family"] == "Customer Service") & (adj["subfactor"] == code) & (adj["from_level"] <= 1)
                   & (adj["to_level"] >= 1)]
-        rows.append([f"{code} {sub.loc[code, 'subfactor']}", base, int(lv[code]),
+        rows.append([f"{code} {sub.loc[code, 'subfactor']}", base, int(lv[code]), desc[(code, int(lv[code]))],
                      f"{o['points'].loc[ex, code]:.0f}", "; ".join(why["reason"]) or "guide"])
-    add(table(["Subfactor", "Guide", "Level", "Points", "Why"], rows, "lrrrl"))
+    add(table(["Subfactor", "Guide", "Level", "In the guidelines' words", "Points", "Why"], rows, "lrrlrl"))
     add("")
     add(f"Total: **{r.loc[ex, 'points']:.0f} points, grade {r.loc[ex, 'grade']}.** Any role can be levelled the "
         f"same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/).")
@@ -169,6 +195,12 @@ def write(o: dict) -> dict:
         f"7.5% of the scale. Where they start is chosen by a rule, not by eye: the start, in steps of 5 from "
         f"{C.GRADE_FROM}, that leaves the fewest roles within {C.BOUNDARY} points of a break. It is {f['start']}, so "
         f"the breaks fall at {listing(str(x) for x in f['breaks'])}.")
+    add("")
+    add(f"The guidelines' Tool 5 groups jobs by default in ten groups of 10% of the scale ({C.EIGE_GROUP} points) "
+        f"from zero. Those would hold the 36 roles in {f['eige_groups']} groups, with {f['eige_near']} roles within "
+        f"{C.BOUNDARY} points of a break against {len(edge)} here, and would split {f['pairs_split']} of the "
+        f"{f['pairs']} pairs of roles that share a grade here. Tool 5 invites its users to set their own groups; "
+        f"narrower bands placed by a rule keep fewer roles on an edge. Both are in the workbook.")
     add("")
     add("![The job architecture](figures/01_architecture.svg)")
     add("")
@@ -199,8 +231,8 @@ def write(o: dict) -> dict:
         "not averaged into one effort score with the physical kind.")
     add("- **Operations slips** because physical effort is now one of three effort subfactors, and the guidelines' "
         "weights give effort 15% in all.")
-    add("- **Managers converge**: all six L5 roles land within 20 points of one another, because people management, "
-        "budgets and planning are the same subfactors whatever the family.")
+    add(f"- **Managers converge**: all six L5 roles land within {f['l5_spread']:.0f} points of one another, because "
+        f"people management, budgets and planning are the same subfactors whatever the family.")
     add("")
     add("![Rank under four factors and under 14 subfactors](figures/04_rank_shift.svg)")
     add("")
@@ -252,15 +284,49 @@ def write(o: dict) -> dict:
         "changed only for an objective, gender-neutral reason.")
     add("")
 
-    add("## 6. What a committee does next")
+    add("## 6. One level either way")
+    add("")
+    add("The levels are one analyst's. The guidelines expect each member of the committee to score alone and then "
+        "agree, so the useful question is not whether a level could be argued, but which arguments would change a "
+        f"grade. Each of the {f['n_changes']} single changes a second evaluator could make, one role, one subfactor, "
+        f"one level up or down, was rerun with the bands where they are. {f['n_moving']} move a grade; "
+        f"{f['stable']} of the {f['n']} roles hold whatever single level changes.")
+    add("")
+    bs = f["by_sub"]
+    rows = [[labels[c], f"{f['step'][c]:.1f}", f"{int(bs.loc[c, 'sum'])} of {int(bs.loc[c, 'size'])}"]
+            for c in o["d"]["subfactors"]["code"]]
+    add(table(["Subfactor", "Points per level", "One-level changes that move a grade"], rows, "lrr"))
+    add("")
+    add("The heavier the step, the more a disagreement costs: responsibility for people moves the most roles, "
+        "organisational environment the fewest. The roles that a single level can move:")
+    add("")
+    rb = f["robust"].join(r[["grade", "points", "to_boundary"]])
+    rb = rb[rb["moves"] > 0].sort_values(["moves", "to_boundary"], ascending=[False, True])
+    rows = [[role, int(t.grade), f"{t.points:.0f}", f"{t.to_boundary:.0f}", f"{int(t.moves)} of {int(t.changes)}",
+             t.up or "—", t.down or "—"] for role, t in rb.iterrows()]
+    add(table(["Role", "Grade", "Points", "To a break", "Changes that move it", "One level up on", "One level down on"],
+              rows, "lrrrrll"))
+    add("")
+    share = bs["sum"] / bs["size"]
+    assert share.idxmax() == "2.1" and share.idxmin() == "4.2"
+    l5 = r[r["level"] == "L5"]["points"].round(6)
+    same = l5[l5 == l5.mode().iloc[0]]
+    add(f"Two kinds of role lead the list. Those within {C.BOUNDARY} points of a break move with a level on almost any "
+        f"subfactor. And {len(same)} of the six L5 managers score exactly the same, "
+        f"{r.loc[same.index[0], 'to_boundary']:.0f} points over a break, so one level less on most subfactors takes "
+        f"them down together. For the rest, the argument that matters is the level of responsibility for people. "
+        f"That is where the committee's time goes.")
+    add("")
+
+    add("## 7. What a committee does next")
     add("")
     add("1. **Agree the plan before the roles**: subfactors, top levels, points and factor weights, with workers' "
         "representatives in the room. In Italy, start from the collective agreement's levels, which D.lgs. 96/2026 "
         "presumes compliant, and use this plan to test them.")
     add("2. **Review the levelling guide and every adjustment**, not the 504 levels: 84 base levels and "
         f"{len(o['d']['adjustments'])} adjustments carry every decision.")
-    add(f"3. **Score the {len(edge)} boundary roles first**, each member alone from the profile, then agree; then the "
-        "rest.")
+    add(f"3. **Score first the {f['movable']} roles of section 6**, the {len(edge)} on an edge before the others, each "
+        "member alone from the profile, then agree; then the rest.")
     add("4. **Rerun the bias tests** on the agreed levels, and record why any result stands.")
     add("5. **Hand the grades to pay**: [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) "
         "prices one range per grade and country; it reads one row per role with its points.")
@@ -270,9 +336,12 @@ def write(o: dict) -> dict:
     add("")
     add("- **The levels are a dry run**, written by one analyst from synthetic profiles. A real evaluation is a "
         "committee's: members score alone, then agree, with workers' representatives involved.")
-    add("- **The split of each factor across its subfactors is this repository's own.** The guidelines' Excel tool "
-        "carries a default split that could not be read for this version; [docs/verification.md](../docs/verification.md) "
-        "records what was checked and what was not.")
+    add(f"- **The plan is the default of the guidelines' Tool 5**: {C.TOTAL_POINTS:,} points, the factor weights and "
+        "each subfactor's share, read from the Excel file itself. The guidelines call those defaults illustrative; a "
+        "committee adapts them for an objective, gender-neutral reason, and writes the reason down.")
+    add("- **The level descriptions are the guidelines' own** (EC and EIGE, 2026, CC BY 4.0): the headline and "
+        "description of every level of the factor and subfactor plan, unchanged; the Italian in the role leveller is "
+        "this repository's translation. [docs/verification.md](../docs/verification.md) records each source.")
     add("- **Gender dominance is computed on the holders of a role on one day.** Small roles (Head of HR has one "
         "holder) swing on one person.")
     add("- **Profiles are short.** A real one is a page, written with the job holder and the manager, and evaluated "

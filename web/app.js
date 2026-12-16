@@ -14,7 +14,7 @@ const T = {
     step1sub: "Start from one of the 36 roles of the sample organisation to see how it was levelled, then change any level; or start from a blank role.",
     from: "Start from", blank: "A new role (every level 0)", reset: "Reset to this role",
     outOf: "Points, out of {n}", gradeN: "Grade {g}", edge: "{d} points from the nearest break", edge1: "1 point from the nearest break",
-    warn: "Within {n} points of a break: one level on a 10-point subfactor would move it. Send it back to the committee.",
+    warn: "Within {n} points of a break: one level of mental effort would move it. Send it back to the committee.",
     wTitle: "Under another weighting", wSame: "same grade", wMoves: "grade {g}",
     w_eu: "EU guidelines (40/35/15/10)", "w_EU guidelines": "EU guidelines (40/35/15/10)", "w_Kit (35/35/15/15)": "Pay transparency kit (35/35/15/15)", "w_Equal (25 each)": "Equal (25 each)",
     peersTitle: "Roles of equal value (same grade)", noPeers: "None of the 36 roles is in this grade.",
@@ -36,11 +36,11 @@ const T = {
     mxTitle: "The job architecture", mxSub: "Grades down, families across. Roles in the same row are of equal value: the Directive expects them in the same pay range.",
     mxGrade: "Grade", noFamily: "No family",
     rolesTitle: "Every role",
-    rolesSub: "Points out of 1,000 with the guidelines' weights, the grade, the distance to the nearest break, and the grade under the two other weightings. A role near a break, or one another weighting would move, goes back to the committee before it is final.",
+    rolesSub: "Points out of 1,200 with the guidelines' weights, the grade, the distance to the nearest break, and the grade under the two other weightings. A role near a break, or one another weighting would move, goes back to the committee before it is final.",
     tRole: "Role", tFamily: "Family", tPoints: "Points", tGrade: "Grade", tEdge: "To a break", tCheck: "Check",
     pNear: "near a break", nearShort: "near a break", pMoved: "weighting moves it", pOk: "stable",
     download: "Download the results (Excel)", print: "Print",
-    foot: "The arithmetic is the <a href=\"https://github.com/D0M3N1C0X/job-architecture-and-levelling\">model's</a>, checked against its Python on every change. Synthetic organisation, levels by one analyst as a dry run; not legal advice. Built by Domenico Perroni.",
+    foot: "The arithmetic is the <a href=\"https://github.com/D0M3N1C0X/job-architecture-and-levelling\">model's</a>, checked against its Python on every change. Level descriptions from the EU-wide guidelines on gender-neutral job evaluation (EC and EIGE, 2026, CC BY 4.0). Synthetic organisation, levels by one analyst as a dry run; not legal advice. Built by Domenico Perroni.",
     xRoles: "Roles", xMatrix: "Architecture", xLevels: "Levels", fileOut: "role-grades",
   },
   it: {
@@ -52,7 +52,7 @@ const T = {
     step1sub: "Parti da uno dei 36 ruoli dell'organizzazione di esempio per vedere come è stato valutato, poi cambia i livelli che vuoi; oppure parti da un ruolo vuoto.",
     from: "Parti da", blank: "Un ruolo nuovo (tutti i livelli a 0)", reset: "Torna a questo ruolo",
     outOf: "Punti, su {n}", gradeN: "Grado {g}", edge: "{d} punti dalla soglia più vicina", edge1: "1 punto dalla soglia più vicina",
-    warn: "Entro {n} punti da una soglia: un livello su un sottofattore da 10 punti lo sposterebbe. Rimandalo al comitato.",
+    warn: "Entro {n} punti da una soglia: un livello di impegno mentale lo sposterebbe. Rimandalo al comitato.",
     wTitle: "Con un'altra ponderazione", wSame: "stesso grado", wMoves: "grado {g}",
     "w_EU guidelines": "Linee guida UE (40/35/15/10)", "w_Kit (35/35/15/15)": "Kit trasparenza retributiva (35/35/15/15)", "w_Equal (25 each)": "Uguale (25 ciascuno)",
     peersTitle: "Ruoli di pari valore (stesso grado)", noPeers: "Nessuno dei 36 ruoli è in questo grado.",
@@ -74,11 +74,11 @@ const T = {
     mxTitle: "L'architettura dei ruoli", mxSub: "Gradi in verticale, famiglie in orizzontale. I ruoli nella stessa riga sono di pari valore: la Direttiva li vuole nella stessa fascia retributiva.",
     mxGrade: "Grado", noFamily: "Senza famiglia",
     rolesTitle: "Tutti i ruoli",
-    rolesSub: "Punti su 1.000 con i pesi delle linee guida, il grado, la distanza dalla soglia più vicina e il grado con le altre due ponderazioni. Un ruolo vicino a una soglia, o che un'altra ponderazione sposta, torna al comitato prima di essere definitivo.",
+    rolesSub: "Punti su 1.200 con i pesi delle linee guida, il grado, la distanza dalla soglia più vicina e il grado con le altre due ponderazioni. Un ruolo vicino a una soglia, o che un'altra ponderazione sposta, torna al comitato prima di essere definitivo.",
     tRole: "Ruolo", tFamily: "Famiglia", tPoints: "Punti", tGrade: "Grado", tEdge: "Dalla soglia", tCheck: "Verifica",
     pNear: "vicino a una soglia", nearShort: "vicino a una soglia", pMoved: "la ponderazione lo sposta", pOk: "stabile",
     download: "Scarica i risultati (Excel)", print: "Stampa",
-    foot: "I calcoli sono quelli del <a href=\"https://github.com/D0M3N1C0X/job-architecture-and-levelling\">modello</a>, verificati contro il suo Python a ogni modifica. Organizzazione sintetica, livelli assegnati da un solo analista come prova; non è consulenza legale. Realizzato da Domenico Perroni.",
+    foot: "I calcoli sono quelli del <a href=\"https://github.com/D0M3N1C0X/job-architecture-and-levelling\">modello</a>, verificati contro il suo Python a ogni modifica. Descrizioni dei livelli dalle linee guida UE sulla valutazione neutra dei lavori (CE ed EIGE, 2026, CC BY 4.0), tradotte da noi. Organizzazione sintetica, livelli assegnati da un solo analista come prova; non è consulenza legale. Realizzato da Domenico Perroni.",
     xRoles: "Ruoli", xMatrix: "Architettura", xLevels: "Livelli", fileOut: "gradi-ruoli",
   },
 };
@@ -98,6 +98,7 @@ const L = {
   sfName: (s) => (it() && D.it.subfactors[s.code]?.name) || s.name,
   sfDef: (s) => (it() && D.it.subfactors[s.code]?.definition) || s.definition,
   level: (s, l) => (it() && D.it.levels[s.code]?.[l]) || s.levels[l],
+  levelText: (s, l) => (it() && D.it.level_text?.[s.code]?.[l]) || s.level_text[l],
   title: (r) => (it() && D.it.roles[r.role]?.title) || r.title,
   purpose: (r) => (it() && D.it.roles[r.role]?.purpose) || r.purpose,
 };
@@ -118,7 +119,8 @@ function drawForm() {
     if (s.factor !== last) { html += `<div class="factor"><h3>${esc(L.factor(s.factor))}</h3><span id="f-${i}"></span></div>`; last = s.factor; }
     html += `<div class="sf" id="row${i}"><div class="nm" id="n${i}"><b>${s.code}</b>${esc(L.sfName(s))}</div><div class="pts" id="p${i}"></div>
       <p class="def" id="d${i}">${esc(L.sfDef(s))}</p>
-      <select class="s-select" id="s${i}" aria-labelledby="n${i}" aria-describedby="d${i}">${s.levels.map((_, l) => `<option value="${l}">${l} · ${esc(L.level(s, l))}</option>`).join("")}</select></div>`;
+      <select class="s-select" id="s${i}" aria-labelledby="n${i}" aria-describedby="d${i} lt${i}">${s.levels.map((_, l) => `<option value="${l}">${l} · ${esc(L.level(s, l))}</option>`).join("")}</select>
+      <p class="lt" id="lt${i}"></p></div>`;
   });
   $("form").innerHTML = html;
   D.subfactors.forEach((_, i) => $(`s${i}`).addEventListener("change", update));
@@ -142,6 +144,7 @@ function update() {
   const lv = current(), base = baseLevels(), s = score(D, lv);
   D.subfactors.forEach((sf, i) => {
     $(`p${i}`).textContent = fmt(s.points[i]);
+    $(`lt${i}`).textContent = L.levelText(sf, lv[i]);
     $(`row${i}`).classList.toggle("changed", lv[i] !== base[i]);
   });
   const firstOf = {};
