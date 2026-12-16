@@ -42,7 +42,7 @@ For example, **Customer Service Advisor**: *Answers customers by phone, chat and
 | 4.1 Environment | 1 | 2 | 20 | exposure to verbal abuse; calls monitored and scored |
 | 4.2 Organisational environment | 1 | 3 | 30 | shift rota with evenings and weekends |
 
-Total: **352 points, grade 2.** Any role can be levelled the same way in the [role leveller](../site/level.html).
+Total: **352 points, grade 2.** Any role can be levelled the same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/).
 
 ## 2. From points to grades
 

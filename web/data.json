@@ -1,0 +1,1541 @@
+{
+ "bands": {
+  "boundary": 10,
+  "breaks": [
+   310,
+   385,
+   460,
+   535,
+   610,
+   685
+  ],
+  "n": 7,
+  "start": 235,
+  "width": 75
+ },
+ "factors": [
+  {
+   "name": "Skills",
+   "weight": 40
+  },
+  {
+   "name": "Responsibility",
+   "weight": 35
+  },
+  {
+   "name": "Effort",
+   "weight": 15
+  },
+  {
+   "name": "Working conditions",
+   "weight": 10
+  }
+ ],
+ "families": [
+  "Customer Service",
+  "Operations",
+  "Tech",
+  "Sales",
+  "Finance",
+  "HR"
+ ],
+ "it": {
+  "_note": "Italian text for the role leveller (web/). One entry for every factor, family, subfactor, level descriptor and role in the English files; tests/test_web.py fails when one is missing. The English files stay the source of truth.",
+  "factors": {
+   "Effort": "Impegno",
+   "Responsibility": "Responsabilità",
+   "Skills": "Competenze",
+   "Working conditions": "Condizioni di lavoro"
+  },
+  "families": {
+   "Customer Service": "Assistenza clienti",
+   "Finance": "Finanza",
+   "HR": "Risorse umane",
+   "Operations": "Operations",
+   "Sales": "Vendite",
+   "Tech": "Tecnologia"
+  },
+  "levels": {
+   "1.1": [
+    "Non richiesto",
+    "Istruzione generale di base (EQF 1)",
+    "Conoscenze di base del lavoro dopo un breve addestramento (EQF 2)",
+    "Formazione professionale completa o esperienza equivalente (EQF 3)",
+    "Diploma di scuola superiore più esperienza nel lavoro (EQF 4)",
+    "Istruzione terziaria breve o diversi anni di esperienza specialistica (EQF 5)",
+    "Laurea triennale o competenza professionale equivalente (EQF 6)",
+    "Laurea magistrale o competenza approfondita su un intero campo (EQF 7)",
+    "Dottorato o autorità riconosciuta nel campo (EQF 8)"
+   ],
+   "1.2": [
+    "Non richiesto",
+    "Scambia informazioni di routine con i colleghi",
+    "Spiega e risponde alle domande di colleghi o clienti",
+    "Consiglia o istruisce altri con regolarità; gestisce alcune conversazioni difficili",
+    "Convince, negozia o calma le persone come parte centrale del lavoro",
+    "Rappresenta l'organizzazione in negoziazioni o comunicazioni ad alta posta in gioco"
+   ],
+   "1.3": [
+    "Non richiesto",
+    "Segue procedure stabilite; i problemi passano ad altri",
+    "Sceglie tra soluzioni note",
+    "Risolve problemi non di routine dentro un campo consolidato",
+    "Diagnostica problemi complessi e progetta soluzioni",
+    "Risolve problemi nuovi e strategici senza precedenti"
+   ],
+   "1.4": [
+    "Non richiesto",
+    "Organizza le proprie attività, assegnate da altri",
+    "Pianifica il proprio lavoro su giorni o settimane",
+    "Pianifica il lavoro di un team o di un processo",
+    "Pianifica le risorse tra più team o progetti",
+    "Fissa piani e priorità di un'intera funzione"
+   ],
+   "1.5": [
+    "Non richiesto",
+    "Uso ordinario di tastiera o strumenti",
+    "Lavoro alla tastiera veloce e preciso o attrezzature semplici",
+    "Lavoro manuale di precisione o conduzione di macchinari o veicoli",
+    "Lavoro di alta precisione dove gli errori comportano rischi",
+    "Destrezza o coordinazione eccezionali"
+   ],
+   "2.1": [
+    "Nessuna responsabilità verso altri",
+    "Mostra il lavoro ai nuovi colleghi o aiuta gli altri in modo informale",
+    "Affianca, forma o assiste altri come parte del ruolo",
+    "Supervisiona un team giorno per giorno",
+    "Gestisce altri responsabili o un'intera unità",
+    "Guida una funzione a livello nazionale"
+   ],
+   "2.2": [
+    "Nessuna responsabilità",
+    "Uso attento della propria attrezzatura",
+    "Uso sicuro e manutenzione di attrezzature o scorte comuni",
+    "Responsabile di attrezzature, macchinari o scorte di valore",
+    "Responsabile di attrezzature e scorte di un sito",
+    "Risponde di beni rilevanti"
+   ],
+   "2.3": [
+    "Nessuna responsabilità",
+    "Registra e recupera informazioni di routine",
+    "Tiene registrazioni accurate su cui altri fanno affidamento",
+    "Tratta dati riservati o personali",
+    "Interpreta e protegge dati sensibili per l'organizzazione",
+    "Risponde dell'integrità di informazioni critiche"
+   ],
+   "2.4": [
+    "Nessuna responsabilità",
+    "Gestisce piccole somme o segue regole di spesa",
+    "Elabora pagamenti o contribuisce a obiettivi",
+    "Ha un budget o un obiettivo di ricavi",
+    "Risponde del budget o dei ricavi di un'unità",
+    "Risponde dei risultati finanziari di un paese"
+   ],
+   "3.1": [
+    "Non richiesto",
+    "Concentrazione occasionale",
+    "Concentrazione regolare per parte della giornata",
+    "Concentrazione prolungata per gran parte della giornata",
+    "Concentrazione intensa, spesso con tempi stretti",
+    "Concentrazione intensa e prolungata, dove un errore costa caro"
+   ],
+   "3.2": [
+    "Non richiesto",
+    "Pressione occasionale dalle richieste altrui",
+    "Pressione regolare o contatti difficili",
+    "Contatti impegnativi o conflitti frequenti",
+    "Carico emotivo prolungato: persone in difficoltà, arrabbiate o vulnerabili",
+    "Richieste emotive costanti e intense"
+   ],
+   "3.3": [
+    "Non richiesto",
+    "Lavoro per lo più seduto",
+    "Un po' in piedi, camminando o sollevando pesi leggeri",
+    "Sollevare, trasportare o stare in piedi con regolarità",
+    "Lavoro fisico pesante o prolungato per gran parte del turno",
+    "Lavoro fisico molto pesante per tutto il turno"
+   ],
+   "4.1": [
+    "Nessun rischio rilevante",
+    "Normale ambiente d'ufficio",
+    "Alcune condizioni sgradevoli o lavoro monitorato",
+    "Esposizione regolare a rumore, freddo, aggressioni o rischio di infortunio",
+    "Esposizione frequente a pericoli",
+    "Esposizione costante a pericoli seri"
+   ],
+   "4.2": [
+    "Nessuna richiesta rilevante",
+    "Orario regolare",
+    "Qualche lavoro serale, trasferta o reperibilità",
+    "Turni, reperibilità o trasferte frequenti",
+    "Turni a rotazione con notti e fine settimana",
+    "Turni continui o disponibilità permanente"
+   ]
+  },
+  "roles": {
+   "Customer Service L1": {
+    "purpose": "Risponde ai clienti al telefono, in chat e via email e risolve le richieste standard al primo contatto.",
+    "title": "Operatore assistenza clienti"
+   },
+   "Customer Service L2": {
+    "purpose": "Risolve tutta la gamma di richieste dei clienti, reclami compresi, senza supervisione.",
+    "title": "Operatore senior assistenza clienti"
+   },
+   "Customer Service L3": {
+    "purpose": "Gestisce i casi escalati ed eccezionali ed è il riferimento del reparto sulle policy.",
+    "title": "Specialista assistenza clienti"
+   },
+   "Customer Service L4": {
+    "purpose": "Guida giorno per giorno un team di 10-15 operatori e rispetta i livelli di servizio.",
+    "title": "Team leader assistenza clienti"
+   },
+   "Customer Service L5": {
+    "purpose": "Dirige l'assistenza clienti nel paese attraverso i team leader.",
+    "title": "Responsabile assistenza clienti"
+   },
+   "Customer Service L6": {
+    "purpose": "Guida l'assistenza clienti nel paese e ne fissa la strategia.",
+    "title": "Direttore assistenza clienti"
+   },
+   "Finance L1": {
+    "purpose": "Registra fatture, note spese e scritture secondo procedure stabilite.",
+    "title": "Assistente amministrativo"
+   },
+   "Finance L2": {
+    "purpose": "Gestisce una parte della chiusura mensile e i suoi controlli.",
+    "title": "Contabile"
+   },
+   "Finance L3": {
+    "purpose": "È responsabile di conti e report complessi e risolve le questioni contabili.",
+    "title": "Contabile senior"
+   },
+   "Finance L4": {
+    "purpose": "Guida un team della finanza ed è responsabile di un processo come la chiusura o i debiti verso fornitori.",
+    "title": "Team lead finanza"
+   },
+   "Finance L5": {
+    "purpose": "Dirige la finanza nel paese.",
+    "title": "Responsabile finanza"
+   },
+   "Finance L6": {
+    "purpose": "Guida la finanza nel paese e ne firma i conti.",
+    "title": "Direttore finanza"
+   },
+   "HR L1": {
+    "purpose": "Tiene l'anagrafica del personale e segue inserimenti e amministrazione HR.",
+    "title": "Assistente HR"
+   },
+   "HR L2": {
+    "purpose": "Consiglia dipendenti e responsabili su policy e diritto del lavoro.",
+    "title": "HR advisor"
+   },
+   "HR L3": {
+    "purpose": "Gestisce casi complessi di relazioni con il personale e progetti HR.",
+    "title": "HR advisor senior"
+   },
+   "HR L4": {
+    "purpose": "Guida il team HR advisory o una specializzazione HR.",
+    "title": "Team lead HR"
+   },
+   "HR L5": {
+    "purpose": "Dirige le risorse umane nel paese.",
+    "title": "Responsabile HR"
+   },
+   "HR L6": {
+    "purpose": "Guida la strategia sulle persone nel paese.",
+    "title": "Direttore HR"
+   },
+   "Operations L1": {
+    "purpose": "Preleva, imballa, movimenta e controlla la merce in sito secondo procedure standard.",
+    "title": "Addetto operations"
+   },
+   "Operations L2": {
+    "purpose": "Svolge tutta la gamma di attività del sito e conduce mezzi motorizzati.",
+    "title": "Addetto senior operations"
+   },
+   "Operations L3": {
+    "purpose": "Gestisce le eccezioni in reparto e tiene in funzione un processo.",
+    "title": "Specialista operations"
+   },
+   "Operations L4": {
+    "purpose": "Guida in reparto una squadra di turno di 15-25 addetti.",
+    "title": "Capoturno"
+   },
+   "Operations L5": {
+    "purpose": "Dirige le operations del sito attraverso i capoturno.",
+    "title": "Responsabile operations"
+   },
+   "Operations L6": {
+    "purpose": "Guida le operations nel paese.",
+    "title": "Direttore operations"
+   },
+   "Sales L1": {
+    "purpose": "Qualifica i contatti e vende prodotti standard a piccoli clienti.",
+    "title": "Addetto vendite"
+   },
+   "Sales L2": {
+    "purpose": "Gestisce un portafoglio di clienti e i loro ricavi.",
+    "title": "Account manager"
+   },
+   "Sales L3": {
+    "purpose": "Gestisce clienti chiave e trattative complesse.",
+    "title": "Account manager senior"
+   },
+   "Sales L4": {
+    "purpose": "Guida un team di account manager verso il suo obiettivo di ricavi.",
+    "title": "Team leader vendite"
+   },
+   "Sales L5": {
+    "purpose": "Dirige le vendite nel paese attraverso i team leader.",
+    "title": "Responsabile vendite"
+   },
+   "Sales L6": {
+    "purpose": "Guida le vendite nel paese.",
+    "title": "Direttore vendite"
+   },
+   "Tech L1": {
+    "purpose": "Costruisce e corregge parti ben definite dei sistemi aziendali, con una guida.",
+    "title": "Ingegnere junior"
+   },
+   "Tech L2": {
+    "purpose": "Progetta e consegna funzionalità in autonomia dentro un'area di prodotto.",
+    "title": "Ingegnere"
+   },
+   "Tech L3": {
+    "purpose": "È responsabile del progetto di un componente e ne risolve i problemi tecnici più difficili.",
+    "title": "Ingegnere senior"
+   },
+   "Tech L4": {
+    "purpose": "Guida un team di ingegneri ed è responsabile di un sistema da capo a fondo.",
+    "title": "Team lead di ingegneria"
+   },
+   "Tech L5": {
+    "purpose": "Dirige più team di ingegneria nel paese.",
+    "title": "Engineering manager"
+   },
+   "Tech L6": {
+    "purpose": "Guida la tecnologia nel paese.",
+    "title": "Direttore tecnologia"
+   }
+  },
+  "subfactors": {
+   "1.1": {
+    "definition": "Istruzione, formazione ed esperienza che il lavoro richiede, apprese a scuola, sul lavoro o fuori. I livelli seguono il Quadro europeo delle qualifiche.",
+    "name": "Conoscenze"
+   },
+   "1.2": {
+    "definition": "Spiegare, ascoltare, istruire, convincere, negoziare e calmare le persone, dentro o fuori l'organizzazione, di persona, online, per iscritto o al telefono.",
+    "name": "Relazione e comunicazione"
+   },
+   "1.3": {
+    "definition": "Quanto è difficile vedere le alternative e scegliere tra loro, e quanto sono nuovi e imprevedibili i problemi.",
+    "name": "Soluzione dei problemi"
+   },
+   "1.4": {
+    "definition": "Pianificare lavoro e tempi, assegnare risorse, seguire più attività o progetti insieme e verificarne l'avanzamento.",
+    "name": "Pianificazione e organizzazione"
+   },
+   "1.5": {
+    "definition": "Destrezza, coordinazione, velocità e precisione: lavoro alla tastiera, uso di attrezzature, guida.",
+    "name": "Abilità fisiche"
+   },
+   "2.1": {
+    "definition": "Responsabilità verso altre persone: gestirle, supervisionarle, affiancarle, formarle, guidarle, assisterle o sostenerle.",
+    "name": "Persone"
+   },
+   "2.2": {
+    "definition": "Responsabilità per uso sicuro, custodia e manutenzione di attrezzature, scorte, prodotti e macchinari.",
+    "name": "Beni e attrezzature"
+   },
+   "2.3": {
+    "definition": "Responsabilità per raccogliere, conservare, interpretare e proteggere informazioni e dati, compresi i dati personali riservati.",
+    "name": "Informazioni"
+   },
+   "2.4": {
+    "definition": "Responsabilità sul denaro: budget, spese, pagamenti, ricavi, rendicontazione e rischio finanziario.",
+    "name": "Risorse finanziarie"
+   },
+   "3.1": {
+    "definition": "Concentrazione, attenzione e prontezza prolungate: pensare, verificare, ascoltare, reagire all'imprevisto.",
+    "name": "Impegno mentale"
+   },
+   "3.2": {
+    "definition": "Energia emotiva per rispondere alle richieste delle persone, restare lucidi sotto pressione, sostenere gli altri e gestire i conflitti.",
+    "name": "Impegno psicosociale ed emotivo"
+   },
+   "3.3": {
+    "definition": "Quanto a lungo e quanto duramente lavora il corpo: sollevare, trasportare, stare in piedi, camminare, mantenere una posizione.",
+    "name": "Impegno fisico"
+   },
+   "4.1": {
+    "definition": "Rischi fisici e psicosociali del luogo di lavoro: rumore, temperatura, infortuni, aggressioni verbali, molestie, isolamento.",
+    "name": "Ambiente"
+   },
+   "4.2": {
+    "definition": "Orario di lavoro: turni, notti, fine settimana, reperibilità, essere sempre raggiungibili, trasferte.",
+    "name": "Ambiente organizzativo"
+   }
+  }
+ },
+ "roles": [
+  {
+   "family": "Customer Service",
+   "grade": 2,
+   "level": "L1",
+   "levels": [
+    4,
+    4,
+    1,
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    3,
+    3,
+    1,
+    2,
+    3
+   ],
+   "points": 352.0,
+   "purpose": "Answers customers by phone, chat and email and resolves standard requests at first contact.",
+   "role": "Customer Service L1",
+   "title": "Customer Service Advisor"
+  },
+  {
+   "family": "Customer Service",
+   "grade": 3,
+   "level": "L2",
+   "levels": [
+    5,
+    4,
+    2,
+    2,
+    2,
+    0,
+    1,
+    3,
+    0,
+    3,
+    3,
+    1,
+    2,
+    3
+   ],
+   "points": 418.0,
+   "purpose": "Resolves the full range of customer requests, including complaints, without supervision.",
+   "role": "Customer Service L2",
+   "title": "Senior Customer Service Advisor"
+  },
+  {
+   "family": "Customer Service",
+   "grade": 4,
+   "level": "L3",
+   "levels": [
+    6,
+    5,
+    3,
+    2,
+    2,
+    1,
+    1,
+    3,
+    1,
+    4,
+    4,
+    1,
+    2,
+    3
+   ],
+   "points": 530.0,
+   "purpose": "Handles escalated and exceptional cases and is the floor's reference on policy.",
+   "role": "Customer Service L3",
+   "title": "Customer Service Specialist"
+  },
+  {
+   "family": "Customer Service",
+   "grade": 5,
+   "level": "L4",
+   "levels": [
+    6,
+    5,
+    4,
+    3,
+    1,
+    3,
+    1,
+    4,
+    1,
+    3,
+    4,
+    1,
+    1,
+    3
+   ],
+   "points": 590.0,
+   "purpose": "Leads a team of 10-15 advisers day to day and meets service levels.",
+   "role": "Customer Service L4",
+   "title": "Customer Service Team Leader"
+  },
+  {
+   "family": "Customer Service",
+   "grade": 6,
+   "level": "L5",
+   "levels": [
+    7,
+    4,
+    4,
+    4,
+    1,
+    4,
+    1,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 624.0,
+   "purpose": "Runs customer service in the country through team leaders.",
+   "role": "Customer Service L5",
+   "title": "Customer Service Manager"
+  },
+  {
+   "family": "Customer Service",
+   "grade": 7,
+   "level": "L6",
+   "levels": [
+    7,
+    5,
+    5,
+    5,
+    1,
+    5,
+    1,
+    4,
+    4,
+    4,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 736.0,
+   "purpose": "Leads customer service for the country and sets its strategy.",
+   "role": "Customer Service L6",
+   "title": "Head of Customer Service"
+  },
+  {
+   "family": "Operations",
+   "grade": 2,
+   "level": "L1",
+   "levels": [
+    4,
+    2,
+    1,
+    1,
+    3,
+    0,
+    3,
+    1,
+    0,
+    2,
+    1,
+    4,
+    3,
+    3
+   ],
+   "points": 336.0,
+   "purpose": "Picks, packs, moves and checks goods on site to standard procedures.",
+   "role": "Operations L1",
+   "title": "Operations Associate"
+  },
+  {
+   "family": "Operations",
+   "grade": 3,
+   "level": "L2",
+   "levels": [
+    5,
+    2,
+    2,
+    2,
+    3,
+    0,
+    3,
+    2,
+    0,
+    2,
+    1,
+    4,
+    3,
+    3
+   ],
+   "points": 402.0,
+   "purpose": "Carries out the full range of site tasks and operates powered equipment.",
+   "role": "Operations L2",
+   "title": "Senior Operations Associate"
+  },
+  {
+   "family": "Operations",
+   "grade": 4,
+   "level": "L3",
+   "levels": [
+    6,
+    3,
+    3,
+    2,
+    3,
+    1,
+    3,
+    2,
+    1,
+    3,
+    2,
+    4,
+    3,
+    3
+   ],
+   "points": 514.0,
+   "purpose": "Handles exceptions on the floor and keeps a process running.",
+   "role": "Operations L3",
+   "title": "Operations Specialist"
+  },
+  {
+   "family": "Operations",
+   "grade": 5,
+   "level": "L4",
+   "levels": [
+    6,
+    3,
+    4,
+    3,
+    1,
+    3,
+    3,
+    3,
+    1,
+    3,
+    2,
+    2,
+    2,
+    3
+   ],
+   "points": 558.0,
+   "purpose": "Leads a shift team of 15-25 associates on the floor.",
+   "role": "Operations L4",
+   "title": "Shift Team Leader"
+  },
+  {
+   "family": "Operations",
+   "grade": 6,
+   "level": "L5",
+   "levels": [
+    7,
+    4,
+    4,
+    4,
+    1,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 644.0,
+   "purpose": "Runs the site's operations through shift leaders.",
+   "role": "Operations L5",
+   "title": "Operations Manager"
+  },
+  {
+   "family": "Operations",
+   "grade": 7,
+   "level": "L6",
+   "levels": [
+    7,
+    5,
+    5,
+    5,
+    1,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 756.0,
+   "purpose": "Leads operations for the country.",
+   "role": "Operations L6",
+   "title": "Head of Operations"
+  },
+  {
+   "family": "Tech",
+   "grade": 1,
+   "level": "L1",
+   "levels": [
+    5,
+    2,
+    2,
+    1,
+    1,
+    0,
+    1,
+    2,
+    0,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "points": 300.0,
+   "purpose": "Builds and fixes well-defined parts of the company's systems under guidance.",
+   "role": "Tech L1",
+   "title": "Junior Engineer"
+  },
+  {
+   "family": "Tech",
+   "grade": 2,
+   "level": "L2",
+   "levels": [
+    6,
+    2,
+    3,
+    2,
+    1,
+    0,
+    1,
+    3,
+    0,
+    3,
+    1,
+    1,
+    1,
+    2
+   ],
+   "points": 376.0,
+   "purpose": "Designs and delivers features independently within a product area.",
+   "role": "Tech L2",
+   "title": "Engineer"
+  },
+  {
+   "family": "Tech",
+   "grade": 4,
+   "level": "L3",
+   "levels": [
+    7,
+    3,
+    4,
+    2,
+    1,
+    1,
+    1,
+    3,
+    1,
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "points": 488.0,
+   "purpose": "Owns the design of a component and solves the hardest technical problems in it.",
+   "role": "Tech L3",
+   "title": "Senior Engineer"
+  },
+  {
+   "family": "Tech",
+   "grade": 5,
+   "level": "L4",
+   "levels": [
+    7,
+    3,
+    5,
+    3,
+    1,
+    3,
+    1,
+    4,
+    1,
+    4,
+    2,
+    1,
+    1,
+    2
+   ],
+   "points": 574.0,
+   "purpose": "Leads a team of engineers and owns a system end to end.",
+   "role": "Tech L4",
+   "title": "Engineering Team Lead"
+  },
+  {
+   "family": "Tech",
+   "grade": 6,
+   "level": "L5",
+   "levels": [
+    7,
+    4,
+    4,
+    4,
+    1,
+    4,
+    1,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 624.0,
+   "purpose": "Runs several engineering teams in the country.",
+   "role": "Tech L5",
+   "title": "Engineering Manager"
+  },
+  {
+   "family": "Tech",
+   "grade": 7,
+   "level": "L6",
+   "levels": [
+    7,
+    5,
+    5,
+    5,
+    1,
+    5,
+    1,
+    4,
+    4,
+    4,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 736.0,
+   "purpose": "Leads technology for the country.",
+   "role": "Tech L6",
+   "title": "Head of Technology"
+  },
+  {
+   "family": "Sales",
+   "grade": 1,
+   "level": "L1",
+   "levels": [
+    4,
+    4,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "points": 286.0,
+   "purpose": "Qualifies leads and sells standard products to small clients.",
+   "role": "Sales L1",
+   "title": "Sales Representative"
+  },
+  {
+   "family": "Sales",
+   "grade": 2,
+   "level": "L2",
+   "levels": [
+    5,
+    4,
+    2,
+    2,
+    1,
+    0,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "points": 372.0,
+   "purpose": "Manages a portfolio of clients and their revenue.",
+   "role": "Sales L2",
+   "title": "Account Manager"
+  },
+  {
+   "family": "Sales",
+   "grade": 4,
+   "level": "L3",
+   "levels": [
+    6,
+    5,
+    3,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 484.0,
+   "purpose": "Manages key clients and complex deals.",
+   "role": "Sales L3",
+   "title": "Senior Account Manager"
+  },
+  {
+   "family": "Sales",
+   "grade": 5,
+   "level": "L4",
+   "levels": [
+    6,
+    5,
+    4,
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 550.0,
+   "purpose": "Leads a team of account managers to its revenue target.",
+   "role": "Sales L4",
+   "title": "Sales Team Leader"
+  },
+  {
+   "family": "Sales",
+   "grade": 6,
+   "level": "L5",
+   "levels": [
+    7,
+    4,
+    4,
+    4,
+    1,
+    4,
+    1,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 624.0,
+   "purpose": "Runs sales in the country through team leaders.",
+   "role": "Sales L5",
+   "title": "Sales Manager"
+  },
+  {
+   "family": "Sales",
+   "grade": 7,
+   "level": "L6",
+   "levels": [
+    7,
+    5,
+    5,
+    5,
+    1,
+    5,
+    1,
+    4,
+    4,
+    4,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 736.0,
+   "purpose": "Leads sales for the country.",
+   "role": "Sales L6",
+   "title": "Head of Sales"
+  },
+  {
+   "family": "Finance",
+   "grade": 1,
+   "level": "L1",
+   "levels": [
+    4,
+    2,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    0,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "points": 264.0,
+   "purpose": "Processes invoices, expenses and records to set procedures.",
+   "role": "Finance L1",
+   "title": "Finance Assistant"
+  },
+  {
+   "family": "Finance",
+   "grade": 2,
+   "level": "L2",
+   "levels": [
+    5,
+    2,
+    2,
+    2,
+    1,
+    0,
+    1,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "points": 370.0,
+   "purpose": "Runs a part of the monthly close and its controls.",
+   "role": "Finance L2",
+   "title": "Accountant"
+  },
+  {
+   "family": "Finance",
+   "grade": 4,
+   "level": "L3",
+   "levels": [
+    6,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    3,
+    3,
+    4,
+    2,
+    1,
+    1,
+    1
+   ],
+   "points": 482.0,
+   "purpose": "Owns complex accounts and reporting and resolves accounting issues.",
+   "role": "Finance L3",
+   "title": "Senior Accountant"
+  },
+  {
+   "family": "Finance",
+   "grade": 5,
+   "level": "L4",
+   "levels": [
+    6,
+    3,
+    4,
+    3,
+    1,
+    3,
+    1,
+    4,
+    3,
+    4,
+    2,
+    1,
+    1,
+    1
+   ],
+   "points": 568.0,
+   "purpose": "Leads a finance team and owns a process such as close or payables.",
+   "role": "Finance L4",
+   "title": "Finance Team Lead"
+  },
+  {
+   "family": "Finance",
+   "grade": 6,
+   "level": "L5",
+   "levels": [
+    7,
+    4,
+    4,
+    4,
+    1,
+    4,
+    1,
+    3,
+    4,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 644.0,
+   "purpose": "Runs finance for the country.",
+   "role": "Finance L5",
+   "title": "Finance Manager"
+  },
+  {
+   "family": "Finance",
+   "grade": 7,
+   "level": "L6",
+   "levels": [
+    7,
+    5,
+    5,
+    5,
+    1,
+    5,
+    1,
+    4,
+    5,
+    4,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 756.0,
+   "purpose": "Leads finance for the country and signs off its accounts.",
+   "role": "Finance L6",
+   "title": "Head of Finance"
+  },
+  {
+   "family": "HR",
+   "grade": 1,
+   "level": "L1",
+   "levels": [
+    4,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "points": 294.0,
+   "purpose": "Keeps employee records and supports onboarding and HR administration.",
+   "role": "HR L1",
+   "title": "HR Assistant"
+  },
+  {
+   "family": "HR",
+   "grade": 3,
+   "level": "L2",
+   "levels": [
+    5,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    4,
+    0,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "points": 386.0,
+   "purpose": "Advises employees and managers on policies and employment law.",
+   "role": "HR L2",
+   "title": "HR Advisor"
+  },
+  {
+   "family": "HR",
+   "grade": 4,
+   "level": "L3",
+   "levels": [
+    6,
+    4,
+    3,
+    2,
+    1,
+    2,
+    1,
+    4,
+    1,
+    3,
+    3,
+    1,
+    1,
+    1
+   ],
+   "points": 498.0,
+   "purpose": "Handles complex employee relations cases and HR projects.",
+   "role": "HR L3",
+   "title": "Senior HR Advisor"
+  },
+  {
+   "family": "HR",
+   "grade": 5,
+   "level": "L4",
+   "levels": [
+    6,
+    4,
+    4,
+    3,
+    1,
+    4,
+    1,
+    5,
+    1,
+    3,
+    3,
+    1,
+    1,
+    1
+   ],
+   "points": 584.0,
+   "purpose": "Leads the HR advisory team or an HR specialism.",
+   "role": "HR L4",
+   "title": "HR Team Lead"
+  },
+  {
+   "family": "HR",
+   "grade": 6,
+   "level": "L5",
+   "levels": [
+    7,
+    4,
+    4,
+    4,
+    1,
+    4,
+    1,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 624.0,
+   "purpose": "Runs HR for the country.",
+   "role": "HR L5",
+   "title": "HR Manager"
+  },
+  {
+   "family": "HR",
+   "grade": 7,
+   "level": "L6",
+   "levels": [
+    7,
+    5,
+    5,
+    5,
+    1,
+    5,
+    1,
+    4,
+    4,
+    4,
+    3,
+    1,
+    1,
+    2
+   ],
+   "points": 736.0,
+   "purpose": "Leads people strategy for the country.",
+   "role": "HR L6",
+   "title": "Head of HR"
+  }
+ ],
+ "subfactors": [
+  {
+   "code": "1.1",
+   "definition": "Education, training and experience the job needs, learned in school, on the job or off it. Levels follow the European Qualifications Framework.",
+   "factor": "Skills",
+   "levels": [
+    "Not required",
+    "Basic general education (EQF 1)",
+    "Basic job knowledge after short instruction (EQF 2)",
+    "Completed vocational training or equivalent experience (EQF 3)",
+    "Upper secondary education plus job experience (EQF 4)",
+    "Short-cycle tertiary or several years of specialised experience (EQF 5)",
+    "Bachelor's degree or equivalent professional expertise (EQF 6)",
+    "Master's degree or deep expertise across a whole field (EQF 7)",
+    "Doctorate or recognised authority in the field (EQF 8)"
+   ],
+   "max_level": 8,
+   "name": "Knowledge",
+   "points": 160
+  },
+  {
+   "code": "1.2",
+   "definition": "Explaining, listening, instructing, persuading, negotiating and calming people, inside or outside the organisation, in person, online, in writing or by phone.",
+   "factor": "Skills",
+   "levels": [
+    "Not required",
+    "Exchanges routine information with colleagues",
+    "Explains and answers questions for colleagues or customers",
+    "Regularly advises or instructs others; handles some difficult conversations",
+    "Persuades, negotiates or calms people as a core part of the job",
+    "Represents the organisation in high-stakes negotiation or communication"
+   ],
+   "max_level": 5,
+   "name": "Interpersonal and communication",
+   "points": 80
+  },
+  {
+   "code": "1.3",
+   "definition": "How hard it is to see the options and choose between them, and how new and unpredictable the problems are.",
+   "factor": "Skills",
+   "levels": [
+    "Not required",
+    "Follows set procedures; problems are referred on",
+    "Chooses between known solutions",
+    "Solves non-routine problems inside an established field",
+    "Diagnoses complex problems and designs solutions",
+    "Resolves new, strategic problems with no precedent"
+   ],
+   "max_level": 5,
+   "name": "Problem-solving",
+   "points": 80
+  },
+  {
+   "code": "1.4",
+   "definition": "Planning work and time, allocating resources, running several tasks or projects at once and following them up.",
+   "factor": "Skills",
+   "levels": [
+    "Not required",
+    "Organises own tasks, set by others",
+    "Plans own work over days or weeks",
+    "Plans work for a team or a process",
+    "Plans resources across several teams or projects",
+    "Sets plans and priorities for a whole function"
+   ],
+   "max_level": 5,
+   "name": "Planning and organisation",
+   "points": 50
+  },
+  {
+   "code": "1.5",
+   "definition": "Dexterity, coordination, speed and precision: keyboard work, operating equipment, driving.",
+   "factor": "Skills",
+   "levels": [
+    "Not required",
+    "Ordinary keyboard or tool use",
+    "Fast, accurate keyboard work or simple equipment",
+    "Precise manual work or operating machinery or vehicles",
+    "Highly precise work where errors carry risk",
+    "Exceptional dexterity or coordination"
+   ],
+   "max_level": 5,
+   "name": "Physical skills",
+   "points": 30
+  },
+  {
+   "code": "2.1",
+   "definition": "Responsibility for other people: managing, supervising, coaching, training, guiding, caring for or supporting them.",
+   "factor": "Responsibility",
+   "levels": [
+    "No responsibility for others",
+    "Shows new colleagues the work or supports others informally",
+    "Coaches, trains or cares for others as part of the role",
+    "Supervises a team day to day",
+    "Manages managers or a whole unit",
+    "Leads a function across the country"
+   ],
+   "max_level": 5,
+   "name": "People",
+   "points": 100
+  },
+  {
+   "code": "2.2",
+   "definition": "Responsibility for the safe use, storage and upkeep of equipment, stock, products and machinery.",
+   "factor": "Responsibility",
+   "levels": [
+    "Not responsible",
+    "Careful use of own equipment",
+    "Safe use and upkeep of shared equipment or stock",
+    "Responsible for valuable equipment, machinery or stock",
+    "Responsible for a site's equipment and stock",
+    "Accountable for major assets"
+   ],
+   "max_level": 5,
+   "name": "Goods and equipment",
+   "points": 50
+  },
+  {
+   "code": "2.3",
+   "definition": "Responsibility for collecting, keeping, interpreting and protecting information and data, including confidential personal data.",
+   "factor": "Responsibility",
+   "levels": [
+    "Not responsible",
+    "Records and retrieves routine information",
+    "Keeps accurate records others rely on",
+    "Handles confidential or personal data",
+    "Interprets and protects sensitive data for the organisation",
+    "Accountable for the integrity of critical information"
+   ],
+   "max_level": 5,
+   "name": "Information",
+   "points": 100
+  },
+  {
+   "code": "2.4",
+   "definition": "Accountability for money: budgets, spending, payments, revenue, financial reporting and financial risk.",
+   "factor": "Responsibility",
+   "levels": [
+    "Not responsible",
+    "Handles small sums or follows spending rules",
+    "Processes payments or contributes to targets",
+    "Owns a budget or a revenue target",
+    "Accountable for a unit's budget or revenue",
+    "Accountable for a country's financial results"
+   ],
+   "max_level": 5,
+   "name": "Financial resources",
+   "points": 100
+  },
+  {
+   "code": "3.1",
+   "definition": "Sustained concentration, attention and alertness: thinking, checking, listening, reacting to the unexpected.",
+   "factor": "Effort",
+   "levels": [
+    "Not required",
+    "Occasional concentration",
+    "Regular concentration for parts of the day",
+    "Sustained concentration for most of the day",
+    "Intense concentration, often under time pressure",
+    "Intense, sustained concentration where lapses are costly"
+   ],
+   "max_level": 5,
+   "name": "Mental effort",
+   "points": 50
+  },
+  {
+   "code": "3.2",
+   "definition": "Emotional energy to deal with people's demands, stay composed under pressure, support others and handle conflict.",
+   "factor": "Effort",
+   "levels": [
+    "Not required",
+    "Occasional pressure from others' demands",
+    "Regular pressure or difficult contacts",
+    "Frequent demanding contacts or conflict",
+    "Sustained emotional load: distressed, angry or vulnerable people",
+    "Constant, intense emotional demands"
+   ],
+   "max_level": 5,
+   "name": "Psychosocial and emotional effort",
+   "points": 50
+  },
+  {
+   "code": "3.3",
+   "definition": "How long and how hard the body works: lifting, carrying, standing, walking, holding a position.",
+   "factor": "Effort",
+   "levels": [
+    "Not required",
+    "Mostly seated work",
+    "Some standing, walking or light lifting",
+    "Regular lifting, carrying or standing",
+    "Heavy or sustained physical work for most of the shift",
+    "Very heavy physical work throughout"
+   ],
+   "max_level": 5,
+   "name": "Physical effort",
+   "points": 50
+  },
+  {
+   "code": "4.1",
+   "definition": "Physical and psychosocial risks of the place of work: noise, temperature, injury, verbal abuse, harassment, isolation.",
+   "factor": "Working conditions",
+   "levels": [
+    "No notable risks",
+    "Normal office environment",
+    "Some unpleasant conditions or monitored work",
+    "Regular exposure to noise, cold, abuse or injury risk",
+    "Frequent exposure to hazards",
+    "Constant exposure to serious hazards"
+   ],
+   "max_level": 5,
+   "name": "Environment",
+   "points": 50
+  },
+  {
+   "code": "4.2",
+   "definition": "Working time: shifts, nights, weekends, on-call, being always reachable, travel.",
+   "factor": "Working conditions",
+   "levels": [
+    "No notable demands",
+    "Regular hours",
+    "Some evening work, travel or reachability",
+    "Shifts, on-call or frequent travel",
+    "Rotating shifts including nights and weekends",
+    "Continuous shifts or permanent availability"
+   ],
+   "max_level": 5,
+   "name": "Organisational environment",
+   "points": 50
+  }
+ ],
+ "total": 1000,
+ "weightings": [
+  {
+   "name": "EU guidelines",
+   "weights": {
+    "Effort": 15,
+    "Responsibility": 35,
+    "Skills": 40,
+    "Working conditions": 10
+   }
+  },
+  {
+   "name": "Kit (35/35/15/15)",
+   "weights": {
+    "Effort": 15,
+    "Responsibility": 35,
+    "Skills": 35,
+    "Working conditions": 15
+   }
+  },
+  {
+   "name": "Equal (25 each)",
+   "weights": {
+    "Effort": 25,
+    "Responsibility": 25,
+    "Skills": 25,
+    "Working conditions": 25
+   }
+  }
+ ]
+}

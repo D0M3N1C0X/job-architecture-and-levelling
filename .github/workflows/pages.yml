@@ -1,5 +1,5 @@
 # Publishes the report, the role leveller and the Excel model to GitHub Pages.
-# site/ already holds the leveller (level.html); the report and the workbook join it.
+# The role leveller (web/) goes to /tool/; site/level.html redirects old links there.
 name: site
 
 on:
@@ -9,6 +9,7 @@ on:
       - reports/**
       - deliverables/**
       - site/**
+      - web/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -31,6 +32,9 @@ jobs:
           cp -r reports/figures site/figures
           cp deliverables/job_architecture.xlsx deliverables/brief.pdf site/
           cp deliverables/brief.html site/brief.html
+          mkdir -p site/tool
+          cp -R web/* site/tool/
+          cp site-assets/og.png site/og.png
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

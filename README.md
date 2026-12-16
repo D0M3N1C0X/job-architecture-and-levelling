@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/level.html"><b>Level a role</b></a> ·
+  <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><b>Level a role</b></a> ·
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/">Read the report</a> ·
   <a href="deliverables/brief.pdf">One-page brief</a> ·
   <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/raw/main/deliverables/job_architecture.xlsx">Excel model</a>
@@ -51,10 +51,13 @@ guidelines ask for.
 ## Level any role
 
 Pick a level on each of the 14 subfactors, from a one-line descriptor, and read the points, the grade, how far
-the role sits from a break and which roles it is of equal value to. Start from one of the 36 roles to see how it
-was levelled, and copy a summary for the committee.
+the role sits from a break, the grade under the two other weightings and which roles it is of equal value to.
+Start from one of the 36 roles to see how it was levelled, and copy a summary for the committee. Then load your own
+file of roles (Excel or CSV, one level per subfactor) and get the whole job architecture, the roles near a break and
+the ones another weighting would move, as an Excel download. English and Italian; nothing leaves the browser, and
+`tests/js/check_engine.mjs` proves its arithmetic against the Python model on 338 cases at every change.
 
-<p align="center"><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/level.html"><img alt="The role leveller: 14 subfactors with level descriptors on the left; points, grade, distance to the nearest break and roles of equal value on the right." src="site-assets/tool.png" width="100%"></a></p>
+<p align="center"><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><img alt="The role leveller: 14 subfactors with level descriptors on the left; points, grade, distance to the nearest break and roles of equal value on the right." src="site-assets/tool.png" width="100%"></a></p>
 
 ## What you get
 
@@ -63,7 +66,7 @@ was levelled, and copy a summary for the committee.
 | [`brief.pdf`](deliverables/brief.pdf) | the head of reward | One page: the grades, the three roles on an edge, the bias tests, the weights, four decisions to take. |
 | [`job_architecture.xlsx`](deliverables/job_architecture.xlsx) | the committee and the reward team | Twelve sheets: summary, the job architecture, every role's 14 levels, points, grade and distance to a break, the bias tests, the weight sensitivity, the levelling guide, the family adjustments with their reasons and room for new ones, the point plan, the kit's evaluation, settings and a reconciliation sheet. **Every figure is a live formula**: change a base level, an adjustment, a weight or where the grades start and everything recalculates. |
 | [Report](reports/report.md) | the HR director and workers' representatives | Answer first: from description to levels, from points to grades, against the four-factor evaluation, the bias tests, the weights, what a committee does next, method and limits. |
-| [Role leveller](site/level.html) | anyone writing or reviewing a role | One HTML page, no server: level a role and see its grade and its peers. |
+| [Role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/) ([`web/`](web/)) | anyone writing or reviewing a role | In the browser, no server, EN/IT: level a role and see its grade and its peers, or grade a whole file of roles. |
 | [`data/`](data/) | reviewers | The profiles, the point plan, the level descriptors, the guide and the adjustments, as plain CSV. |
 | [`docs/`](docs/) | reviewers | The method step by step, and the source and status of every external fact. |
 
