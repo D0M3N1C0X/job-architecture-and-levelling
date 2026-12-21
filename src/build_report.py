@@ -76,7 +76,7 @@ def write(o: dict) -> dict:
     desc = o["d"]["descriptors"].set_index(["subfactor", "level"])["descriptor"]
 
     cells = {}
-    for role, t in r.sort_values(["family", "level"]).iterrows():
+    for _, t in r.sort_values(["family", "level"]).iterrows():
         cells.setdefault((int(t.grade), t.family), []).append((t.title, bool(t.boundary)))
     (FIG / "01_architecture.svg").write_text(charts.architecture(
         cells, C.FAMILIES, "One grade structure for six families",

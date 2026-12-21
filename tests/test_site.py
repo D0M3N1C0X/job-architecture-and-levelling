@@ -10,7 +10,7 @@ def test_the_leveller_reproduces_every_role(out):
     d = build_site.site_data(out)
     b = d["bands"]
     for r in d["roles"]:
-        total = sum(l / s["max_level"] * s["points"] for l, s in zip(r["levels"], d["subfactors"]))
+        total = sum(level / s["max_level"] * s["points"] for level, s in zip(r["levels"], d["subfactors"]))
         assert abs(total - r["points"]) < 1e-9
         assert min(b["n"], max(1, int((total - b["start"]) // b["width"]) + 1)) == r["grade"]
 
