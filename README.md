@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
-  <img alt="Which roles are work of equal value? 36 roles into 7 grades; one level either way can move 22 of 36; 24 of 36 change grade with equal weights." src="site-assets/cover-light.png">
-</picture>
+<a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><img src="site-assets/cover.svg" alt="Which jobs are worth the same? 36 roles fall into 7 grades of equal value." width="100%"></a>
 
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><b>Level a role</b></a> ·
