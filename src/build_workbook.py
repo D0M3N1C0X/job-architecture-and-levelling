@@ -299,7 +299,7 @@ class Model:
     def role_sheet(self, ws):
         R, o = self.R, self.o
         r_ = self.roles
-        lv, pts = o["levels"], o["points"]
+        lv = o["levels"]
         title(ws, "Roles: from the levelling guide to points and grade",
               "Levels = guide + family adjustments, kept between 0 and the top level. Points = level x points per level.")
         K = len(self.codes)
@@ -520,7 +520,7 @@ class Model:
     # ---- Bias ----------------------------------------------------------------------------------------
     def bias(self, ws):
         R, o = self.R, self.o
-        rc, rf, rl = R["rc"], R["r_first"], R["r_last"]
+        rc, rf = R["rc"], R["r_first"]
         dr = o["drops"].set_index(["subfactor", "dominance"])
         title(ws, "Bias tests: who holds each role, and who loses when a subfactor is left out",
               "Each overlooked subfactor is dropped in turn and its points given to the rest of its factor, as a "
@@ -550,7 +550,7 @@ class Model:
         header(ws, top, labels, height=45)
         P0, F0 = R["P0"], R["F0"]
         fac_col = {f: col(F0 + j) for j, f in enumerate(C.FACTORS)}
-        for i, role in enumerate(self.roles.index, start=top + 1):
+        for i in range(top + 1, top + 1 + len(self.roles)):
             rr = rf + i - top - 1
             put(ws, f"A{i}", f"=Roles!A{rr}", color=GREEN)
             put(ws, f"B{i}", f"=Roles!{col(rc['dom'])}{rr}", color=GREEN)
@@ -657,7 +657,7 @@ class Model:
             self.check("Summary", f"Grade {g} roles near a break", int(bg.loc[g, "boundary"]), f"Summary!E{r}")
         r += 2
         put(ws, f"A{r}", "One level either way (Robustness sheet)", bold=True, size=11)
-        for label, ref, value in (("Roles that one level can move", R["rob_movable"], int((o["robustness"]["moves"] > 0).sum())),
+        for label, ref, _value in (("Roles that one level can move", R["rob_movable"], int((o["robustness"]["moves"] > 0).sum())),
                                   ("Roles that hold whatever single level changes", R["rob_stable"],
                                    int((o["robustness"]["moves"] == 0).sum())),
                                   ("Single one-level changes tried", R["rob_changes"], int(o["robustness"]["changes"].sum())),

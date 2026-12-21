@@ -15,7 +15,6 @@ def test_readme_quotes_current_figures(out, tmp_path):
     r = out["roles"]
     names = list(C.WEIGHTINGS)
     n_checks = len(build_workbook.build(out, tmp_path / "m.xlsx").checks)
-    edge = ", ".join(f"{r.loc[role, 'title']} ({t.to_boundary:.0f}" for role, t in f["edge"].iterrows())
     expected = [
         f"**{f['n']} roles fall into {f['grades']} grades of equal value**, {C.GRADE_WIDTH} points wide",
         f"**{len(f['edge'])} roles are too close to a break to call**",

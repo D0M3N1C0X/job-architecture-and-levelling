@@ -2,6 +2,14 @@
 
 What changed and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## [1.0.0] - 2026-12-21
+
+The first tagged release. It gathers everything below.
+
+- **For contributors and first-time readers**: a status line in the README that says how far the project has been
+  tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
+- **Lint in CI**, with the rules the rest of the portfolio uses, and the current versions of the GitHub actions.
+
 ## December 2026: the guidelines' own plan
 
 The four assumptions the first version marked as its own are now checked at the source or tested.

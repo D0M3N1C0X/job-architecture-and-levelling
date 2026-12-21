@@ -20,7 +20,7 @@ REPO_URL = "https://github.com/D0M3N1C0X/job-architecture-and-levelling"
 
 def build(o: dict) -> str:
     f = facts(o)
-    r, b = o["roles"], o["bands"]
+    b = o["bands"]
     names = list(C.WEIGHTINGS)
     d, gd = f["drop"], f["grade_down"]
     edge = f["edge"]

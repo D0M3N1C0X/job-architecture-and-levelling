@@ -1,0 +1,15 @@
+# Tool settings only: this is an analysis repository, not a package. Dependencies live in
+# requirements.txt (pinned for the build) and requirements-dev.txt (tests and lint).
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+# E501: tables, SVG and report text are kept on one line; E731: short local formatters; B905: pairs built side by side.
+ignore = ["E501", "E731", "B905", "SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
