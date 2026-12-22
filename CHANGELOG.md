@@ -6,6 +6,7 @@ What changed and why, newest first. Figures quoted are the ones the pipeline pro
 
 The first tagged release. It gathers everything below.
 
+- **On a phone**: the report was wider than the screen and scrolled sideways; now only its tables and charts do.
 - **For contributors and first-time readers**: a status line in the README that says how far the project has been
   tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
 - **Lint in CI**, with the rules the rest of the portfolio uses, and the current versions of the GitHub actions.
