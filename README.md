@@ -146,9 +146,10 @@ pytest                       # includes the whole workbook calculated in pure Py
 │   ├── build_report.py    the report and its figures
 │   ├── build_site.py      the role leveller
 │   └── run_all.py         the whole pipeline
-├── deliverables/          the workbook
+├── deliverables/          the workbook and the one-page brief
 ├── reports/               the report, its HTML page and figures
-├── site/                  the role leveller
+├── web/                   the role leveller, published at /tool/
+├── site/                  a redirect from its old address
 ├── docs/                  method and verification register
 └── tests/
 ```
