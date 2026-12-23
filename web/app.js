@@ -28,7 +28,7 @@ const T = {
     step3: "Check the columns", colsShow: "Show the column matching", run: "Grade the roles", none: "— not in the file —",
     colsAll: "All {n} columns were recognised in “{file}”, {r} rows.", colsSome: "{m} of {n} needed columns are missing in “{file}”: choose them below.",
     f_role: "Role", f_family: "Family",
-    errMissing: "These columns are needed: {cols}.", errRead: "The file could not be read: {msg}",
+    errMissing: "These columns are needed: {cols}.", errRead: "The file could not be read: {msg}", errEmpty: "The file has no rows.",
     errRows: "{n} rows could not be read and were left out, for example row {row}: {field} “{value}” (a whole number from 0 to {max}).",
     errRole: "{n} rows could not be read and were left out, for example row {row}: the role has no name.",
     errNone: "No row could be read. Each role needs a name and a whole-number level on every subfactor.",
@@ -66,7 +66,7 @@ const T = {
     step3: "Controlla le colonne", colsShow: "Mostra l'abbinamento delle colonne", run: "Gradua i ruoli", none: "— non nel file —",
     colsAll: "Tutte le {n} colonne riconosciute in «{file}», {r} righe.", colsSome: "Mancano {m} delle {n} colonne necessarie in «{file}»: sceglile qui sotto.",
     f_role: "Ruolo", f_family: "Famiglia",
-    errMissing: "Servono queste colonne: {cols}.", errRead: "Il file non si legge: {msg}",
+    errMissing: "Servono queste colonne: {cols}.", errRead: "Il file non si legge: {msg}", errEmpty: "Il file non ha righe.",
     errRows: "{n} righe non si leggono e sono state escluse, per esempio la riga {row}: {field} «{value}» (un numero intero da 0 a {max}).",
     errRole: "{n} righe non si leggono e sono state escluse, per esempio la riga {row}: il ruolo non ha nome.",
     errNone: "Nessuna riga si legge. Ogni ruolo ha bisogno di un nome e di un livello intero su ogni sottofattore.",
@@ -186,7 +186,10 @@ const label = (f) => (f.key === "role" || f.key === "family" ? t(`f_${f.key}`) :
 async function loadFile(file) {
   message("errore", ""); message("avviso", "");
   $("risultati").style.display = "none";
-  try { table = await readTable(file, { fields: F }); } catch (e) { message("errore", t("errRead", { msg: e.message })); return; }
+  let read;
+  try { read = await readTable(file, { fields: F }); } catch (e) { message("errore", t("errRead", { msg: e.message })); return; }
+  if (!read.rows.length) { message("errore", t("errEmpty")); return; }
+  table = read;
   fileName = file.name;
   $("file-name").textContent = file.name;
   $("drop").classList.add("is-done");

@@ -57,6 +57,9 @@ jobs:
       - name: The browser tool's engine gives Python's answers
         run: node tests/js/check_engine.mjs
 
+      - name: The browser tool reads files as Excel saves them
+        run: node tests/js/check_table.mjs
+
   workbook:
     # The full model, recalculated by a real spreadsheet engine and checked against pandas.
     runs-on: ubuntu-latest

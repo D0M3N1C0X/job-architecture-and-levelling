@@ -2,6 +2,13 @@
 
 What changed and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## [Unreleased]
+
+- **The role leveller reads files as Excel saves them**: a CSV in Excel's own encoding kept its accents broken, and a
+  tab-separated file or a title above the columns was not understood. `tests/js/check_table.mjs` checks each in CI. An empty file
+  now says so instead of showing nothing.
+- The README's file map points to `web/`, where the role leveller lives, not to `site/`.
+
 ## [1.0.0] - 2026-12-21
 
 The first tagged release. It gathers everything below.
