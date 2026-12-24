@@ -99,14 +99,39 @@ move is stable. The workbook recomputes every one of those grades with formulas 
 The test is deliberately narrow: one level, one subfactor, one role at a time, bands fixed. Two disagreements
 on the same role add up, and a committee that moves many roles may also move the band start.
 
-## 6. The two engines
+## 6. Several people, one decision
+
+The committee tool ([`web/`](../web/)) runs the evaluation the way Step 2 of the guidelines describes it, and
+`src/committee.py` is the arithmetic behind it.
+
+- **Alone first.** Each member gets a sheet with the job profiles and the guidelines' text of every level, as a file or as
+  Excel. The sheet leaves out points, grades, the other members' levels and how many women and men hold the role.
+- **What counts as a difference.** The same level from everybody is agreed. Anything else is discussed. A point is marked
+  "could change the grade" when settling it at its lowest or at its highest level, with every other criterion at the
+  median of the first scores, puts the role in another grade. The tool shows the mark, never the points.
+- **The meeting.** Levels appear without names. A decision needs a level and a reason; it is by consensus or by majority,
+  and a majority can record the differing view. Where the majority already agrees, the gap is one level and no
+  grade depends on it, the points can be read out and confirmed together. If the profile does not say enough, the point waits.
+- **Grades that nobody can aim at.** The bands start where the rule of section 3 puts them on the medians of the first
+  scores, before any decision, and stay there. Points and grades stay hidden until the last role is closed; whoever
+  wants them earlier has to ask, and is told why not to.
+- **Does somebody mark one group down?** Each member's points are compared with the average of the others on the same roles,
+  for women- and men-dominated roles apart. The chair sees it without names. It is a reason to read a profile
+  again, not a finding about a person: with a few roles a few points mean nothing.
+
+## 7. The two engines
 
 `src/model.py` computes everything in pandas; `src/build_workbook.py` writes the same model as live Excel
 formulas, and a Reconciliation sheet checks 2,486 figures between them. CI recalculates the workbook with
 LibreOffice and fails on any mismatch or formula error; the test suite calculates it with the pure-Python
-`formulas` package. Both come from [excel-twin](https://github.com/D0M3N1C0X/excel-twin).
+`formulas` package. In the browser, `web/engine.js` and `web/committee.js` repeat the arithmetic in JavaScript, and CI
+compares them with Python on random roles and committees. Both checks of the workbook come from [excel-twin](https://github.com/D0M3N1C0X/excel-twin).
 
 ## Limits
+
+- **The committee tool has never been used by a real committee.** Its example is invented: five members generated from the
+  analyst's levels, with leanings put in on purpose so that there is something to find.
+- "Could change the grade" looks at one criterion at a time. Two differences on the same role can move it together.
 
 - One analyst levelled the roles from short synthetic profiles. A real evaluation is a committee's, from
   profiles written with job holders and managers, with workers' representatives involved.

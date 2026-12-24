@@ -8,6 +8,7 @@
 | `it.json` | translated for this repository | The Italian of every factor, family, subfactor, level headline and description, role title and purpose, for the role leveller. There is no official Italian version of the plan; a test fails if a text is missing. |
 | `guide.csv` | written for this repository | The levelling guide: the base level of each subfactor at each job level, L1 to L6. |
 | `adjustments.csv` | written for this repository | Family adjustments to the guide: family, first and last job level, subfactor, levels added, and the reason. |
+| `committee_sample.json` | invented for this repository | The example of the committee tool: five members, how each one leans, the reasons they give, what they decided and what they left open. `src/build_committee.py` turns it into their 36 sheets each, with a fixed seed. No committee has scored these roles. |
 | `source/employees.csv` | copied from [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) at commit `201495b` | The synthetic 4,000-employee organisation; only role and gender are read, for who holds each role on 30 June 2026. SHA-256 `3727232…7da79c`, pinned in `src/config.py` and checked on every build. |
 | `source/kit_job_evaluation.csv` | copied from [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) at commit `e0c7bef` | The kit's four-factor scores with their rationale, for comparison. SHA-256 `7c4b4ee…628b0`, pinned. |
 

@@ -1,0 +1,527 @@
+{
+ "_note": "The invented committee of the browser tool's sample: who sits on it, how each member leans and the points left open. src/build_committee.py turns it into web/sample_case.json. Synthetic: nobody here exists, and nobody scored these roles.",
+ "members": [
+  {
+   "id": "M1",
+   "name": "Giulia Ferri",
+   "job": [
+    "HR director",
+    "Direttrice HR"
+   ],
+   "part": "chair",
+   "rep": false,
+   "gender": "F"
+  },
+  {
+   "id": "M2",
+   "name": "Marek Zieliński",
+   "job": [
+    "Head of operations",
+    "Responsabile operations"
+   ],
+   "part": "",
+   "rep": false,
+   "gender": "M"
+  },
+  {
+   "id": "M3",
+   "name": "Anna Keller",
+   "job": [
+    "Financial controller",
+    "Controller finanziaria"
+   ],
+   "part": "",
+   "rep": false,
+   "gender": "F"
+  },
+  {
+   "id": "M4",
+   "name": "Luca Moretti",
+   "job": [
+    "Works council",
+    "Rappresentanza sindacale"
+   ],
+   "part": "",
+   "rep": true,
+   "gender": "M"
+  },
+  {
+   "id": "M5",
+   "name": "Carmen Ruiz",
+   "job": [
+    "Customer service team leader",
+    "Team leader assistenza clienti"
+   ],
+   "part": "devil",
+   "rep": false,
+   "gender": "F"
+  }
+ ],
+ "_leanings": "member, families, job levels, subfactor, move, chance, note in English and Italian",
+ "leanings": [
+  [
+   "M2",
+   [
+    "Customer Service"
+   ],
+   [
+    1,
+    4
+   ],
+   "3.2",
+   -1,
+   0.75,
+   "Handling complaints is what the job is.",
+   "Gestire i reclami è il lavoro stesso."
+  ],
+  [
+   "M2",
+   [
+    "Customer Service"
+   ],
+   [
+    1,
+    3
+   ],
+   "4.1",
+   -1,
+   0.6,
+   "It is an office: no noise, no injuries.",
+   "È un ufficio: niente rumore, niente infortuni."
+  ],
+  [
+   "M2",
+   [
+    "Operations"
+   ],
+   [
+    1,
+    3
+   ],
+   "1.5",
+   1,
+   0.7,
+   "Certified to drive a forklift between people.",
+   "Serve il patentino per guidare un carrello in mezzo alle persone."
+  ],
+  [
+   "M2",
+   [
+    "Operations"
+   ],
+   [
+    1,
+    3
+   ],
+   "2.2",
+   1,
+   0.5,
+   "The stock on a pallet is worth thousands.",
+   "La merce su un bancale vale migliaia di euro."
+  ],
+  [
+   "M5",
+   [
+    "Customer Service"
+   ],
+   [
+    1,
+    4
+   ],
+   "3.2",
+   1,
+   0.6,
+   "Several distressed callers in every shift.",
+   "Più clienti in forte difficoltà a ogni turno."
+  ],
+  [
+   "M5",
+   [
+    "Customer Service",
+    "HR"
+   ],
+   [
+    1,
+    3
+   ],
+   "1.2",
+   1,
+   0.4,
+   "Has to calm people down before solving anything.",
+   "Prima di risolvere qualcosa deve calmare le persone."
+  ],
+  [
+   "M4",
+   [
+    "Customer Service",
+    "Operations"
+   ],
+   [
+    1,
+    2
+   ],
+   "3.3",
+   1,
+   0.4,
+   "Same movements for the whole shift.",
+   "Gli stessi movimenti per tutto il turno."
+  ],
+  [
+   "M4",
+   [
+    "Customer Service",
+    "Operations",
+    "Tech",
+    "Sales",
+    "Finance",
+    "HR"
+   ],
+   [
+    4,
+    4
+   ],
+   "2.1",
+   1,
+   1.0,
+   "Appraises the team and has a say on hiring.",
+   "Valuta il team e ha voce sulle assunzioni."
+  ],
+  [
+   "M5",
+   [
+    "Customer Service",
+    "HR",
+    "Tech"
+   ],
+   [
+    4,
+    4
+   ],
+   "2.1",
+   1,
+   1.0,
+   "Runs the team every day: that is managing, not coordinating.",
+   "Guida il team ogni giorno: è gestire, non coordinare."
+  ],
+  [
+   "M3",
+   [
+    "Finance"
+   ],
+   [
+    1,
+    4
+   ],
+   "2.4",
+   1,
+   0.5,
+   "A wrong payment is found weeks later.",
+   "Un pagamento sbagliato si scopre settimane dopo."
+  ],
+  [
+   "M3",
+   [
+    "Sales"
+   ],
+   [
+    1,
+    3
+   ],
+   "3.2",
+   -1,
+   0.5,
+   "A refusal is not distress.",
+   "Un rifiuto non è una sofferenza."
+  ],
+  [
+   "M1",
+   [
+    "HR"
+   ],
+   [
+    1,
+    3
+   ],
+   "2.1",
+   1,
+   0.5,
+   "New joiners and people in difficulty rely on this role.",
+   "I nuovi assunti e chi è in difficoltà contano su questo ruolo."
+  ],
+  [
+   "M1",
+   [
+    "Tech"
+   ],
+   [
+    1,
+    3
+   ],
+   "1.3",
+   -1,
+   0.4,
+   "Most defects are of a known kind.",
+   "Quasi tutti i difetti sono di un tipo già noto."
+  ]
+ ],
+ "noise": 0.035,
+ "_open": "left for the meeting: whole families still to discuss, and points parked because the profile does not say enough",
+ "to_discuss": [
+  "Finance",
+  "HR"
+ ],
+ "parked": {
+  "2.1": {
+   "level": 4,
+   "note": [
+    "The profiles do not say who hires and who signs the appraisals. Ask the six team leaders before deciding.",
+    "I profili non dicono chi assume e chi firma le valutazioni. Chiederlo ai sei team leader prima di decidere."
+   ]
+  }
+ },
+ "_dissent": "decided by majority, with the view of whoever disagrees",
+ "dissent": {
+  "Customer Service L1|3.2": [
+   "One member keeps a lower level: the scripts say what to answer, so the load is not constant.",
+   "Un componente mantiene un livello più basso: i testi dicono cosa rispondere, quindi il carico non è costante."
+  ]
+ },
+ "accountabilities_it": {
+  "Customer Service L1": "Gestisce 40-60 contatti a turno secondo standard scritti; aggiorna con precisione le schede dei clienti; passa i casi complessi alla seconda linea",
+  "Customer Service L2": "Risolve i reclami entro le regole aziendali; affianca i nuovi addetti; segnala al team leader i problemi ricorrenti",
+  "Customer Service L3": "Segue i casi più difficili fino alla chiusura; affianca gli addetti nei contatti difficili; prepara gli aggiornamenti di testi e procedure",
+  "Customer Service L4": "Pianifica turni e pause; controlla la qualità e dà riscontri; gestisce i clienti più difficili",
+  "Customer Service L5": "Fissa gli obiettivi di servizio e i piani del personale; ha la responsabilità del budget della funzione; migliora i processi con i dati dei clienti",
+  "Customer Service L6": "Definisce strategia e budget; rappresenta il servizio clienti nella direzione del paese; risponde dei risultati sull'esperienza dei clienti",
+  "Operations L1": "Usa scanner e attrezzature leggere; rispetta gli obiettivi di prelievo e qualità; segue le regole di salute e sicurezza",
+  "Operations L2": "Conduce carrelli o nastri trasportatori con patentino; risolve le differenze di magazzino; mostra il lavoro ai nuovi arrivati",
+  "Operations L3": "Risolve i blocchi di processo; forma gli addetti sulle attrezzature; tiene i registri di processo e i controlli di sicurezza",
+  "Operations L4": "Assegna le persone alle attività; fa rispettare sicurezza e qualità; riferisce su risultati e incidenti del turno",
+  "Operations L5": "Pianifica capacità e personale; ha la responsabilità del budget e dei beni del sito; guida il miglioramento continuo",
+  "Operations L6": "Definisce strategia e budget delle operations; risponde di siti, sicurezza e costi",
+  "Tech L1": "Scrive e prova codice secondo gli standard del team; corregge i difetti assegnati; documenta le modifiche",
+  "Tech L2": "Realizza funzioni dall'inizio alla fine; rivede il codice dei colleghi; analizza gli incidenti in produzione",
+  "Tech L3": "Stabilisce la direzione tecnica di un componente; fa da guida agli ingegneri; coordina la risposta agli incidenti",
+  "Tech L4": "Pianifica il lavoro del team; risponde dell'affidabilità dei sistemi e dell'integrità dei dati; affianca e valuta gli ingegneri",
+  "Tech L5": "Definisce piani e budget; assume e fa crescere i team leader; risponde di consegne e affidabilità",
+  "Tech L6": "Definisce strategia tecnologica e budget; risponde di sistemi, sicurezza e consegne",
+  "Sales L1": "Fa chiamate e visite; registra le opportunità nel CRM; passa le trattative più grandi agli account manager",
+  "Sales L2": "Ha un obiettivo di fatturato personale; negozia rinnovi e prezzi entro limiti; visita i clienti",
+  "Sales L3": "Ha un obiettivo di fatturato più alto; negozia condizioni non standard; affianca gli account manager",
+  "Sales L4": "Fissa gli obiettivi individuali; affianca sulle trattative; prevede il fatturato del team",
+  "Sales L5": "Risponde dell'obiettivo di fatturato del paese e del budget vendite; definisce prezzi e canali",
+  "Sales L6": "Definisce la strategia di vendita; risponde di fatturato e margine",
+  "Finance L1": "Registra e abbina le fatture; controlla le note spese secondo le regole; tiene aggiornati i libri contabili",
+  "Finance L2": "Prepara riconciliazioni e scritture; esegue i pagamenti con doppio controllo; supporta le revisioni",
+  "Finance L3": "Prepara i bilanci e i report per la direzione; risolve le eccezioni contabili; rivede il lavoro dei colleghi",
+  "Finance L4": "Pianifica il calendario di chiusura; risponde dei controlli finanziari; affianca il team",
+  "Finance L5": "Risponde di budget e previsioni; approva i report; gestisce i team leader",
+  "Finance L6": "Risponde dei conti, delle imposte e del rischio finanziario del paese",
+  "HR L1": "Aggiorna il sistema HR e i fascicoli del personale; prepara i contratti dai modelli; accoglie e guida i nuovi assunti",
+  "HR L2": "Risponde alle domande HR; supporta i responsabili su assenze e prestazioni; gestisce l'inserimento",
+  "HR L3": "Conduce i casi di reclamo e disciplinari; consiglia sulle riorganizzazioni; cura le regole HR",
+  "HR L4": "Pianifica il lavoro del team; risponde del rispetto del diritto del lavoro; affianca i consulenti",
+  "HR L5": "Risponde del budget e del piano HR; affianca la direzione del paese; gestisce i team leader",
+  "HR L6": "Definisce la strategia del personale; risponde di relazioni sindacali, retribuzioni e conformità"
+ },
+ "reasons_it": [
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "1.2",
+   "reason": "spiega, calma e convince i clienti per tutto il giorno"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "1.5",
+   "reason": "lavoro alla tastiera veloce e preciso su più sistemi durante i contatti"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "2.3",
+   "reason": "gestisce i dati personali dei clienti"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "3.1",
+   "reason": "i contatti uno dopo l'altro e monitorati chiedono attenzione costante"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "3.3",
+   "reason": "ore di lavoro ripetitivo con tastiera e cuffie in posizione fissa: il livello 2 del piano nomina i movimenti ripetitivi o monotoni"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "3.2",
+   "reason": "carico emotivo continuo: reclami, clienti in difficoltà o arrabbiati"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "4.1",
+   "reason": "aggressioni verbali dei clienti almeno ogni mese, chiamate monitorate e valutate: è il livello 3 del piano (regolare, mensile), non il 2 (due o tre volte l'anno)"
+  },
+  {
+   "family": "Customer Service",
+   "from_level": 1,
+   "subfactor": "4.2",
+   "reason": "turni con sere e fine settimana"
+  },
+  {
+   "family": "Operations",
+   "from_level": 1,
+   "subfactor": "1.5",
+   "reason": "usa attrezzature e maneggia merci con precisione"
+  },
+  {
+   "family": "Operations",
+   "from_level": 1,
+   "subfactor": "2.2",
+   "reason": "uso sicuro di attrezzature e merci"
+  },
+  {
+   "family": "Operations",
+   "from_level": 5,
+   "subfactor": "2.2",
+   "reason": "risponde delle attrezzature e delle merci del sito"
+  },
+  {
+   "family": "Operations",
+   "from_level": 1,
+   "subfactor": "3.3",
+   "reason": "sollevare, stare in piedi e camminare per gran parte del turno"
+  },
+  {
+   "family": "Operations",
+   "from_level": 4,
+   "subfactor": "3.3",
+   "reason": "ancora in reparto per una parte del turno"
+  },
+  {
+   "family": "Operations",
+   "from_level": 1,
+   "subfactor": "4.1",
+   "reason": "rumore, temperatura e rischio di infortuni sul posto"
+  },
+  {
+   "family": "Operations",
+   "from_level": 4,
+   "subfactor": "4.1",
+   "reason": "parte del turno in reparto"
+  },
+  {
+   "family": "Operations",
+   "from_level": 1,
+   "subfactor": "4.2",
+   "reason": "turni a rotazione, notti comprese"
+  },
+  {
+   "family": "Tech",
+   "from_level": 1,
+   "subfactor": "1.1",
+   "reason": "conoscenze tecniche specialistiche"
+  },
+  {
+   "family": "Tech",
+   "from_level": 1,
+   "subfactor": "1.3",
+   "reason": "analizza problemi tecnici non di routine"
+  },
+  {
+   "family": "Tech",
+   "from_level": 1,
+   "subfactor": "2.3",
+   "reason": "integrità dei sistemi e dei dati"
+  },
+  {
+   "family": "Tech",
+   "from_level": 1,
+   "subfactor": "3.1",
+   "reason": "lunghi periodi di lavoro analitico concentrato"
+  },
+  {
+   "family": "Tech",
+   "from_level": 2,
+   "subfactor": "4.2",
+   "reason": "turni di reperibilità"
+  },
+  {
+   "family": "Sales",
+   "from_level": 1,
+   "subfactor": "1.2",
+   "reason": "convince e negozia con i clienti"
+  },
+  {
+   "family": "Sales",
+   "from_level": 2,
+   "subfactor": "2.4",
+   "reason": "ha un obiettivo di fatturato personale"
+  },
+  {
+   "family": "Sales",
+   "from_level": 1,
+   "subfactor": "3.2",
+   "reason": "pressione degli obiettivi e rifiuti"
+  },
+  {
+   "family": "Sales",
+   "from_level": 1,
+   "subfactor": "4.2",
+   "reason": "trasferte dai clienti"
+  },
+  {
+   "family": "Finance",
+   "from_level": 1,
+   "subfactor": "2.4",
+   "reason": "fatture, pagamenti, controlli e report finanziari: il livello 2 del piano nomina l'elaborazione delle fatture"
+  },
+  {
+   "family": "Finance",
+   "from_level": 5,
+   "subfactor": "2.4",
+   "reason": "approva i conti del paese"
+  },
+  {
+   "family": "Finance",
+   "from_level": 1,
+   "subfactor": "2.3",
+   "reason": "dati finanziari riservati"
+  },
+  {
+   "family": "Finance",
+   "from_level": 1,
+   "subfactor": "3.1",
+   "reason": "precisione con le scadenze di fine periodo"
+  },
+  {
+   "family": "HR",
+   "from_level": 1,
+   "subfactor": "2.3",
+   "reason": "dati riservati dei dipendenti e conformità alla legge"
+  },
+  {
+   "family": "HR",
+   "from_level": 1,
+   "subfactor": "2.1",
+   "reason": "inserimento, benessere e sostegno ai dipendenti"
+  },
+  {
+   "family": "HR",
+   "from_level": 2,
+   "subfactor": "1.2",
+   "reason": "consiglia dipendenti e responsabili su temi delicati"
+  },
+  {
+   "family": "HR",
+   "from_level": 2,
+   "subfactor": "3.2",
+   "reason": "conversazioni difficili: reclami, licenziamenti, malattie"
+  }
+ ]
+}

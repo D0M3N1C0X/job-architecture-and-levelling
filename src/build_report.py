@@ -186,7 +186,7 @@ def write(o: dict) -> dict:
     add(table(["Subfactor", "Guide", "Level", "In the guidelines' words", "Points", "Why"], rows, "lrrlrl"))
     add("")
     add(f"Total: **{r.loc[ex, 'points']:.0f} points, grade {r.loc[ex, 'grade']}.** Any role can be levelled the "
-        f"same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/).")
+        f"same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/one/).")
     add("")
 
     add("## 2. From points to grades")
@@ -326,7 +326,9 @@ def write(o: dict) -> dict:
     add("2. **Review the levelling guide and every adjustment**, not the 504 levels: 84 base levels and "
         f"{len(o['d']['adjustments'])} adjustments carry every decision.")
     add(f"3. **Score first the {f['movable']} roles of section 6**, the {len(edge)} on an edge before the others, each "
-        "member alone from the profile, then agree; then the rest.")
+        "member alone from the profile, then agree; then the rest. The [committee tool]"
+        "(https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/) prepares the sheets, shows the differences and "
+        "writes the minutes.")
     add("4. **Rerun the bias tests** on the agreed levels, and record why any result stands.")
     add("5. **Hand the grades to pay**: [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) "
         "prices one range per grade and country; it reads one row per role with its points.")

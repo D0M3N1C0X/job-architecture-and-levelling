@@ -23,6 +23,9 @@ python src/run_all.py           # rebuild every output from the source files
 python src/deterministic.py --check deliverables/job_architecture.xlsx
 pytest -q                       # the test suite
 node tests/js/check_engine.mjs
+node tests/js/check_committee.mjs
+node tests/js/check_table.mjs
+npm ci && npx playwright install chromium && npm run test:e2e   # the committee tool in a real browser
 ruff check .                    # style
 ```
 

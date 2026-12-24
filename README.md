@@ -1,7 +1,7 @@
 <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><img src="site-assets/cover.svg" alt="Which jobs are worth the same? 36 roles fall into 7 grades of equal value." width="100%"></a>
 
 <p align="center">
-  <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><b>Level a role</b></a> ·
+  <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><b>Open the committee tool</b></a> ·
   <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/">Read the report</a> ·
   <a href="deliverables/brief.pdf">One-page brief</a> ·
   <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/raw/main/deliverables/job_architecture.xlsx">Excel model</a>
@@ -51,16 +51,28 @@ equal value, the bias tests the guidelines ask for, and a test of which one-leve
 
 <img alt="Grades cut across job levels: points of each role by family, with the bands of each grade" src="reports/figures/02_points.svg" width="100%">
 
-## Level any role
+## Several people, one decision
 
-Pick a level on each of the 14 subfactors, from the guidelines' own description of each level, and read the points, the grade, how far
-the role sits from a break, the grade under the two other weightings and which roles it is of equal value to.
-Start from one of the 36 roles to see how it was levelled, and copy a summary for the committee. Then load your own
-file of roles (Excel or CSV, one level per subfactor) and get the whole job architecture, the roles near a break and
-the ones another weighting would move, as an Excel download. English and Italian; nothing leaves the browser, and
-`tests/js/check_engine.mjs` proves its arithmetic against the Python model on 338 cases at every change.
+One person's levels are an opinion. The [committee tool](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/)
+runs the evaluation the way the EU guidelines ask, from the list of roles to the minutes:
 
-<p align="center"><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><img alt="The role leveller: 14 subfactors with level descriptors on the left; points, grade, distance to the nearest break and roles of equal value on the right." src="site-assets/tool.png" width="100%"></a></p>
+1. **Each member scores alone**, from the job profile and the guidelines' own text of every level: in a sheet you send them,
+   in Excel or on the page. Nobody sees a total, or what the others chose.
+2. **The page shows where they differ**, role by role, and which differences could change a grade. It also asks an awkward
+   question: does somebody score the jobs mostly done by women lower than the others do?
+3. **The meeting takes one point at a time.** Levels come without names. A decision counts only with its reason, and a member
+   who disagrees can have it recorded.
+4. **Then the grades appear**, with the roles close to a break and the ones other weights would move, and the documents write themselves:
+   minutes in Word, a sheet for anyone who asks how their job was graded, a note for staff, everything in Excel.
+
+Try it with the built-in example: 36 roles, five invented members, 97 points to discuss out of 504. English and Italian, works
+offline, and nothing leaves the browser. `tests/js/check_committee.mjs` compares its arithmetic with Python at every change.
+
+<p align="center"><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><img alt="The committee tool: a map of 36 roles by 14 criteria, with a square wherever the members gave different levels and a red outline where the difference could change a grade." src="site-assets/tool.png" width="100%"></a></p>
+
+**Only one role, or a file you have already scored?** The [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/one/)
+gives points, grade, distance to a break and the roles of equal value for one role, or grades a whole file.
+`tests/js/check_engine.mjs` checks it against Python on 338 cases.
 
 ## What you get
 
@@ -69,7 +81,8 @@ the ones another weighting would move, as an Excel download. English and Italian
 | [`brief.pdf`](deliverables/brief.pdf) | the head of reward | One page: the grades, the roles a single level can move, the bias tests, the weights, four decisions to take. |
 | [`job_architecture.xlsx`](deliverables/job_architecture.xlsx) | the committee and the reward team | Fourteen sheets: summary, the job architecture, every role's 14 levels, points, grade and distance to a break, the bias tests, the grade of every role with any one level moved up or down, the weight sensitivity, the levelling guide, the family adjustments with their reasons and room for new ones, the point plan, the guidelines' description of every level, the kit's evaluation, settings with Tool 5's default groups for comparison, and a reconciliation sheet. **Every figure is a live formula**: change a base level, an adjustment, a weight or where the grades start and everything recalculates. |
 | [Report](reports/report.md) | the HR director and workers' representatives | Answer first: from description to levels, from points to grades, against the four-factor evaluation, the bias tests, the weights, one level either way, what a committee does next, method and limits. |
-| [Role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/) ([`web/`](web/)) | anyone writing or reviewing a role | In the browser, no server, EN/IT: level a role and see its grade and its peers, or grade a whole file of roles. |
+| [Committee tool](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/) ([`web/`](web/)) | whoever runs the evaluation, and its members | In the browser, no server, EN/IT: sheets for each member, the differences, the meeting, the grades, and the minutes in Word. |
+| [Role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/one/) ([`web/one/`](web/one/)) | anyone writing or reviewing a role | Level one role and see its grade and its peers, or grade a whole file of roles. |
 | [`data/`](data/) | reviewers | The profiles, the point plan, the guidelines' level descriptions, the guide and the adjustments, as plain CSV. |
 | [`docs/`](docs/) | reviewers | The method step by step, and the source and status of every external fact. |
 
@@ -119,6 +132,9 @@ flowchart LR
     GR & B --> X[Excel model<br/>live formulas]
     GR & B --> R[report + figures]
     PT --> T[role leveller]
+    S[members' sheets] --> M[committee tool<br/>differences, decisions]
+    PT --> M
+    M --> D[minutes and grades]
     X --> C{check_workbook.py<br/>formulas = pandas?}
 ```
 
@@ -137,6 +153,7 @@ pytest                       # includes the whole workbook calculated in pure Py
 │   ├── levels.csv         the guidelines' description of every level
 │   ├── guide.csv          base level by subfactor and job level
 │   ├── adjustments.csv    family adjustments, each with its reason
+│   ├── committee_sample.json  the invented committee of the example
 │   └── source/            holders (hr-people-analytics) and the kit's scores, checksums pinned
 ├── src/
 │   ├── config.py          every assumption in one place
@@ -144,11 +161,15 @@ pytest                       # includes the whole workbook calculated in pure Py
 │   ├── build_workbook.py  the Excel model and its reconciliation sheet
 │   ├── check_workbook.py  proves the formulas reproduce pandas
 │   ├── build_report.py    the report and its figures
-│   ├── build_site.py      the role leveller
+│   ├── build_site.py      the data of the browser tools
+│   ├── committee.py       the committee's arithmetic, the reference for web/committee.js
+│   ├── build_committee.py the example committee and the cases for the browser check
 │   └── run_all.py         the whole pipeline
 ├── deliverables/          the workbook and the one-page brief
 ├── reports/               the report, its HTML page and figures
-├── web/                   the role leveller, published at /tool/
+├── web/                   the committee tool, published at /tool/
+│   ├── ws/                one file per step: roles, committee, sheets, differences, meeting, result, documents
+│   └── one/               the single-role leveller
 ├── site/                  a redirect from its old address
 ├── docs/                  method and verification register
 └── tests/
