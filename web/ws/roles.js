@@ -1,5 +1,7 @@
 // "Roles": the jobs to evaluate, one at a time or from a file, each with the profile the members will score from.
 import { readTable, matchColumns, applyMapping, normalise } from "../design/table.js";
+import { roles as staffRoles } from "../shelf/shelf.js";
+import { shelfStrip } from "../shelf/strip.js";
 
 const FIELDS = [
   { key: "title", required: true, aliases: ["role", "job title", "job", "position", "ruolo", "nome del ruolo", "mansione", "posizione", "profilo professionale", "titolo"] },
@@ -115,5 +117,13 @@ export function roles(ctx) {
     return { added, out, first };
   }
   ctx.addRoles = add;
+  // The staff list kept on this device for the HR tools: one role for each title and level, no person.
+  shelfStrip({ at: $("shelf"), i18n: ctx.i18n, current: () => null, use: (staff) => {
+    const found = staffRoles(staff);
+    if (!found.length) { ctx.message(t("rStaffNone")); return false; }
+    const { company } = staff, { added, out } = add(found);
+    if (company && !ctx.state.company) $("company").value = ctx.state.company = company;
+    ctx.message([t("rStaff", { n: added }), out ? t("rStaffOut", { n: out, m: ctx.MAX_ROLES }) : ""].join(" "), added ? "info" : "error");
+  } });
   return { render, close, language: () => { if (editing) { read(); drawForm(); } } };
 }

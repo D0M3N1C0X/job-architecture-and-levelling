@@ -16,6 +16,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="design/strumenti.css">
+<link rel="stylesheet" href="shelf/shelf.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -68,7 +69,7 @@
       <div class="s-privacy" role="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <div><span data-i18n="privacy">Roles, scores and decisions stay on this computer. A browser rule stops this page from sending data to other sites.</span>
-          <details><summary data-i18n="privacyMore">How it works</summary><p data-i18n="privacyDetail">The page only reads its own files from the site it came from. Nothing is kept when you close it: only the language is remembered. To carry on another day, save the working file: it stays on your computer, encrypted with your password. The sheets you send to the members are ordinary files: they hold the role profiles and, once filled in, that member's levels, without a password.</p></details></div>
+          <details><summary data-i18n="privacyMore">How it works</summary><p data-i18n="privacyDetail">The page only reads its own files from the site it came from. Nothing is kept when you close it, only the language. If another HR tool of this site keeps your staff list on this device, locked with a password, you can take the job titles from it: only titles, levels, departments and how many women and men come in, and nothing is written back. To carry on another day, save the working file: it stays on your computer, encrypted with your password. The sheets you send to the members are ordinary files: they hold the role profiles and, once filled in, that member's levels, without a password.</p></details></div>
       </div>
       <p class="info" id="sample-note" hidden data-i18n="rSampleNote">This is the sample: an invented company, five invented members, and a meeting half done. Look around, then clear it and add your own roles.</p>
       <section class="s-card" aria-labelledby="h-list">
@@ -80,6 +81,7 @@
           <button type="button" class="s-btn" id="sample" disabled data-wait data-i18n="rSample">Try the sample: 36 roles, 5 members</button>
           <a class="s-why" href="template_roles.csv" download data-i18n="rTemplate">List template</a>
         </div>
+        <div id="shelf" style="margin:0 0 16px"></div>
         <div id="import-ask"></div>
         <div class="s-field" id="role-find" hidden><label for="find" data-i18n="rFilter">Find a role</label><input id="find" type="search" autocomplete="off"></div>
         <div id="role-list"></div>

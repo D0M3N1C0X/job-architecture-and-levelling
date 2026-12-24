@@ -12,6 +12,8 @@ What changed and why, newest first. Figures quoted are the ones the pipeline pro
 - **It asks whether somebody scores women's jobs lower**: each sheet against the average of the others, without names.
 - `src/committee.py` is the reference for its arithmetic; `tests/js/check_committee.mjs` compares the browser with it on 61
   committees. End-to-end tests run the whole path in a browser in CI.
+- **The roles can come from the staff list** kept on the device by another HR tool of the site, or on
+  [its own page](https://d0m3n1c0x.github.io/staff/): titles, levels, departments and how many women and men, no person.
 - The single-role leveller has moved to `/tool/one/`, with nothing taken away.
 
 - **The role leveller reads files as Excel saves them**: a CSV in Excel's own encoding kept its accents broken, and a

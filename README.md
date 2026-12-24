@@ -66,7 +66,8 @@ runs the evaluation the way the EU guidelines ask, from the list of roles to the
    minutes in Word, a sheet for anyone who asks how their job was graded, a note for staff, everything in Excel.
 
 Try it with the built-in example: 36 roles, five invented members, 97 points to discuss out of 504. English and Italian, works
-offline, and nothing leaves the browser. `tests/js/check_committee.mjs` compares its arithmetic with Python at every change.
+offline, and nothing leaves the browser. The roles can be typed, loaded from a file, or taken from the
+[staff list](https://d0m3n1c0x.github.io/staff/) you keep on the device for the other HR tools. `tests/js/check_committee.mjs` compares its arithmetic with Python at every change.
 
 <p align="center"><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/"><img alt="The committee tool: a map of 36 roles by 14 criteria, with a square wherever the members gave different levels and a red outline where the difference could change a grade." src="site-assets/tool.png" width="100%"></a></p>
 
