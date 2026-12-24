@@ -42,7 +42,7 @@ For example, **Customer Service Advisor**: *Answers customers by phone, chat and
 | 4.1 Environment | 1 | 3 | Regular exposure to hazards or stress | 50 | verbal abuse from customers at least monthly, calls monitored and scored: the plan's level 3 (regular, monthly), not level 2 (two to three times a year) |
 | 4.2 Organisational environment | 1 | 3 | Regular organisational demands | 22 | shift rota with evenings and weekends |
 
-Total: **437 points, grade 3.** Any role can be levelled the same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/).
+Total: **437 points, grade 3.** Any role can be levelled the same way in the [role leveller](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/one/).
 
 ## 2. From points to grades
 
@@ -179,7 +179,7 @@ Two kinds of role lead the list. Those within 12 points of a break move with a l
 
 1. **Agree the plan before the roles**: subfactors, top levels, points and factor weights, with workers' representatives in the room. In Italy, start from the collective agreement's levels, which D.lgs. 96/2026 presumes compliant, and use this plan to test them.
 2. **Review the levelling guide and every adjustment**, not the 504 levels: 84 base levels and 33 adjustments carry every decision.
-3. **Score first the 22 roles of section 6**, the 6 on an edge before the others, each member alone from the profile, then agree; then the rest.
+3. **Score first the 22 roles of section 6**, the 6 on an edge before the others, each member alone from the profile, then agree; then the rest. The [committee tool](https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/) prepares the sheets, shows the differences and writes the minutes.
 4. **Rerun the bias tests** on the agreed levels, and record why any result stands.
 5. **Hand the grades to pay**: [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) prices one range per grade and country; it reads one row per role with its points.
 

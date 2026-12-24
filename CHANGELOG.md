@@ -4,6 +4,16 @@ What changed and why, newest first. Figures quoted are the ones the pipeline pro
 
 ## [Unreleased]
 
+- **Several people can now level the same roles.** The tool at `/tool/` was for one person; it is now a job evaluation
+  committee's workspace, following Step 2 of the EU guidelines: roles, members and rules, a sheet for each member (a file, Excel
+  or on the page), a map of where they differ, a meeting that asks a reason for every decision and shows no names, the
+  grades of equal value once it is over, and the documents: minutes, a sheet per role, a note for staff, Excel, and a role and
+  grade file for the pay gap tool. English and Italian; it works offline, and the working file is encrypted.
+- **It asks whether somebody scores women's jobs lower**: each sheet against the average of the others, without names.
+- `src/committee.py` is the reference for its arithmetic; `tests/js/check_committee.mjs` compares the browser with it on 61
+  committees. End-to-end tests run the whole path in a browser in CI.
+- The single-role leveller has moved to `/tool/one/`, with nothing taken away.
+
 - **The role leveller reads files as Excel saves them**: a CSV in Excel's own encoding kept its accents broken, and a
   tab-separated file or a title above the columns was not understood. `tests/js/check_table.mjs` checks each in CI. An empty file
   now says so instead of showing nothing.

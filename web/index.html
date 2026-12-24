@@ -2,188 +2,115 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
-<title>Role leveller</title>
-<meta name="description" content="Level a role on the 14 subfactors of the EU guidelines on gender-neutral job evaluation and see its points, grade and roles of equal value, or grade a whole file of roles. Nothing leaves the computer.">
+<title>Job evaluation committee</title>
+<meta name="description" content="Several people level the same jobs on the 14 criteria of the EU guidelines. The page shows where they differ, guides the meeting, finds the grades of equal value and writes the minutes. Nothing leaves the computer.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Role leveller">
-<meta property="og:description" content="Points, grade, distance to a break and roles of equal value for one role, or the whole job architecture from a file of roles. Nothing leaves the computer.">
+<meta property="og:title" content="Job evaluation committee">
+<meta property="og:description" content="Several people level the same jobs. You leave with one decision, and its reasons. Nothing leaves the computer.">
 <meta property="og:url" content="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/">
 <meta property="og:image" content="https://d0m3n1c0x.github.io/job-architecture-and-levelling/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b1f70">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="design/strumenti.css">
-<style>
-  #colonne, #risultati { display: none; }
-  .lv { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-  @media (max-width: 880px) { .lv { grid-template-columns: 1fr; } }
-  .start { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
-  .start label, .s-label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-  .s-select, .start select { width: 100%; min-height: 44px; font: 400 16px var(--font); padding: 8px 12px; border: 1px solid var(--line);
-    border-radius: 10px; background: var(--surface); color: var(--ink); }
-  .purpose { color: var(--muted); font-size: 15px; margin: 10px 0 0; min-height: 1.5em; }
-  .factor { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 26px 0 6px;
-    padding-top: 14px; border-top: 1px solid var(--line-soft); }
-  .factor h3 { margin: 0; font: 600 18px var(--font-display); }
-  .factor span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-  .sf { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 4px 12px; align-items: center;
-    padding: 10px 10px; margin: 0 -10px; border-radius: var(--radius-s); transition: background .15s; }
-  .sf.changed { background: var(--warn-wash); }
-  .sf .nm { font-weight: 600; font-size: 16px; line-height: 1.3; }
-  .sf .nm b { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
-  .sf .pts { text-align: right; font: 600 16px var(--font); font-variant-numeric: tabular-nums; color: var(--ink-2); }
-  .sf .def { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0 0 4px; }
-  .sf select { grid-column: 1 / -1; }
-  .sf .lt { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; line-height: 1.45; margin: 2px 0 4px; }
-  .sf .lt:empty { display: none; }
-  .panel { position: sticky; top: 16px; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 22px; }
-  .panel .k { color: var(--muted); font-size: 14px; }
-  .total { font: 700 52px/1.05 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; margin-top: 4px; }
-  .grade { font: 600 22px var(--font-display); margin-top: 4px; }
-  .edge { color: var(--muted); font-size: 15px; }
-  .scale { position: relative; height: 40px; margin: 16px 0 4px; }
-  .scale .band { position: absolute; top: 12px; height: 16px; background: var(--accent); opacity: .16; border-right: 2px solid var(--surface-2); }
-  .scale .band.on { opacity: .9; }
-  .scale .band:first-child { border-radius: 8px 0 0 8px; } .scale .band:last-of-type { border-radius: 0 8px 8px 0; }
-  .scale .mark { position: absolute; top: 4px; width: 4px; height: 32px; margin-left: -2px; background: var(--ink); border-radius: 2px; transition: left .2s; }
-  .ticks { position: relative; height: 16px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .ticks span { position: absolute; transform: translateX(-50%); }
-  .warn { margin-top: 14px; border-left: 4px solid var(--warn); background: var(--warn-wash); border-radius: var(--radius-s); padding: 10px 14px; font-size: 15px; }
-  .bars { display: grid; gap: 8px; margin-top: 18px; }
-  .b { display: grid; grid-template-columns: 9.5rem minmax(2rem, 1fr) 3.4rem; gap: 10px; align-items: center; font-size: 14px; }
-  .track { position: relative; height: 10px; background: var(--line-soft); border-radius: 5px; overflow: hidden; }
-  .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 5px; transition: width .2s; }
-  .num, td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .panel h3 { font: 600 16px var(--font-display); margin: 22px 0 6px; }
-  .mini { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .mini td { padding: 5px 0; border-bottom: 1px solid var(--line-soft); }
-  .mini td.num { white-space: nowrap; padding-left: 10px; }
-  .peers { margin: 0; padding-left: 18px; font-size: 15px; color: var(--ink-2); }
-  .peers small { color: var(--muted); }
-  textarea { width: 100%; height: 8.5rem; margin-top: 6px; font: 13px/1.45 var(--mono); color: var(--ink); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 10px; padding: 10px; resize: vertical; }
-  .minibar { display: none; }
-  @media (max-width: 880px) {
-    .minibar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 5; display: flex; align-items: baseline; gap: 12px;
-      padding: 12px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(0,0,0,.18);
-      font-variant-numeric: tabular-nums; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s; }
-    .minibar.on { opacity: 1; transform: none; }
-    .minibar b { font: 700 24px var(--font-display); } .minibar span { color: var(--muted); font-size: 15px; }
-    .minibar .w { margin-left: auto; color: var(--warn); font-weight: 600; }
-  }
-  @media (max-width: 600px) { .start { grid-template-columns: 1fr; } }
-  .copied { color: var(--good); font-size: 14px; margin-left: 8px; }
-  .s-table th:first-child, .s-table td:first-child { text-align: left; }
-  .matrix th, .matrix td { text-align: left; }
-  .matrix td { vertical-align: top; font-size: 14px; min-width: 120px; }
-  .matrix td.g, .matrix th.g { font-weight: 600; text-align: center; width: 64px; }
-  .matrix td span { display: block; padding: 3px 0; }
-  details.cols summary { cursor: pointer; font-weight: 600; margin-top: 4px; }
-  .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
-  @media print { .minibar, #carica, #colonne, .s-privacy, .s-actions, #livella { display: none !important; } #risultati { display: block !important; } }
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="s-page">
-  <div class="s-top">
-    <a class="s-brand" href="../" data-i18n="brand">Job architecture and levelling</a>
-    <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
-    </div>
-  </div>
-
-  <header class="s-hero">
-    <p class="s-eyebrow" data-i18n="eyebrow">Role leveller · EU guidelines on gender-neutral job evaluation</p>
-    <h1 data-i18n="title">Level a role, see its grade</h1>
-    <p data-i18n="lead">Pick the level that best describes the job on each of the 14 subfactors. Points, grade and the roles of equal value update as you go. Then load a file of roles and get the whole job architecture. Rate the job, not the person in it.</p>
-  </header>
-
-  <div class="s-privacy" role="note">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-    <span data-i18n="privacy">Everything runs in this page: your levels and your file are sent nowhere. Go offline after the page has loaded and it still works.</span>
-  </div>
-
-  <section class="s-card" id="livella" aria-labelledby="h-one">
-    <h2 id="h-one"><span class="s-step">1</span><span data-i18n="step1">Level one role</span></h2>
-    <p class="s-sub" data-i18n="step1sub">Start from one of the 36 roles of the sample organisation to see how it was levelled, then change any level; or start from a blank role.</p>
-    <div class="lv">
-      <div>
-        <div class="start">
-          <label><span data-i18n="from">Start from</span><select id="from"></select></label>
-          <button type="button" class="s-btn" id="reset" data-i18n="reset">Reset to this role</button>
-        </div>
-        <p class="purpose" id="purpose"></p>
-        <div id="form"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h5l7 9M6 25h5l7-9M6 16h18"/><circle cx="6" cy="7" r="2.8"/><circle cx="6" cy="16" r="2.8"/><circle cx="6" cy="25" r="2.8"/><circle cx="25" cy="16" r="4"/></svg><span data-i18n="brand">Job evaluation committee</span></a>
+    <input id="company" autocomplete="off" maxlength="80" data-i18n-attr="aria-label:wCompany;placeholder:wCompanyPh" aria-label="Company name" placeholder="Company name (optional)">
+    <div class="bar-act">
+      <span class="saved" id="saved" role="status"></span>
+      <button type="button" class="s-btn is-small" id="open" disabled data-wait data-i18n="wOpen">Open</button>
+      <button type="button" class="s-btn is-small" id="save" disabled data-wait data-i18n="wSave">Save</button>
+      <input type="file" id="work-file" accept=".jlcase,.jlsheet,application/json" hidden>
+      <button type="button" class="s-btn is-small is-quiet" id="clear" disabled data-wait data-i18n="wClear">Clear all</button>
+      <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
       </div>
-      <div class="minibar" id="minibar" aria-hidden="true"><b id="mb-total"></b><span id="mb-grade"></span><span class="w" id="mb-warn"></span></div>
-      <aside class="panel" aria-live="polite" aria-atomic="false">
-        <div class="k" id="outof"></div>
-        <div class="total" id="total">0</div>
-        <div class="grade" id="grade"></div>
-        <div class="edge" id="edge"></div>
-        <div class="scale" id="scale" aria-hidden="true"></div>
-        <div class="ticks" id="ticks" aria-hidden="true"></div>
-        <div id="warn"></div>
-        <div class="bars" id="bars"></div>
-        <h3 data-i18n="wTitle">Under another weighting</h3>
-        <table class="mini" id="weights"></table>
-        <h3 data-i18n="peersTitle">Roles of equal value (same grade)</h3>
-        <ul class="peers" id="peers"></ul>
-        <h3 data-i18n="committee">For the committee</h3>
-        <textarea id="out" readonly data-i18n-attr="aria-label:committee"></textarea>
-        <div class="s-actions" style="margin-top:8px"><button type="button" class="s-btn is-small" id="copy" data-i18n="copy">Copy</button><span class="copied" id="copied" role="status"></span></div>
-      </aside>
     </div>
-  </section>
+  </div>
+</header>
+<nav class="line" data-i18n-attr="aria-label:wNav" aria-label="Sections"><ol id="line">
+  <li><button type="button" data-v="roles" aria-current="page"><i aria-hidden="true"></i><span data-i18n="vRoles">Roles</span></button></li>
+  <li><button type="button" data-v="committee" disabled><i aria-hidden="true"></i><span data-i18n="vCommittee">Committee</span></button></li>
+  <li><button type="button" data-v="sheets" disabled><i aria-hidden="true"></i><span data-i18n="vSheets">Sheets</span><b id="nav-sheets" hidden></b></button></li>
+  <li><button type="button" data-v="differences" disabled><i aria-hidden="true"></i><span data-i18n="vDifferences">Differences</span></button></li>
+  <li><button type="button" data-v="meeting" disabled><i aria-hidden="true"></i><span data-i18n="vMeeting">Meeting</span><b id="nav-meeting" hidden></b></button></li>
+  <li><button type="button" data-v="result" disabled><i aria-hidden="true"></i><span data-i18n="vResult">Result</span></button></li>
+  <li><button type="button" data-v="documents" disabled><i aria-hidden="true"></i><span data-i18n="vDocuments">Documents</span></button></li>
+</ol></nav>
 
-  <section class="s-card" id="carica" aria-labelledby="h-file">
-    <h2 id="h-file"><span class="s-step">2</span><span data-i18n="step2">Grade all your roles from a file</span></h2>
-    <p class="s-sub" data-i18n="step2sub">An Excel or CSV file with one row per role: its name, its family if you have one, and a level from 0 on each of the 14 subfactors. Columns are recognised by code (1.1), by name (Knowledge) or both.</p>
-    <label class="s-drop" id="drop">
-      <input type="file" id="file" accept=".xlsx,.csv,text/csv">
-      <strong data-i18n="drop">Choose the file, or drop it here</strong>
-      <span id="file-name" data-i18n="dropHint">.xlsx or .csv</span>
-    </label>
-    <div class="s-actions">
-      <button type="button" class="s-btn" id="esempio" data-i18n="sample">Try it on the example: 36 roles</button>
-      <span class="s-why"><a href="sample_roles.csv" download data-i18n="template">Example file, also a template</a></span>
+<main class="s-page">
+  <div class="s-msg is-error" id="message" role="alert"></div>
+
+  <div data-view="roles">
+    <div id="intro">
+      <div class="s-hero">
+       <div>
+        <p class="s-eyebrow" data-i18n="rEyebrow">Work of equal value · Directive (EU) 2023/970, Article 4</p>
+        <h1 data-i18n="rTitle">Several people level the same jobs. You leave with one decision, and its reasons.</h1>
+        <p data-i18n="rLead">Each member of the committee scores the roles alone, on the 14 criteria of the EU guidelines. The page shows where they differ, guides the meeting that settles it, and writes the minutes.</p>
+       </div>
+       <svg class="art" viewBox="0 0 420 270" aria-hidden="true">
+        <g class="f0"><path pathLength="1" d="M22 35H128L228 135H300"/><circle cx="22" cy="35" r="11"/><circle cx="96" cy="35" r="7"/></g>
+        <g class="f1"><path pathLength="1" d="M22 85H178L228 135H300"/><circle cx="22" cy="85" r="11"/><circle cx="126" cy="85" r="7"/></g>
+        <g class="f2"><path pathLength="1" d="M22 185H178L228 135H300"/><circle cx="22" cy="185" r="11"/><circle cx="84" cy="185" r="7"/></g>
+        <g class="f3"><path pathLength="1" d="M22 235H128L228 135H300"/><circle cx="22" cy="235" r="11"/><circle cx="108" cy="235" r="7"/></g>
+        <g class="f4"><path pathLength="1" d="M22 135H300"/><circle cx="22" cy="135" r="11"/><circle cx="150" cy="135" r="7"/></g>
+        <path class="out" pathLength="1" d="M300 135H400"/><circle class="hub" cx="300" cy="135" r="21"/><circle class="end" cx="398" cy="135" r="11"/>
+       </svg>
+      </div>
+      <div class="s-privacy" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div><span data-i18n="privacy">Roles, scores and decisions stay on this computer. A browser rule stops this page from sending data to other sites.</span>
+          <details><summary data-i18n="privacyMore">How it works</summary><p data-i18n="privacyDetail">The page only reads its own files from the site it came from. Nothing is kept when you close it: only the language is remembered. To carry on another day, save the working file: it stays on your computer, encrypted with your password. The sheets you send to the members are ordinary files: they hold the role profiles and, once filled in, that member's levels, without a password.</p></details></div>
+      </div>
+      <p class="info" id="sample-note" hidden data-i18n="rSampleNote">This is the sample: an invented company, five invented members, and a meeting half done. Look around, then clear it and add your own roles.</p>
+      <section class="s-card" aria-labelledby="h-list">
+        <h2 id="h-list" data-i18n="rList">The roles to evaluate</h2>
+        <p class="s-sub" data-i18n="rListD">One line per role, with a short profile: what the job is for and what it answers for. The members score from that text.</p>
+        <div class="s-actions" style="margin:0 0 14px">
+          <button type="button" class="s-btn is-primary" id="add" disabled data-wait data-i18n="rAdd">Add a role</button>
+          <label class="s-btn" id="load-label"><span data-i18n="rLoad">Load a list (Excel or CSV)</span><input type="file" id="load" class="s-visually-hidden" disabled data-wait accept=".xlsx,.csv,text/csv"></label>
+          <button type="button" class="s-btn" id="sample" disabled data-wait data-i18n="rSample">Try the sample: 36 roles, 5 members</button>
+          <a class="s-why" href="template_roles.csv" download data-i18n="rTemplate">List template</a>
+        </div>
+        <div id="import-ask"></div>
+        <div class="s-field" id="role-find" hidden><label for="find" data-i18n="rFilter">Find a role</label><input id="find" type="search" autocomplete="off"></div>
+        <div id="role-list"></div>
+      </section>
+      <div class="run"><button type="button" class="s-btn is-primary" id="go" disabled data-i18n="rGo">Set up the committee</button></div>
     </div>
-    <div class="s-msg is-error" id="errore" role="alert"></div>
-  </section>
+    <form id="role-form" novalidate hidden></form>
+  </div>
+  <div data-view="committee" id="v-committee" hidden></div>
+  <div data-view="sheets" id="v-sheets" hidden></div>
+  <div data-view="sheet" id="v-sheet" hidden></div>
+  <div data-view="differences" id="v-differences" hidden></div>
+  <div data-view="meeting" id="v-meeting" hidden></div>
+  <div data-view="result" id="v-result" hidden></div>
+  <div data-view="documents" id="v-documents" hidden></div>
 
-  <section class="s-card" id="colonne" aria-labelledby="h-col">
-    <h2 id="h-col"><span class="s-step">3</span><span data-i18n="step3">Check the columns</span></h2>
-    <p class="s-sub" id="col-sub"></p>
-    <details class="cols" id="cols-box"><summary data-i18n="colsShow">Show the column matching</summary><div class="s-map" id="mappa"></div></details>
-    <div class="s-actions"><button type="button" class="s-btn is-primary" id="calcola" data-i18n="run">Grade the roles</button></div>
-    <div class="s-msg is-info" id="avviso" role="status"></div>
-  </section>
+  <footer class="s-foot"><span data-i18n="footer">Method: Tool 5 of the EU guidelines on gender-neutral job evaluation (European Commission and EIGE, 2026), read at the source on 23 December 2026. Level descriptions: CC BY 4.0. The arithmetic is checked against Python on every change. Not legal or pay advice.</span>
+    <a href="one/" data-i18n="single">Level one role on your own</a> · <a href="../" data-i18n="report">Report</a> · <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling/blob/main/docs/method.md" data-i18n="method">Method</a> ·
+    <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling" data-i18n="code">Code</a></footer>
+</main>
 
-  <section id="risultati" aria-live="polite">
-    <div class="s-kpis" id="kpis"></div>
-
-    <section class="s-card" aria-labelledby="h-mx">
-      <h2 id="h-mx" data-i18n="mxTitle">The job architecture</h2>
-      <p class="s-sub" data-i18n="mxSub">Grades down, families across. Roles in the same row are of equal value: the Directive expects them in the same pay range.</p>
-      <div class="s-table-wrap" tabindex="0" role="region" data-i18n-attr="aria-label:mxTitle"><table class="s-table matrix" id="tab-mx"></table></div>
-    </section>
-
-    <section class="s-card" aria-labelledby="h-roles">
-      <h2 id="h-roles" data-i18n="rolesTitle">Every role</h2>
-      <p class="s-sub" data-i18n="rolesSub">Points out of 1,200 with the guidelines' weights, the grade, the distance to the nearest break, and the grade under the two other weightings. A role near a break, or one another weighting would move, goes back to the committee before it is final.</p>
-      <div class="s-table-wrap" tabindex="0" role="region" data-i18n-attr="aria-label:rolesTitle"><table class="s-table" id="tab-roles"></table></div>
-    </section>
-
-    <div class="s-actions">
-      <button type="button" class="s-btn is-primary" id="scarica" data-i18n="download">Download the results (Excel)</button>
-      <button type="button" class="s-btn" id="stampa" data-i18n="print">Print</button>
-    </div>
-  </section>
-
-  <footer class="s-foot">
-    <p data-i18n-html="foot">The arithmetic is the <a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling">model's</a>, checked against its Python on every change. Level descriptions from the EU-wide guidelines on gender-neutral job evaluation (EC and EIGE, 2026, CC BY 4.0). Synthetic organisation, levels by one analyst as a dry run; not legal advice. Built by Domenico Perroni.</p>
-  </footer>
-</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="dialog-form" novalidate>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <div class="s-field"><label for="password" data-i18n="lPass">Password</label><input type="password" id="password"><small id="password-hint"></small></div>
+    <div class="s-field" id="password-again"><label for="password-2" data-i18n="lPass2">Repeat the password</label><input type="password" id="password-2" autocomplete="new-password"></div>
+    <div class="s-msg is-error" id="dialog-error" role="alert"></div>
+    <div class="s-actions"><button type="button" class="s-btn" id="dialog-cancel" data-i18n="cancel">Cancel</button><button type="submit" class="s-btn is-primary" id="dialog-ok"></button></div>
+  </form>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
