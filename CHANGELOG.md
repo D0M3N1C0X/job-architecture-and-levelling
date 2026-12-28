@@ -4,6 +4,9 @@ What changed and why, newest first. Figures quoted are the ones the pipeline pro
 
 ## [Unreleased]
 
+- **Files are read by the same code in every HR tool** ([design/](https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/tree/main/design)): figures, dates, women and men, countries. CI
+  checks that the copy here is the original.
+- A CSV with a quotation mark never closed swallowed the rows after it; it is now refused, with the line. Empty shared texts in an Excel file shifted the ones after them.
 - **Several people can now level the same roles.** The tool at `/tool/` was for one person; it is now a job evaluation
   committee's workspace, following Step 2 of the EU guidelines: roles, members and rules, a sheet for each member (a file, Excel
   or on the page), a map of where they differ, a meeting that asks a reason for every decision and shows no names, the

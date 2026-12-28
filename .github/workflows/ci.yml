@@ -54,6 +54,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: The shared modules are the originals
+        run: cd web && sha256sum --check --quiet ../tests/shared.sha256
+
       - name: The browser tool's engine gives Python's answers
         run: node tests/js/check_engine.mjs
 
